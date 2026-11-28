@@ -1,0 +1,5 @@
+# Le dice a Google y otros buscadores que pueden ver toda la tienda.
+User-agent: *
+Allow: /
+
+Sitemap: https://danielfme.github.io/LZ-Desing/sitemap.xml
