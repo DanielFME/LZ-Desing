@@ -14,7 +14,43 @@ deja funcionar si abres `index.html` con doble clic. Necesitas un servidor local
 - **VS Code:** instala la extensión *Live Server*, clic derecho en `index.html` → *Open with Live Server*.
 - **Terminal (Python):** en la carpeta del proyecto, `python3 -m http.server` y abre http://localhost:8000
 
-En GitHub Pages funciona sin hacer nada extra.
+## Tienda en internet (GitHub Pages)
+
+La tienda se publica sola en **https://danielfme.github.io/LZ-Desing/** cada vez que
+subes cambios a la rama `main`. Lo hace el archivo `.github/workflows/pages.yml`.
+
+### Encenderlo (una sola vez)
+
+1. En GitHub abre el repositorio → pestaña **Settings** (Configuración).
+2. En el menú de la izquierda, entra a **Pages**.
+3. En **Build and deployment → Source**, elige **GitHub Actions**.
+4. Ve a la pestaña **Actions**, abre *Publicar en GitHub Pages* y pulsa **Run workflow**
+   (o simplemente sube cualquier cambio a `main`).
+5. Cuando salga el visto verde ✅ (1 o 2 minutos), abre la dirección de arriba.
+
+Si algo sale en rojo ❌, entra a esa ejecución en **Actions** y lee el paso que falló.
+
+### Conectar un dominio propio después (ej. `lzdesign.co`)
+
+1. Compra el dominio (GoDaddy, Namecheap, Hostinger, etc.).
+2. En el panel del dominio, crea estos registros DNS:
+   - Para `www`: un registro **CNAME** que apunte a `danielfme.github.io`
+   - Para el dominio sin www: cuatro registros **A** con
+     `185.199.108.153`, `185.199.109.153`, `185.199.110.153` y `185.199.111.153`
+3. En GitHub → **Settings → Pages → Custom domain**, escribe tu dominio y guarda.
+4. Espera a que GitHub lo verifique (puede tardar hasta un día) y marca **Enforce HTTPS**.
+5. Cambia `https://danielfme.github.io/LZ-Desing/` por tu dominio en `index.html`
+   (canonical, og:url, og:image, twitter:image), `robots.txt` y `sitemap.xml`,
+   y en `404.html` cambia `href="/LZ-Desing/"` por `href="/"`.
+
+No hay que tocar Supabase: acepta pedidos desde cualquier dirección y la seguridad
+la ponen las reglas RLS.
+
+### Ver cómo se ve al compartir el enlace
+
+Después de publicar, pega la dirección en https://www.opengraph.xyz para ver la
+vista previa que mostrarán WhatsApp y Facebook. WhatsApp guarda la vista previa
+un tiempo, así que si cambias la imagen puede tardar en actualizarse.
 
 ## Estructura
 
@@ -36,6 +72,9 @@ js/
   ui/panel-carrito.js Panel lateral del carrito y formulario de pedido
   ui/menu.js          Menú hamburguesa en celular
 img/                  Imágenes
+404.html              Página que sale si alguien abre un enlace que no existe
+robots.txt, sitemap.xml  Ayudan a Google a encontrar la tienda
+.github/workflows/pages.yml  Publica la tienda en GitHub Pages
 ```
 
 ## Base de datos (Supabase)
