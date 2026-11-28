@@ -6,6 +6,7 @@ import { iniciarCatalogo } from './ui/catalogo.js';
 import { abrirDetalle } from './ui/detalle.js';
 import { abrirCarrito } from './ui/panel-carrito.js';
 import { iniciarMenu } from './ui/menu.js';
+import { iniciarVideos } from './ui/videos.js';
 import * as carrito from './carrito.js';
 import { cargarProductos } from './productos.js';
 import { enlaceWhatsApp } from './whatsapp.js';
@@ -18,6 +19,9 @@ iniciarMenu();
 await cargarProductos();
 iniciarCatalogo({ alElegirProducto: abrirDetalle });
 carrito.iniciarCarrito();
+
+// Los videos se cargan sin "await": la tienda no espera por ellos.
+iniciarVideos({ alElegirProducto: abrirDetalle });
 
 // Botón del carrito en el encabezado + contador.
 $('[data-abrir-carrito]').addEventListener('click', abrirCarrito);

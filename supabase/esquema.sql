@@ -203,3 +203,33 @@ insert into public.variantes (producto_id, color, talla, stock) values
     ('street-classic', 'Negro', 'L', 0),
     ('street-classic', 'Negro', 'XL', 2)
 on conflict (producto_id, color, talla) do nothing;
+
+
+
+-- -------------------------------------------------------------
+-- 5. VIDEOS (Supabase Storage)
+--
+-- Storage es el "disco" de Supabase para archivos. Aquí creamos
+-- una carpeta pública llamada "videos". Todo video que se suba
+-- ahí aparece solo en la sección "En video" de la tienda.
+--
+-- public = true          → cualquiera puede VER los videos (es la idea).
+-- file_size_limit        → máximo 50 MB por video (el tope del plan gratis).
+-- allowed_mime_types     → solo acepta videos, no otros archivos.
+-- -------------------------------------------------------------
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('videos', 'videos', true, 52428800,
+        array['video/mp4', 'video/webm', 'video/quicktime'])
+on conflict (id) do update set
+    public             = excluded.public,
+    file_size_limit    = excluded.file_size_limit,
+    allowed_mime_types = excluded.allowed_mime_types;
+
+-- Para que la página pueda LISTAR qué videos hay, el público necesita
+-- permiso de lectura sobre los archivos de ESTE bucket (solo este).
+-- Subir, cambiar o borrar videos sigue siendo solo desde tu panel.
+drop policy if exists "publico ve videos" on storage.objects;
+create policy "publico ve videos"
+    on storage.objects for select
+    to anon, authenticated
+    using (bucket_id = 'videos');
