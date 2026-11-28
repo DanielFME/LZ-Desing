@@ -10,7 +10,7 @@
         Así, si alguien lograra inyectar un <script> en la página, el navegador lo bloquea.
     -->
     <meta http-equiv="Content-Security-Policy"
-          content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://scdrzooqhzxlsuweujkq.supabase.co; base-uri 'self'; form-action 'self'; object-src 'none'">
+          content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src https://scdrzooqhzxlsuweujkq.supabase.co; connect-src 'self' https://scdrzooqhzxlsuweujkq.supabase.co; base-uri 'self'; form-action 'self'; object-src 'none'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
 
     <title>LZ Design · Ropa urbana hecha en Bogotá</title>
@@ -69,6 +69,7 @@
 
             <nav id="menu-principal" class="menu" aria-label="Principal">
                 <a href="#coleccion">Colección</a>
+                <a href="#videos">Videos</a>
                 <a href="#nosotros">Historia</a>
                 <a href="#contacto">Contacto</a>
             </nav>
@@ -131,6 +132,31 @@
 
                 <!-- Aquí JavaScript pinta las tarjetas usando la plantilla del final -->
                 <ul class="catalogo" data-catalogo></ul>
+            </div>
+        </section>
+
+        <!-- ===================== VIDEOS =====================
+             Los videos se suben en Supabase → Storage → bucket "videos"
+             y aparecen solos aquí (ver js/videos.js y el README). -->
+        <section id="videos" class="seccion seccion--videos" aria-labelledby="titulo-videos">
+            <div class="contenedor">
+                <header class="seccion__encabezado">
+                    <p class="etiqueta">En video</p>
+                    <h2 id="titulo-videos" class="seccion__titulo">La ropa en movimiento</h2>
+                    <p class="seccion__bajada">Así se ven y se mueven las prendas puestas. Sin filtros.</p>
+                </header>
+
+                <ul class="videos" data-videos hidden></ul>
+
+                <!-- Se muestra mientras no haya ningún video subido -->
+                <div class="videos-vacio" data-videos-vacio>
+                    <span class="videos-vacio__icono" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor"/></svg>
+                    </span>
+                    <p class="videos-vacio__titulo">Grabando…</p>
+                    <p>Muy pronto vas a ver aquí cada prenda puesta y en movimiento. Mientras tanto, date una vuelta por la colección.</p>
+                    <a href="#coleccion" class="boton boton--borde">Ver colección</a>
+                </div>
             </div>
         </section>
 
@@ -300,6 +326,17 @@
                 </div>
             </div>
             <button type="button" class="item__quitar" data-quitar aria-label="Quitar del carrito">✕</button>
+        </li>
+    </template>
+    <template id="plantilla-video">
+        <li class="video">
+            <!-- controls = botones del navegador; playsinline = en iPhone no abre pantalla completa sola;
+                 preload="metadata" = solo baja lo mínimo para la portada (ahorra datos de Supabase) -->
+            <video class="video__reproductor" controls playsinline preload="metadata"></video>
+            <div class="video__pie">
+                <span class="video__nombre"></span>
+                <button type="button" class="video__boton">Ver prenda</button>
+            </div>
         </li>
     </template>
 </body>

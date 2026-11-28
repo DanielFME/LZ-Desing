@@ -39,3 +39,13 @@ export const consultar = (tabla, filtros = '') => pedir(`/rest/v1/${tabla}?${fil
 /** Ejecuta una función de la base de datos (las "RPC"). */
 export const llamarFuncion = (nombre, argumentos) =>
     pedir(`/rest/v1/rpc/${nombre}`, { method: 'POST', body: JSON.stringify(argumentos) });
+
+/**
+ * Lista los archivos de un "bucket" de Supabase Storage (el disco de archivos).
+ * Para que funcione, el bucket necesita una policy de lectura (ver esquema.sql).
+ */
+export const listarArchivos = (bucket, opciones = {}) =>
+    pedir(`/storage/v1/object/list/${bucket}`, {
+        method: 'POST',
+        body: JSON.stringify({ prefix: '', ...opciones }),
+    });

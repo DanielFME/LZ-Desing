@@ -58,11 +58,12 @@ un tiempo, así que si cambias la imagen puede tardar en actualizarse.
 index.html            Toda la estructura de la página y las <template> de tarjetas
 css/estilos.css       Todos los estilos (variables arriba, responsive abajo)
 supabase/
-  esquema.sql         Tablas, reglas de seguridad (RLS) y función crear_pedido
+  esquema.sql         Tablas, reglas de seguridad (RLS), función crear_pedido y bucket de videos
 js/
   config.js           URL y clave PÚBLICA de Supabase
   supabase.js         Cliente mínimo de Supabase hecho con fetch
   productos.js        Carga productos desde Supabase (+ respaldo local) y número de WhatsApp
+  videos.js           Lee la lista de videos del bucket "videos" de Supabase Storage
   main.js             Punto de entrada: conecta todas las piezas
   carrito.js          Lógica del carrito (agregar, quitar, guardar), sin HTML
   whatsapp.js         Arma el texto del pedido y el enlace wa.me
@@ -71,6 +72,7 @@ js/
   ui/detalle.js       Ventana de producto (color, talla, cantidad)
   ui/panel-carrito.js Panel lateral del carrito y formulario de pedido
   ui/menu.js          Menú hamburguesa en celular
+  ui/videos.js        Sección "En video" (o el aviso de "muy pronto" si no hay videos)
 img/                  Imágenes
 404.html              Página que sale si alguien abre un enlace que no existe
 robots.txt, sitemap.xml  Ayudan a Google a encontrar la tienda
@@ -98,6 +100,55 @@ y el pedido igual sale por WhatsApp (sin número).
 
 **Cambiar colores o fuentes:** las variables al inicio de `css/estilos.css`.
 
+## Videos de la ropa
+
+La sección **En video** muestra sola todo video que esté en Supabase Storage, en la
+carpeta (bucket) `videos`. Mientras no haya ninguno, sale un aviso de "Grabando… muy pronto".
+**No hay que tocar código ni volver a publicar la página.**
+
+### Preparar Supabase (una sola vez)
+
+*SQL Editor* → *New query* → pega `supabase/esquema.sql` completo → *Run*.
+Eso crea el bucket `videos` y el permiso para que la página pueda verlos
+(no borra nada de lo que ya tienes).
+
+### Subir un video (cada vez)
+
+1. Entra a https://supabase.com/dashboard, abre el proyecto de la tienda.
+2. Menú de la izquierda → **Storage** → carpeta **videos**.
+3. Botón **Upload file** (Subir archivo) → elige el video → espera a que termine.
+4. Listo. Recarga la tienda y el video aparece de primero.
+
+**Para que salga el botón "Ver prenda"**, ponle al archivo un nombre que empiece
+con el id del producto (está en la tabla `productos`, columna `id`):
+
+| Nombre del archivo | Qué pasa |
+|---|---|
+| `calle-base.mp4` | Sale con el nombre "Calle Base" y el botón que abre esa prenda |
+| `calle-base-2.mp4` | Igual: segundo video de la misma prenda |
+| `zona-heavy-espalda.mp4` | Video de Zona Heavy |
+| `VID_20261201.mp4` | Se muestra como video general, sin botón |
+
+Para renombrar uno ya subido: en Storage, clic en los tres puntos del archivo → *Rename*
+(Renombrar). **Para quitarlo de la tienda:** tres puntos → *Delete* (Borrar).
+
+### Consejos para grabar
+
+- **Vertical**, como una historia de Instagram, de **15 a 40 segundos**.
+- **Máximo 50 MB por video** (es el límite del plan gratis). Si el archivo pesa más,
+  mándatelo por WhatsApp a ti misma y descarga el que llega: WhatsApp lo comprime
+  y además lo deja en `.mp4`, que se ve en todos los celulares.
+- **iPhone:** en *Ajustes → Cámara → Formatos* elige **Más compatible**. El formato
+  "Alta eficiencia" no se reproduce en muchos Android ni computadores.
+- Si un video no se puede reproducir en el navegador de alguien, la tienda lo esconde
+  en vez de mostrar un cuadro roto.
+
+### Límites del plan gratis de Supabase
+
+1 GB de espacio (unos 50 videos de 20 MB) y unos 5 GB de descarga al mes.
+La página solo baja la portada de cada video hasta que alguien le da *play*,
+así que alcanza para bastantes visitas. En Supabase → *Settings → Usage* ves cuánto llevas.
+
 ## Ideas que usa el código (para aprender)
 
 | Idea | Dónde verla | Por qué |
@@ -109,6 +160,7 @@ y el pedido igual sale por WhatsApp (sin número).
 | `fetch` + API REST | `supabase.js` | Así se habla con casi cualquier servidor |
 | `async` / `await` y `try/catch` | `productos.js`, `panel-carrito.js` | Esperar al servidor y manejar fallos |
 | Función en la base de datos (RPC) | `esquema.sql` → `crear_pedido` | El total se calcula en el servidor, no en el navegador |
+| Supabase Storage (archivos) | `videos.js` | Subes un archivo y la página lo descubre sola |
 | `<dialog>` nativo | detalle y carrito | Cerrar con Esc, foco y fondo oscuro sin librerías |
 | Delegación de eventos | `ui/catalogo.js` | Un solo listener para muchos botones |
 | CSS Grid, `clamp()`, variables | `css/estilos.css` | Diseño adaptable sin Bootstrap |
@@ -123,6 +175,7 @@ y el pedido igual sale por WhatsApp (sin número).
 - La clave de `js/config.js` es la **publicable** (pública a propósito). La clave secreta
   (`sb_secret_...`) nunca va en el código.
 - El carrito guardado en el navegador se **valida** contra `productos.js` al cargar (si alguien lo edita, no puede inventar precios ni pasar el stock).
+- Los videos son públicos solo para **ver**: subir o borrar se hace únicamente desde tu panel de Supabase.
 - Los enlaces externos usan `rel="noopener noreferrer"`.
 - **No hay login.** La versión anterior guardaba contraseñas en el navegador
   (`localStorage`), que cualquiera con acceso al equipo podía leer. Para una tienda que
