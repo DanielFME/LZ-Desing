@@ -1,5 +1,5 @@
 // Pinta los filtros y las tarjetas de productos.
-import { PRODUCTOS, hayStock } from '../productos.js';
+import { obtenerProductos, hayStock } from '../productos.js';
 import { $, clonarPlantilla, crearOpcion, formatearPrecio, unicos } from '../utils.js';
 
 const TODOS = 'Todos';
@@ -13,7 +13,7 @@ export function iniciarCatalogo({ alElegirProducto }) {
     let categoriaActiva = TODOS;
 
     function pintarFiltros() {
-        const categorias = [TODOS, ...unicos(PRODUCTOS.map((p) => p.categoria))];
+        const categorias = [TODOS, ...unicos(obtenerProductos().map((p) => p.categoria))];
         const botones = categorias.map((categoria) =>
             crearOpcion({
                 texto: categoria,
@@ -26,7 +26,7 @@ export function iniciarCatalogo({ alElegirProducto }) {
     }
 
     function pintarProductos() {
-        const visibles = PRODUCTOS.filter(
+        const visibles = obtenerProductos().filter(
             (p) => categoriaActiva === TODOS || p.categoria === categoriaActiva,
         );
         lista.replaceChildren(...visibles.map(crearTarjeta));

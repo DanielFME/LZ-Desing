@@ -21,8 +21,12 @@ En GitHub Pages funciona sin hacer nada extra.
 ```
 index.html            Toda la estructura de la página y las <template> de tarjetas
 css/estilos.css       Todos los estilos (variables arriba, responsive abajo)
+supabase/
+  esquema.sql         Tablas, reglas de seguridad (RLS) y función crear_pedido
 js/
-  productos.js        ⭐ DATOS: productos, precios, tallas, colores, stock, número de WhatsApp
+  config.js           URL y clave PÚBLICA de Supabase
+  supabase.js         Cliente mínimo de Supabase hecho con fetch
+  productos.js        Carga productos desde Supabase (+ respaldo local) y número de WhatsApp
   main.js             Punto de entrada: conecta todas las piezas
   carrito.js          Lógica del carrito (agregar, quitar, guardar), sin HTML
   whatsapp.js         Arma el texto del pedido y el enlace wa.me
@@ -34,19 +38,26 @@ js/
 img/                  Imágenes
 ```
 
-## Tareas comunes
+## Base de datos (Supabase)
 
-**Cambiar un precio o el stock:** abre `js/productos.js` y edita `precio` o el `stock`
-de la variante. Stock `0` = esa talla aparece tachada y no se puede pedir.
+Los productos, el stock y los pedidos viven en Supabase.
 
-**Agregar un producto:** copia un bloque `{ id: ..., }` dentro de `PRODUCTOS`, cámbiale
-el `id` (único, sin espacios), el nombre, la foto y las variantes. Si usas una
-categoría nueva (por ejemplo `"Gorras"`), el filtro aparece solo.
+- **Cambiar precio o stock:** Supabase → *Table Editor* → tabla `productos` (precio)
+  o `variantes` (stock por color y talla). Stock `0` = la talla sale tachada.
+- **Ocultar un producto:** pon `activo` en `false`.
+- **Agregar un producto:** una fila en `productos` (el `id` en minúsculas y con guiones,
+  ej. `gorra-lz`) y sus filas en `variantes`. Sube la foto a `img/` o pega una URL.
+- **Ver pedidos:** tabla `pedidos`. Cada pedido llega con número, nombre, productos y
+  total calculado por el servidor. Cambia `estado` a `confirmado`, `enviado` o `cancelado`.
+  Cuando confirmes uno, baja el stock a mano en `variantes`.
+- **Instalar desde cero:** *SQL Editor* → pega `supabase/esquema.sql` → *Run*.
 
-**Cambiar el número de WhatsApp:** `WHATSAPP_NUMERO` en `js/productos.js`
-(código de país + número, sin `+` ni espacios).
+Si Supabase no responde, la tienda muestra los productos de respaldo de `js/productos.js`
+y el pedido igual sale por WhatsApp (sin número).
 
-**Cambiar colores o fuentes:** las variables al inicio de `css/estilos.css` (`--naranja`, `--dorado`, ...).
+**Cambiar el número de WhatsApp:** `WHATSAPP_NUMERO` en `js/productos.js`.
+
+**Cambiar colores o fuentes:** las variables al inicio de `css/estilos.css`.
 
 ## Ideas que usa el código (para aprender)
 
@@ -56,6 +67,9 @@ categoría nueva (por ejemplo `"Gorras"`), el filtro aparece solo.
 | Separar datos, lógica e interfaz | `productos.js` / `carrito.js` / `ui/` | Cambias uno sin romper los otros |
 | Patrón observador (`suscribir`) | `carrito.js` | La interfaz se actualiza sola cuando cambia el carrito |
 | `<template>` + `textContent` | `index.html`, `ui/*.js` | Seguro: un texto nunca se ejecuta como código (evita XSS) |
+| `fetch` + API REST | `supabase.js` | Así se habla con casi cualquier servidor |
+| `async` / `await` y `try/catch` | `productos.js`, `panel-carrito.js` | Esperar al servidor y manejar fallos |
+| Función en la base de datos (RPC) | `esquema.sql` → `crear_pedido` | El total se calcula en el servidor, no en el navegador |
 | `<dialog>` nativo | detalle y carrito | Cerrar con Esc, foco y fondo oscuro sin librerías |
 | Delegación de eventos | `ui/catalogo.js` | Un solo listener para muchos botones |
 | CSS Grid, `clamp()`, variables | `css/estilos.css` | Diseño adaptable sin Bootstrap |
@@ -65,6 +79,10 @@ categoría nueva (por ejemplo `"Gorras"`), el filtro aparece solo.
 
 - **Content-Security-Policy** en `index.html`: el navegador solo ejecuta scripts de este mismo sitio.
 - Nunca se usa `innerHTML` con datos: todo texto entra con `textContent`.
+- **Supabase con RLS:** el público solo puede *leer* productos activos. Los pedidos no se pueden
+  leer ni modificar desde afuera; solo se crean con `crear_pedido`, que revisa stock y recalcula precios.
+- La clave de `js/config.js` es la **publicable** (pública a propósito). La clave secreta
+  (`sb_secret_...`) nunca va en el código.
 - El carrito guardado en el navegador se **valida** contra `productos.js` al cargar (si alguien lo edita, no puede inventar precios ni pasar el stock).
 - Los enlaces externos usan `rel="noopener noreferrer"`.
 - **No hay login.** La versión anterior guardaba contraseñas en el navegador
@@ -74,6 +92,5 @@ categoría nueva (por ejemplo `"Gorras"`), el filtro aparece solo.
 
 ## Importante
 
-El stock de `productos.js` es lo que ve el cliente, pero **no se descuenta solo** al
-vender: cuando confirmes un pedido por WhatsApp, baja el número a mano. Las tallas,
-colores y cantidades actuales son de ejemplo: ajústalos a tu inventario real.
+El stock **no se descuenta solo** al recibir un pedido (así nadie puede "apartar" todo
+con pedidos falsos). Cuando confirmes una venta por WhatsApp, bájalo en `variantes`.
