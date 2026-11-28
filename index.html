@@ -1,375 +1,283 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> LZ Design</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!--
+        Content-Security-Policy: le dice al navegador de dónde puede cargar cosas.
+        Solo permitimos scripts y estilos propios + las fuentes de Google.
+        Así, si alguien lograra inyectar un <script> en la página, el navegador lo bloquea.
+    -->
+    <meta http-equiv="Content-Security-Policy"
+          content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <title>LZ Design · Ropa urbana hecha en Bogotá</title>
+    <meta name="description" content="LZ Design: buzos y camisetas con diseño propio, hechos en familia en Bogotá. Pide por WhatsApp.">
+    <meta name="theme-color" content="#0d0d0d">
+
+    <!-- Open Graph: cómo se ve el enlace cuando lo compartes por WhatsApp o redes -->
+    <meta property="og:title" content="LZ Design · Ropa urbana hecha en Bogotá">
+    <meta property="og:description" content="Buzos y camisetas con diseño propio. Pide por WhatsApp.">
+    <meta property="og:image" content="img/Dise%C3%B1os/IMG-20260811-WA0010.jpg">
+    <meta property="og:type" content="website">
+
     <link rel="icon" type="image/jpeg" href="img/Lz%20Desing.jpeg">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="estilos.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&family=Permanent+Marker&display=swap">
+    <link rel="stylesheet" href="css/estilos.css">
+
+    <!-- type="module" = JavaScript moderno con import/export. Se ejecuta después de cargar el HTML. -->
+    <script type="module" src="js/main.js"></script>
 </head>
 <body>
-    <!-- Encabezado principal con navbar -->
-    <header class="sticky-top">
-        <nav class="navbar navbar-expand-md navbar-dark navbar-custom">
-            <div class="container py-2">
-                <a class="navbar-brand d-flex align-items-center gap-2" href="#inicio" aria-label="LZ Design logo">
-                    <img src="img/Lz%20Desing.jpeg" alt="LZ Design" class="brand-logo">
-                    <span class="brand-text">LZ Design</span>
-                </a>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
 
-                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
+    <!-- ===================== ENCABEZADO ===================== -->
+    <header class="encabezado">
+        <div class="contenedor encabezado__fila">
+            <a class="marca" href="#inicio" aria-label="LZ Design, ir al inicio">
+                <img src="img/Lz%20Desing.jpeg" alt="" class="marca__logo" width="44" height="44">
+                <span class="marca__texto">LZ<span>Design</span></span>
+            </a>
 
-                <div class="collapse navbar-collapse" id="menuPrincipal">
-                    <ul class="navbar-nav mx-auto align-items-lg-center gap-lg-3 text-uppercase fw-semibold small">
-                        <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#productos">Colección</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#nosotros">Historia</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
-                    </ul>
+            <nav id="menu-principal" class="menu" aria-label="Principal">
+                <a href="#coleccion">Colección</a>
+                <a href="#nosotros">Historia</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
 
-                    <div class="nav-actions d-flex align-items-center gap-2 ms-lg-3 mt-3 mt-lg-0">
-                        <span id="userBadge" class="user-badge d-none">Hola</span>
-                        <button type="button" class="btn btn-primary-soft btn-sm rounded-pill fw-bold px-3" data-bs-toggle="modal" data-bs-target="#authModal">Iniciar sesión</button>
-                        <button type="button" class="btn btn-secondary-soft btn-sm rounded-pill px-3 d-none" id="logoutButton">Cerrar sesión</button>
-                    </div>
-                </div>
-            </div>
-        </nav>
+            <button class="boton-carrito" type="button" data-abrir-carrito aria-label="Abrir carrito">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Zm3 0a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                <span class="boton-carrito__contador" data-contador-carrito hidden>0</span>
+            </button>
+
+            <button class="boton-menu" type="button" aria-expanded="false" aria-controls="menu-principal">
+                <span class="sr-only">Abrir menú</span>
+                <span class="boton-menu__barras" aria-hidden="true"></span>
+            </button>
+        </div>
     </header>
 
-    <div class="modal fade" id="authModal" tabindex="-1" aria-labelledby="authModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content auth-modal">
-                <div class="modal-header border-0 pb-0">
-                    <h5 class="visually-hidden" id="authModalLabel">Acceso a la cuenta</h5>
-                    <div class="auth-tabs" id="authTabs">
-                        <button type="button" class="auth-tab active" data-auth-tab="login">Iniciar sesión</button>
-                        <button type="button" class="auth-tab" data-auth-tab="register">Registrarse</button>
+    <main id="contenido">
+        <!-- ===================== HERO ===================== -->
+        <section id="inicio" class="hero">
+            <div class="contenedor hero__grid">
+                <div class="hero__texto">
+                    <p class="etiqueta">Hecho en Bogotá · Desde la familia</p>
+                    <h1 class="hero__titulo">
+                        Vestimos <span class="resaltado">la calle</span> y el hogar.
+                    </h1>
+                    <p class="hero__bajada">
+                        Ropa con identidad, actitud y personalidad para quienes marcan su propio estilo.
+                    </p>
+                    <div class="hero__acciones">
+                        <a href="#coleccion" class="boton boton--principal">Ver colección</a>
+                        <a href="#nosotros" class="boton boton--borde">Nuestra historia</a>
                     </div>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                 </div>
 
-                <div class="modal-body px-4 pb-4 pt-3">
-                    <form id="loginForm" class="auth-form active">
-                        <div class="mb-3">
-                            <label for="loginEmail" class="form-label">Correo</label>
-                            <input type="email" id="loginEmail" class="form-control" placeholder="tuemail@correo.com" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="loginPassword" class="form-label">Contraseña</label>
-                            <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required>
-                        </div>
-                        <div class="d-grid gap-2">
-                            <button type="submit" class="btn btn-primary-soft rounded-pill fw-bold">Entrar</button>
-                        </div>
-                        <div class="form-message mt-3" data-message-for="login"></div>
-                    </form>
+                <figure class="hero__imagen">
+                    <img src="img/Gato.jpeg" alt="Ilustración del gato de LZ Design" width="520" height="520">
+                    <figcaption class="sticker">Don't worry</figcaption>
+                </figure>
+            </div>
+        </section>
 
-                    <form id="registerForm" class="auth-form">
-                        <div class="mb-3">
-                            <label for="registerName" class="form-label">Nombre</label>
-                            <input type="text" id="registerName" class="form-control" placeholder="Tu nombre" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="registerEmail" class="form-label">Correo</label>
-                            <input type="email" id="registerEmail" class="form-control" placeholder="tuemail@correo.com" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="registerPassword" class="form-label">Contraseña</label>
-                            <input type="password" id="registerPassword" class="form-control" placeholder="Mínimo 6 caracteres" required>
-                        </div>
-                        <div class="mb-3">
-                            <label for="registerConfirmPassword" class="form-label">Confirmar contraseña</label>
-                            <input type="password" id="registerConfirmPassword" class="form-control" placeholder="Repite tu contraseña" required>
-                        </div>
-                        <div class="d-grid gap-2">
-                            <button type="submit" class="btn btn-primary-soft rounded-pill fw-bold">Crear cuenta</button>
-                        </div>
-                        <div class="form-message mt-3" data-message-for="register"></div>
-                    </form>
-                </div>
+        <!-- Cinta animada. aria-hidden porque es solo decoración. -->
+        <div class="cinta" aria-hidden="true">
+            <div class="cinta__pista">
+                <span>Don't worry</span><span>Trust in the process</span><span>LZ Design</span><span>Bogotá</span>
+                <span>Don't worry</span><span>Trust in the process</span><span>LZ Design</span><span>Bogotá</span>
             </div>
         </div>
-    </div>
 
-    <!-- Modal informativo de bienvenida -->
-    <div class="modal fade" id="welcomeModal" tabindex="-1" aria-labelledby="welcomeModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content border-0 rounded-4 shadow">
-                <div class="modal-header border-0 pb-0">
-                    <h2 class="modal-title h4 fw-bold" id="welcomeModalLabel">¡Bienvenido a LZ Design!</h2>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
-                </div>
-                <div class="modal-body text-secondary">
-                    Somos una marca familiar de Bogotá. Explora nuestra colección y descubre prendas creadas con identidad propia.
-                </div>
-                <div class="modal-footer border-0 pt-0">
-                    <button type="button" class="btn btn-primary-soft rounded-pill px-4" data-bs-dismiss="modal">¡Vamos a explorar!</button>
-                </div>
+        <!-- ===================== CATÁLOGO ===================== -->
+        <section id="coleccion" class="seccion" aria-labelledby="titulo-coleccion">
+            <div class="contenedor">
+                <header class="seccion__encabezado">
+                    <p class="etiqueta">Colección</p>
+                    <h2 id="titulo-coleccion" class="seccion__titulo">Drop actual</h2>
+                    <p class="seccion__bajada">Elige prenda, color y talla. Pides por WhatsApp y coordinamos pago y envío.</p>
+                </header>
+
+                <div class="filtros" role="group" aria-label="Filtrar por categoría" data-filtros></div>
+
+                <!-- Aquí JavaScript pinta las tarjetas usando la plantilla del final -->
+                <ul class="catalogo" data-catalogo></ul>
             </div>
-        </div>
-    </div>
+        </section>
 
-    <!-- Contenido principal -->
-    <main class="container py-4 py-lg-5">
-        <!-- Hero / sección principal -->
-        <section id="inicio" class="hero-panel row align-items-center g-4 g-lg-5 mb-5">
-            <div class="col-lg-7">
-                <span class="eyebrow d-inline-block mb-3">Vestir con estilo con identidad</span>
-                <h1 class="display-4 display-md-3 fw-bolder text-uppercase lh-1 mb-3">
-                    Vestimos <span class="title-accent">la calle</span> y el hogar.
-                </h1>
-                <p class="lead text-secondary mb-4">
-                    Somos una familia creando ropa con identidad, actitud y personalidad para quienes quieren marcar su propio estilo.
-                </p>
-
-                <div class="d-flex flex-wrap gap-3 mb-4">
-                    <a href="#productos" class="btn btn-primary-soft btn-lg px-4 fw-bold rounded-pill">Ver colección</a>
-                    <a href="#nosotros" class="btn btn-secondary-soft btn-lg px-4 fw-bold rounded-pill">Nuestra historia</a>
-                    <button type="button" class="btn btn-outline-dark btn-lg px-4 rounded-pill" data-bs-toggle="modal" data-bs-target="#welcomeModal">Conócenos</button>
-                </div>
-
-                <ul class="list-unstyled d-flex flex-wrap gap-3 gap-md-4 mb-0 text-uppercase small fw-bold">
-                    <li>✔ Diseño propio</li>
-                    <li>✔ Comfort real</li>
-                    <li>✔ Atención humana</li>
+        <!-- ===================== VALORES ===================== -->
+        <section class="seccion seccion--clara" aria-labelledby="titulo-valores">
+            <div class="contenedor">
+                <h2 id="titulo-valores" class="sr-only">Por qué LZ Design</h2>
+                <ul class="valores">
+                    <li class="valor">
+                        <span class="valor__numero">01</span>
+                        <h3>Estilo calle</h3>
+                        <p>Una estética auténtica, con actitud y personalidad propia.</p>
+                    </li>
+                    <li class="valor">
+                        <span class="valor__numero">02</span>
+                        <h3>Materiales</h3>
+                        <p>Elegidos por la madre del hogar, y usted sabe que la madre no elige a la ligera.</p>
+                    </li>
+                    <li class="valor">
+                        <span class="valor__numero">03</span>
+                        <h3>Vínculo familiar</h3>
+                        <p>Todo nace desde la cercanía, la confianza y el cuidado por la comunidad.</p>
+                    </li>
                 </ul>
             </div>
+        </section>
 
-            <div class="col-lg-5">
-                <div class="hero-visual text-center">
-                    <img src="img/Gato.jpeg" alt="Gato estilo under" class="img-fluid rounded-4 shadow-lg">
+        <!-- ===================== HISTORIA ===================== -->
+        <section id="nosotros" class="seccion" aria-labelledby="titulo-historia">
+            <div class="contenedor historia">
+                <div>
+                    <p class="etiqueta">Nuestra historia</p>
+                    <h2 id="titulo-historia" class="seccion__titulo">La marca detrás del estilo</h2>
+                </div>
+                <div class="historia__texto">
+                    <p>LZ Design nace como un proyecto familiar que quiere romper con lo común. No es una tienda cualquiera: es una forma de vestir con identidad, cercanía y una mirada auténtica del barrio.</p>
+                    <p>Buscamos crear nuestra propia identidad, nuestra propia moda, nuestro estilo: una forma genuina de expresarse con carácter.</p>
+                    <ul class="historia__pilares">
+                        <li><strong>Identidad</strong> Diseño con carácter.</li>
+                        <li><strong>Comodidad</strong> Ropa para vivir sin complicaciones.</li>
+                        <li><strong>Confianza</strong> Un servicio cercano que sabe escuchar.</li>
+                    </ul>
                 </div>
             </div>
         </section>
 
-        <!-- Catálogo en grilla Bootstrap: 1 columna móvil, 2 tablet, 3 escritorio -->
-        <section id="servicios" class="mb-5" aria-labelledby="servicesTitle">
-            <div class="text-center mb-4">
-                <span class="eyebrow d-inline-block mb-3">Diseño familiar, estilo propio</span>
-                <h2 class="section-title text-uppercase mb-2" id="servicesTitle">Lo que nos inspira</h2>
-                <p class="text-secondary mb-0">Tres piezas de nuestra colección para descubrir el universo LZ.</p>
-            </div>
-
-            <div class="row g-4">
-                <div class="col-12 col-md-6 col-lg-4">
-                    <article class="card h-100 bg-light border-0 rounded-4 shadow-sm overflow-hidden">
-                        <img src="img/Dise%C3%B1os/IMG-20260811-WA0010.jpg" class="card-img-top catalog-card-image" alt="Buzo Calle Base de LZ Design">
-                        <div class="card-body p-4">
-                            <h3 class="card-title h5 fw-bold">Calle Base</h3>
-                            <p class="card-text text-secondary mb-0">Un buzo cómodo para las noches frescas de Bogotá, con identidad de barrio y estilo propio.</p>
-                        </div>
-                    </article>
-                </div>
-
-                <div class="col-12 col-md-6 col-lg-4">
-                    <article class="card h-100 bg-light border-0 rounded-4 shadow-sm overflow-hidden">
-                        <img src="img/Dise%C3%B1os/IMG-20260811-WA0011.jpg" class="card-img-top catalog-card-image" alt="Prenda Zona Heavy de LZ Design">
-                        <div class="card-body p-4">
-                            <h3 class="card-title h5 fw-bold">Zona Heavy</h3>
-                            <p class="card-text text-secondary mb-0">Una propuesta con carácter para quienes construyen su propio estilo y no siguen fórmulas.</p>
-                        </div>
-                    </article>
-                </div>
-
-                <div class="col-12 col-md-6 col-lg-4">
-                    <article class="card h-100 bg-light border-0 rounded-4 shadow-sm overflow-hidden">
-                        <img src="img/Dise%C3%B1os/IMG-20260811-WA0012.jpg" class="card-img-top catalog-card-image" alt="Prenda Street Classic de LZ Design">
-                        <div class="card-body p-4">
-                            <h3 class="card-title h5 fw-bold">Street Classic</h3>
-                            <p class="card-text text-secondary mb-0">Gatos, estrellas y una mirada urbana se encuentran en este diseño original de la familia.</p>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- Bloque de características -->
-        <section class="row g-4 mb-5">
-            <div class="col-md-4">
-                <article class="card h-100 bg-dark text-light border border-secondary-subtle shadow-sm feature-card">
-                    <div class="card-body">
-                        <div class="display-6 mb-3">🏙️</div>
-                        <h3 class="h5 text-uppercase fw-bold mb-3">Estilo calle</h3>
-                        <p class="text-secondary mb-0">Una estética más auténtica, con actitud y personalidad propia.</p>
-                    </div>
-                </article>
-            </div>
-
-            <div class="col-md-4">
-                <article class="card h-100 bg-dark text-light border border-secondary-subtle shadow-sm feature-card">
-                    <div class="card-body">
-                        <div class="display-6 mb-3">🧵</div>
-                        <h3 class="h5 text-uppercase fw-bold mb-3">Materiales</h3>
-                        <p class="text-secondary mb-0">Materiales elegidos por la madre del hogar, y usted sabe que la madre no elige a la ligera.</p>
-                    </div>
-                </article>
-            </div>
-
-            <div class="col-md-4">
-                <article class="card h-100 bg-dark text-light border border-secondary-subtle shadow-sm feature-card">
-                    <div class="card-body">
-                        <div class="display-6 mb-3">🤝</div>
-                        <h3 class="h5 text-uppercase fw-bold mb-3">Vínculo familiar</h3>
-                        <p class="text-secondary mb-0">Todo nace desde la cercanía, la confianza y el cuidado por la comunidad.</p>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- Sección de colección / carousel -->
-        <section id="productos" class="mb-5">
-            <div class="text-center mb-4">
-
-                <h2 class="section-title text-uppercase mb-0">Nuestra esencia</h2>
-            </div>
-
-            <div id="carouselColeccion" class="carousel slide carousel-custom" data-bs-ride="carousel">
-                <div class="carousel-indicators">
-                    <button type="button" data-bs-target="#carouselColeccion" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-                    <button type="button" data-bs-target="#carouselColeccion" data-bs-slide-to="1" aria-label="Slide 2"></button>
-                    <button type="button" data-bs-target="#carouselColeccion" data-bs-slide-to="2" aria-label="Slide 3"></button>
-                </div>
-
-                <div class="carousel-inner rounded-4 overflow-hidden shadow-lg">
-                    <div class="carousel-item active">
-                        <article class="card product-slide border-0 rounded-0">
-                            <div class="card-body text-center p-4 p-md-5">
-                                <img src="img/Diseños/IMG-20260811-WA0010.jpg" alt="Calle Base" class="product-image">
-                                <h3 class="h2 fw-bold text-uppercase mb-3">Calle Base</h3>
-                                <p class="text-secondary mb-3">El buso perfecto pa las noches estrelladas de nuestra fria Bogotá.</p>
-                                <strong class="fs-4 title-accent">$125.000</strong>
-                            </div>
-                        </article>
-                    </div>
-
-                    <div class="carousel-item">
-                        <article class="card product-slide border-0 rounded-0">
-                            <div class="card-body text-center p-4 p-md-5">
-                                <img src="img/Diseños/IMG-20260811-WA0011.jpg" alt="Zona Heavy" class="product-image">
-                                <h3 class="h2 fw-bold text-uppercase mb-3">Zona Heavy</h3>
-                                <p class="text-secondary mb-3">Don´t worry por el stylo.</p>
-                                <strong class="fs-4 title-accent">$85.000</strong>
-                            </div>
-                        </article>
-                    </div>
-
-                    <div class="carousel-item">
-                        <article class="card product-slide border-0 rounded-0">
-                            <div class="card-body text-center p-4 p-md-5">
-                                <img src="img/Diseños/IMG-20260811-WA0012.jpg" alt="Street Classic" class="product-image">
-                                <h3 class="h2 fw-bold text-uppercase mb-3">Street Classic</h3>
-                                <p class="text-secondary mb-3">Estrellas? Gatos? Bogotá eres tú?.</p>
-                                <strong class="fs-4 title-accent">$110.000</strong>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-
-                <button class="carousel-control-prev" type="button" data-bs-target="#carouselColeccion" data-bs-slide="prev">
-                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                    <span class="visually-hidden">Anterior</span>
-                </button>
-                <button class="carousel-control-next" type="button" data-bs-target="#carouselColeccion" data-bs-slide="next">
-                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                    <span class="visually-hidden">Siguiente</span>
-                </button>
-            </div>
-        </section>
-
-        <!-- Sección historia / identidad -->
-        <section id="nosotros" class="row g-4 align-items-stretch mb-5">
-            <div class="col-lg-6">
-                <div class="card bg-dark text-light border border-secondary-subtle h-100 shadow-sm">
-                    <div class="card-body p-4 p-lg-5">
-                        <span class="eyebrow d-inline-block mb-3">Nuestra historia</span>
-                        <h2 class="section-title text-uppercase mb-3">La marca detrás del estilo</h2>
-                        <p class="text-secondary">
-                            LZ Design nace como un proyecto familiar que quiere romper con lo común. No es una tienda cualquiera: es una forma de vestir con identidad, cercanía y una mirada auténtica del barrio.
-                        </p>
-                        <p class="text-secondary mb-0">
-                            Buscamos crear nuestra propia identidad, nuestra propia moda, nuestro estilo, buscamos crear... una forma genuina de expresarse con carácter.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-lg-6">
-                <div class="row g-3 h-100">
-                    <div class="col-12">
-                        <div class="card bg-dark text-light border border-secondary-subtle h-100 shadow-sm">
-                            <div class="card-body p-4">
-                                <h4 class="text-uppercase fw-bold title-accent mb-2">Identidad</h4>
-                                <p class="text-secondary mb-0">Diseño con carácter y personalidad propia.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-12">
-                        <div class="card bg-dark text-light border border-secondary-subtle h-100 shadow-sm">
-                            <div class="card-body p-4">
-                                <h4 class="text-uppercase fw-bold title-accent mb-2">Comodidad</h4>
-                                <p class="text-secondary mb-0">Ropa funcional para vivir sin complicaciones.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-12">
-                        <div class="card bg-dark text-light border border-secondary-subtle h-100 shadow-sm">
-                            <div class="card-body p-4">
-                                <h4 class="text-uppercase fw-bold title-accent mb-2">Confianza</h4>
-                                <p class="text-secondary mb-0">Un servicio cercano que sabe escuchar.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Bloque de contacto -->
-        <section id="contacto" class="contact-card text-center mb-5">
-            <div class="card bg-dark text-light border border-secondary-subtle shadow-sm">
-                <div class="card-body p-4 p-lg-5">
-                    <h2 class="section-title text-uppercase mb-3">Hablemos</h2>
-                    <p class="text-secondary mb-4">Estamos listos para atender pedidos, consultas y nuevas ideas.</p>
-
-                    <div class="contact-list">
-                        <div class="contact-item">
-                            <span class="contact-icon" aria-label="Número de WhatsApp">
-                                <i class="bi bi-telephone"></i>
-                            </span>
-                            <div class="contact-content">
-                                <span class="contact-label">WhatsApp</span>
-                                <a href="tel:+573007729675">300 772 9675</a>
-                            </div>
-                        </div>
-
-                        <div class="contact-item">
-                            <span class="contact-icon" aria-label="Correo electrónico">
-                                <i class="bi bi-envelope"></i>
-                            </span>
-                            <div class="contact-content">
-                                <span class="contact-label">Email</span>
-                                <a href="mailto:danielfelipok@gmail.com">danielfelipok@gmail.com</a>
-                            </div>
-                        </div>
-                    </div>
+        <!-- ===================== CONTACTO ===================== -->
+        <section id="contacto" class="seccion contacto" aria-labelledby="titulo-contacto">
+            <div class="contenedor contacto__caja">
+                <h2 id="titulo-contacto" class="seccion__titulo">Hablemos</h2>
+                <p>Pedidos, tallas, envíos o ideas nuevas. Te respondemos por WhatsApp.</p>
+                <div class="contacto__acciones">
+                    <!-- main.js completa este enlace con el número que está en js/productos.js -->
+                    <a class="boton boton--whatsapp" data-enlace-whatsapp href="https://wa.me/573007729675" target="_blank" rel="noopener noreferrer">
+                        WhatsApp 300 772 9675
+                    </a>
+                    <a class="boton boton--borde" href="mailto:danielfelipok@gmail.com">danielfelipok@gmail.com</a>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Footer final -->
-    <footer class="border-top border-accent-soft bg-dark text-center py-4">
-        <p class="mb-0 text-secondary">&copy; 2026 FAM. CLN — estilo propio, raíces familiares.</p>
+    <footer class="pie">
+        <div class="contenedor pie__fila">
+            <span>© <span data-anio>2026</span> LZ Design · FAM. CLN</span>
+            <span>Estilo propio, raíces familiares.</span>
+        </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="logica-js.js"></script>
+    <!-- ===================== DETALLE DE PRODUCTO =====================
+         <dialog> es un elemento nativo de HTML para ventanas modales:
+         ya trae cerrar con Esc, foco atrapado y fondo oscuro (::backdrop). -->
+    <dialog class="dialogo detalle" data-detalle aria-labelledby="detalle-nombre">
+        <form method="dialog" class="dialogo__cerrar-form">
+            <button class="dialogo__cerrar" aria-label="Cerrar">✕</button>
+        </form>
+        <div class="detalle__grid">
+            <img class="detalle__imagen" data-detalle-imagen src="img/Lz%20Desing.jpeg" alt="">
+            <div class="detalle__info">
+                <p class="etiqueta" data-detalle-categoria></p>
+                <h2 id="detalle-nombre" class="detalle__nombre" data-detalle-nombre></h2>
+                <p class="detalle__precio" data-detalle-precio></p>
+                <p class="detalle__descripcion" data-detalle-descripcion></p>
+
+                <fieldset class="opciones">
+                    <legend>Color</legend>
+                    <div class="opciones__lista" data-opciones-color></div>
+                </fieldset>
+                <fieldset class="opciones">
+                    <legend>Talla</legend>
+                    <div class="opciones__lista" data-opciones-talla></div>
+                </fieldset>
+                <p class="detalle__stock" data-detalle-stock aria-live="polite"></p>
+
+                <div class="detalle__comprar">
+                    <div class="cantidad">
+                        <button type="button" data-restar aria-label="Quitar uno">−</button>
+                        <output data-valor>1</output>
+                        <button type="button" data-sumar aria-label="Agregar uno">+</button>
+                    </div>
+                    <button type="button" class="boton boton--principal" data-agregar>Agregar al carrito</button>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- ===================== CARRITO (panel lateral) ===================== -->
+    <dialog class="dialogo carrito" data-carrito aria-labelledby="carrito-titulo">
+        <div class="carrito__cabecera">
+            <h2 id="carrito-titulo">Tu carrito</h2>
+            <form method="dialog"><button class="dialogo__cerrar" aria-label="Cerrar carrito">✕</button></form>
+        </div>
+
+        <p class="carrito__vacio" data-carrito-vacio>Tu carrito está vacío. ¡Date una vuelta por la colección!</p>
+        <ul class="carrito__lista" data-carrito-lista></ul>
+
+        <form class="carrito__pedido" data-form-pedido hidden>
+            <p class="carrito__total">Total <strong data-carrito-total>$0</strong></p>
+            <label>
+                Tu nombre
+                <input name="nombre" autocomplete="name" required maxlength="60" placeholder="Nombre y apellido">
+            </label>
+            <label>
+                Ciudad / barrio de entrega <small>(opcional)</small>
+                <input name="ciudad" autocomplete="address-level2" maxlength="80" placeholder="Ej: Bogotá, Suba">
+            </label>
+            <button type="submit" class="boton boton--whatsapp boton--ancho">Pedir por WhatsApp</button>
+            <p class="carrito__nota">Se abre WhatsApp con tu pedido escrito. Allí confirmamos pago y envío.</p>
+        </form>
+    </dialog>
+
+    <div class="aviso" role="status" aria-live="polite" data-aviso></div>
+
+    <!-- ===================== PLANTILLAS =====================
+         <template> no se muestra. JavaScript lo copia y le pone el texto con
+         textContent (nunca innerHTML), así ningún dato puede inyectar código. -->
+    <template id="plantilla-producto">
+        <li class="producto">
+            <button type="button" class="producto__boton">
+                <span class="producto__media">
+                    <img class="producto__imagen" alt="" loading="lazy" width="400" height="400">
+                    <span class="producto__agotado" hidden>Agotado</span>
+                </span>
+                <span class="producto__info">
+                    <span class="producto__categoria"></span>
+                    <span class="producto__nombre"></span>
+                    <span class="producto__tallas"></span>
+                    <span class="producto__precio"></span>
+                </span>
+            </button>
+        </li>
+    </template>
+
+    <template id="plantilla-item-carrito">
+        <li class="item">
+            <img class="item__imagen" alt="" width="72" height="72">
+            <div class="item__info">
+                <p class="item__nombre"></p>
+                <p class="item__variante"></p>
+                <div class="item__fila">
+                    <div class="cantidad cantidad--chica">
+                        <button type="button" data-restar aria-label="Quitar uno">−</button>
+                        <output data-valor></output>
+                        <button type="button" data-sumar aria-label="Agregar uno">+</button>
+                    </div>
+                    <span class="item__subtotal"></span>
+                </div>
+            </div>
+            <button type="button" class="item__quitar" data-quitar aria-label="Quitar del carrito">✕</button>
+        </li>
+    </template>
 </body>
 </html>
-```
