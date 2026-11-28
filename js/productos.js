@@ -1,14 +1,19 @@
 // =============================================================
 // DATOS DE LA TIENDA
-// Este es el único archivo que necesitas tocar para cambiar
-// precios, agregar productos o actualizar el stock.
+// Los productos y el stock se leen de Supabase (tablas productos
+// y variantes). Para cambiar precios o stock, edítalos en el panel
+// de Supabase → Table Editor. No hace falta tocar este archivo.
+//
+// La lista de abajo es solo un RESPALDO: se usa si Supabase no
+// responde, para que la tienda nunca quede en blanco.
 // =============================================================
+import { consultar } from './supabase.js';
 
 /** Número de WhatsApp: código de país + número, sin "+" ni espacios. */
 export const WHATSAPP_NUMERO = '573007729675';
 
 /**
- * Lista de productos.
+ * Productos de respaldo (misma forma que llega de Supabase).
  * - id:          único y sin espacios (se usa internamente)
  * - categoria:   se usa para los filtros ("Buzos", "Camisetas", ...)
  * - precio:      en pesos, sin puntos (125000 = $125.000)
@@ -17,7 +22,7 @@ export const WHATSAPP_NUMERO = '573007729675';
  *
  * Object.freeze evita que otra parte del código cambie los datos por error.
  */
-export const PRODUCTOS = Object.freeze([
+const PRODUCTOS_RESPALDO = Object.freeze([
     {
         id: 'calle-base',
         nombre: 'Calle Base',
@@ -62,10 +67,39 @@ export const PRODUCTOS = Object.freeze([
     },
 ]);
 
+// ---------- Carga desde Supabase ----------
+
+let productos = PRODUCTOS_RESPALDO;
+
+/**
+ * Trae productos activos con sus variantes en UNA sola consulta.
+ * "variantes(color,talla,stock)" le pide a Supabase que junte la
+ * tabla relacionada (como un JOIN de SQL).
+ * Devuelve true si cargó de Supabase, false si usó el respaldo.
+ */
+export async function cargarProductos() {
+    try {
+        const datos = await consultar(
+            'productos',
+            'select=id,nombre,categoria,precio,descripcion,imagenes,variantes(color,talla,stock)' +
+                '&activo=eq.true&order=orden.asc',
+        );
+        if (!Array.isArray(datos) || datos.length === 0) throw new Error('Sin productos');
+        productos = Object.freeze(datos);
+        return true;
+    } catch (error) {
+        console.warn('No pude leer Supabase, uso los productos de respaldo:', error.message);
+        return false;
+    }
+}
+
 // ---------- Consultas sobre los datos ----------
 
+/** Todos los productos cargados. */
+export const obtenerProductos = () => productos;
+
 /** Busca un producto por su id. Devuelve undefined si no existe. */
-export const buscarProducto = (id) => PRODUCTOS.find((p) => p.id === id);
+export const buscarProducto = (id) => productos.find((p) => p.id === id);
 
 /** Unidades disponibles de una combinación color + talla. */
 export function stockDe(producto, color, talla) {

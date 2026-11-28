@@ -7,11 +7,17 @@ import { abrirDetalle } from './ui/detalle.js';
 import { abrirCarrito } from './ui/panel-carrito.js';
 import { iniciarMenu } from './ui/menu.js';
 import * as carrito from './carrito.js';
+import { cargarProductos } from './productos.js';
 import { enlaceWhatsApp } from './whatsapp.js';
 import { $ } from './utils.js';
 
 iniciarMenu();
+
+// "await" en el nivel superior: esperamos a Supabase (o al respaldo)
+// antes de pintar el catálogo y de validar el carrito guardado.
+await cargarProductos();
 iniciarCatalogo({ alElegirProducto: abrirDetalle });
+carrito.iniciarCarrito();
 
 // Botón del carrito en el encabezado + contador.
 $('[data-abrir-carrito]').addEventListener('click', abrirCarrito);

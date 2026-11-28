@@ -11,7 +11,7 @@ export function enlaceWhatsApp(texto = '') {
 }
 
 /** Texto del pedido, con una línea por producto. */
-export function mensajePedido(items, total, { nombre, ciudad }) {
+export function mensajePedido(items, total, { nombre, ciudad, numeroPedido }) {
     const lineas = items.map((item) => {
         const producto = buscarProducto(item.id);
         const subtotal = formatearPrecio(producto.precio * item.cantidad);
@@ -19,7 +19,9 @@ export function mensajePedido(items, total, { nombre, ciudad }) {
     });
 
     return [
-        '¡Hola LZ Design! Quiero hacer este pedido:',
+        numeroPedido
+            ? `¡Hola LZ Design! Quiero hacer el pedido #${numeroPedido}:`
+            : '¡Hola LZ Design! Quiero hacer este pedido:',
         '',
         ...lineas,
         '',

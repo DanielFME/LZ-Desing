@@ -9,7 +9,7 @@ import { buscarProducto, stockDe } from './productos.js';
 const CLAVE_GUARDADO = 'lz-carrito-v1';
 
 /** @type {{id: string, color: string, talla: string, cantidad: number}[]} */
-let items = cargar();
+let items = []; // se llena con iniciarCarrito(), cuando ya cargaron los productos
 const suscriptores = new Set();
 
 // ---------- Guardar / cargar del navegador ----------
@@ -50,6 +50,18 @@ function avisarCambio() {
 }
 
 // ---------- API pública ----------
+
+/** Lee el carrito guardado. Llamar DESPUÉS de cargar los productos (para validar el stock real). */
+export function iniciarCarrito() {
+    items = cargar();
+    avisarCambio();
+}
+
+/** Deja el carrito vacío (después de enviar un pedido). */
+export function vaciar() {
+    items = [];
+    avisarCambio();
+}
 
 /** Ejecuta `funcion` ahora y cada vez que el carrito cambie. */
 export function suscribir(funcion) {
