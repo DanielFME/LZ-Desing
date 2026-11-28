@@ -4,11 +4,16 @@
 // llamado "videos". Para publicar uno NO hay que tocar código:
 // se sube el archivo en el panel de Supabase y aparece solo.
 //
-// Truco para enlazar un video a una prenda: que el nombre del
-// archivo EMPIECE con el id del producto. Ejemplos:
-//   calle-base.mp4        → muestra el botón "Ver prenda" de Calle Base
-//   calle-base-2.mp4      → también (otro video de la misma prenda)
-//   vid_20261201.mp4      → se muestra sin enlace (video general)
+// Son videos cortos del día a día (gym, calle, casa) con la ropa
+// puesta. El NOMBRE del archivo es opcional, pero sirve para dos cosas:
+//
+//   1. Si EMPIEZA con el id de un producto → botón "Ver prenda".
+//   2. Las palabras que siguen → frase corta debajo del video.
+//
+//   rumbo-al-gym.mp4               → frase "Rumbo al gym", sin prenda
+//   calle-base-rumbo-al-gym.mp4    → frase "Rumbo al gym" + botón de Calle Base
+//   calle-base.mp4                 → solo el botón de Calle Base
+//   VID_20261201_0815.mp4          → nombre de la cámara: sin frase ni botón
 // =============================================================
 import { SUPABASE_URL } from './config.js';
 import { listarArchivos } from './supabase.js';
@@ -36,6 +41,21 @@ function productoDelArchivo(nombre) {
         .sort((a, b) => b.id.length - a.id.length)[0];
 }
 
+/** Nombres que pone la cámara o WhatsApp solos: no sirven como frase. */
+const NOMBRE_DE_CAMARA = /^(vid|img|pxl|whatsapp|screen|grabaci|trim)|\d{6,}/i;
+
+/**
+ * Convierte el nombre del archivo en una frase legible.
+ * "calle-base-rumbo_al-gym.mp4" con producto calle-base → "Rumbo al gym"
+ */
+function fraseDelArchivo(nombre, producto) {
+    let texto = nombre.replace(/\.[^.]+$/, ''); // quita la extensión (.mp4)
+    if (producto) texto = texto.slice(producto.id.length);
+    texto = texto.replace(/[-_]+/g, ' ').replace(/\s\d{1,2}$/, '').trim(); // "-2" al final = otro video, no frase
+    if (!/[a-záéíóúñ]/i.test(texto) || NOMBRE_DE_CAMARA.test(texto)) return '';
+    return texto.charAt(0).toUpperCase() + texto.slice(1);
+}
+
 /**
  * Trae la lista de videos, del más nuevo al más viejo.
  * Devuelve [] si no hay videos o si Supabase no responde:
@@ -50,10 +70,15 @@ export async function cargarVideos() {
         return archivos
             .filter((archivo) => archivo.id && esVideo(archivo)) // id null = es una subcarpeta
             .slice(0, MAXIMO_VIDEOS)
-            .map((archivo) => ({
-                url: urlPublica(archivo.name),
-                producto: productoDelArchivo(archivo.name) ?? null,
-            }));
+            .map((archivo) => {
+                const producto = productoDelArchivo(archivo.name) ?? null;
+                return {
+                    url: urlPublica(archivo.name),
+                    producto,
+                    frase: fraseDelArchivo(archivo.name, producto),
+                    fecha: archivo.created_at ? new Date(archivo.created_at) : null,
+                };
+            });
     } catch (error) {
         console.warn('No pude leer los videos de Supabase:', error.message);
         return [];

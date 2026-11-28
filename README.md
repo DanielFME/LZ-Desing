@@ -100,10 +100,12 @@ y el pedido igual sale por WhatsApp (sin número).
 
 **Cambiar colores o fuentes:** las variables al inicio de `css/estilos.css`.
 
-## Videos de la ropa
+## Videos del día a día
 
-La sección **En video** muestra sola todo video que esté en Supabase Storage, en la
-carpeta (bucket) `videos`. Mientras no haya ninguno, sale un aviso de "Grabando… muy pronto".
+La sección **Día a día** muestra videos cortos de la vida real (el gym, la calle, la casa)
+con la ropa puesta. Aparece sola todo video que esté en Supabase Storage, en la carpeta
+(bucket) `videos`, del más nuevo al más viejo, cada uno con su "hace 2 días".
+Mientras no haya ninguno, sale un aviso de "Grabando… muy pronto".
 **No hay que tocar código ni volver a publicar la página.**
 
 ### Preparar Supabase (una sola vez)
@@ -119,22 +121,29 @@ Eso crea el bucket `videos` y el permiso para que la página pueda verlos
 3. Botón **Upload file** (Subir archivo) → elige el video → espera a que termine.
 4. Listo. Recarga la tienda y el video aparece de primero.
 
-**Para que salga el botón "Ver prenda"**, ponle al archivo un nombre que empiece
-con el id del producto (está en la tabla `productos`, columna `id`):
+### El nombre del archivo (opcional)
 
-| Nombre del archivo | Qué pasa |
+Si subes el video con el nombre que le puso el celular, sale tal cual, sin texto.
+Si quieres, renómbralo **antes de subirlo** para agregar dos cosas:
+
+- **Una frase corta** debajo del video: escríbela con guiones.
+- **El botón "Ver prenda"**: empieza el nombre con el id del producto
+  (tabla `productos`, columna `id`).
+
+| Nombre del archivo | Qué sale |
 |---|---|
-| `calle-base.mp4` | Sale con el nombre "Calle Base" y el botón que abre esa prenda |
-| `calle-base-2.mp4` | Igual: segundo video de la misma prenda |
-| `zona-heavy-espalda.mp4` | Video de Zona Heavy |
-| `VID_20261201.mp4` | Se muestra como video general, sin botón |
+| `VID_20261201_0815.mp4` | Solo el video |
+| `rumbo-al-gym.mp4` | Frase "Rumbo al gym" |
+| `calle-base-rumbo-al-gym.mp4` | Frase "Rumbo al gym" + "Lleva: Calle Base" con su botón |
+| `calle-base.mp4` | Solo "Lleva: Calle Base" con su botón |
 
 Para renombrar uno ya subido: en Storage, clic en los tres puntos del archivo → *Rename*
 (Renombrar). **Para quitarlo de la tienda:** tres puntos → *Delete* (Borrar).
 
 ### Consejos para grabar
 
-- **Vertical**, como una historia de Instagram, de **15 a 40 segundos**.
+- **Vertical**, como una historia de Instagram. Cortos: **menos de 1 minuto**.
+- Si hablas en el video, mejor en un lugar sin mucho ruido: la gente lo oye con sonido.
 - **Máximo 50 MB por video** (es el límite del plan gratis). Si el archivo pesa más,
   mándatelo por WhatsApp a ti misma y descarga el que llega: WhatsApp lo comprime
   y además lo deja en `.mp4`, que se ve en todos los celulares.

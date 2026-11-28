@@ -1,4 +1,4 @@
-// Pinta la sección "En video". Si todavía no hay videos, muestra el aviso de "muy pronto".
+// Pinta la sección "Día a día". Si todavía no hay videos, muestra el aviso de "muy pronto".
 import { cargarVideos } from '../videos.js';
 import { $, clonarPlantilla } from '../utils.js';
 
@@ -21,7 +21,7 @@ export async function iniciarVideos({ alElegirProducto }) {
     lista.replaceChildren(...videos.map(crearTarjeta));
     revisarVacio();
 
-    function crearTarjeta({ url, producto }) {
+    function crearTarjeta({ url, producto, frase, fecha }) {
         const tarjeta = clonarPlantilla('plantilla-video');
         const video = $('video', tarjeta);
 
@@ -36,13 +36,24 @@ export async function iniciarVideos({ alElegirProducto }) {
             revisarVacio();
         });
 
-        const pie = $('.video__pie', tarjeta);
+        // Etiqueta arriba del video, como en las historias: "Hace 2 días".
+        const cuando = $('.video__cuando', tarjeta);
+        if (fecha) cuando.textContent = haceCuanto(fecha);
+        else cuando.remove();
+
+        // Frase y prenda son opcionales: lo que no haya, se quita.
+        const textoFrase = $('.video__frase', tarjeta);
+        if (frase) textoFrase.textContent = frase;
+        else textoFrase.remove();
+
+        const prenda = $('.video__prenda', tarjeta);
         if (producto) {
-            $('.video__nombre', tarjeta).textContent = producto.nombre;
+            $('.video__nombre', tarjeta).textContent = `Lleva: ${producto.nombre}`;
             $('.video__boton', tarjeta).dataset.id = producto.id;
         } else {
-            pie.remove(); // video general: sin nombre ni botón
+            prenda.remove();
         }
+        if (!frase && !producto) $('.video__pie', tarjeta).remove();
         return tarjeta;
     }
 
@@ -64,4 +75,16 @@ export async function iniciarVideos({ alElegirProducto }) {
         for (const video of lista.querySelectorAll('video')) video.pause();
         alElegirProducto(boton.dataset.id);
     });
+}
+
+// Intl.RelativeTimeFormat arma "hace 3 días" en español sin librerías.
+const relativo = new Intl.RelativeTimeFormat('es', { numeric: 'auto' });
+
+/** Fecha → "hoy", "ayer", "hace 5 días", "hace 2 semanas"... */
+function haceCuanto(fecha) {
+    const dias = Math.round((fecha - Date.now()) / 86_400_000); // negativo = en el pasado
+    if (dias > -7) return relativo.format(dias, 'day');
+    if (dias > -30) return relativo.format(Math.round(dias / 7), 'week');
+    if (dias > -365) return relativo.format(Math.round(dias / 30), 'month');
+    return relativo.format(Math.round(dias / 365), 'year');
 }
