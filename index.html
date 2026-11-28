@@ -69,7 +69,7 @@
 
             <nav id="menu-principal" class="menu" aria-label="Principal">
                 <a href="#coleccion">Colección</a>
-                <a href="#videos">Videos</a>
+                <a href="#videos">Día a día</a>
                 <a href="#nosotros">Historia</a>
                 <a href="#contacto">Contacto</a>
             </nav>
@@ -141,9 +141,9 @@
         <section id="videos" class="seccion seccion--videos" aria-labelledby="titulo-videos">
             <div class="contenedor">
                 <header class="seccion__encabezado">
-                    <p class="etiqueta">En video</p>
-                    <h2 id="titulo-videos" class="seccion__titulo">La ropa en movimiento</h2>
-                    <p class="seccion__bajada">Así se ven y se mueven las prendas puestas. Sin filtros.</p>
+                    <p class="etiqueta">Día a día</p>
+                    <h2 id="titulo-videos" class="seccion__titulo">LZ en la vida real</h2>
+                    <p class="seccion__bajada">Al gym, a la calle, a lo que salga. Así se lleva la ropa de verdad, sin poses y sin filtros.</p>
                 </header>
 
                 <ul class="videos" data-videos hidden></ul>
@@ -154,7 +154,7 @@
                         <svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor"/></svg>
                     </span>
                     <p class="videos-vacio__titulo">Grabando…</p>
-                    <p>Muy pronto vas a ver aquí cada prenda puesta y en movimiento. Mientras tanto, date una vuelta por la colección.</p>
+                    <p>Muy pronto: videos cortos del día a día, del gym a la calle, con la ropa puesta. Mientras tanto, date una vuelta por la colección.</p>
                     <a href="#coleccion" class="boton boton--borde">Ver colección</a>
                 </div>
             </div>
@@ -332,10 +332,16 @@
         <li class="video">
             <!-- controls = botones del navegador; playsinline = en iPhone no abre pantalla completa sola;
                  preload="metadata" = solo baja lo mínimo para la portada (ahorra datos de Supabase) -->
-            <video class="video__reproductor" controls playsinline preload="metadata"></video>
+            <div class="video__marco">
+                <video class="video__reproductor" controls playsinline preload="metadata"></video>
+                <span class="video__cuando"></span>
+            </div>
             <div class="video__pie">
-                <span class="video__nombre"></span>
-                <button type="button" class="video__boton">Ver prenda</button>
+                <p class="video__frase"></p>
+                <div class="video__prenda">
+                    <span class="video__nombre"></span>
+                    <button type="button" class="video__boton">Ver prenda</button>
+                </div>
             </div>
         </li>
     </template>
