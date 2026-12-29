@@ -493,7 +493,7 @@ ul {
 .cinta__pista {
     display: flex;
     width: max-content;
-    animation: desplazar 22s linear infinite;
+    animation: desplazar 66s linear infinite;
 }
 
 .cinta__pista span {
