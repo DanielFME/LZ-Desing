@@ -322,7 +322,7 @@ ul {
 }
 
 /* El nombre se escribe siempre "LzDesing", aunque el texto de alrededor vaya en mayúsculas */
-.nombre-marca {
+span.nombre-marca.nombre-marca {
     text-transform: none;
 }
 
