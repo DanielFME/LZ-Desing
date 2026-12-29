@@ -63,15 +63,13 @@ function fraseDelArchivo(nombre, producto) {
  * Tres historias hechas con las fotos de las prendas (carpeta img/historias/).
  * Van sin fecha ni frase: debajo del círculo sale el nombre de la prenda.
  */
-const historiasDeEjemplo = () =>
-    ['calle-base', 'zona-heavy', 'street-classic']
-        .map((id) => ({
-            url: `img/historias/ejemplo-${id}.mp4`,
-            producto: obtenerProductos().find((p) => p.id === id),
-            frase: '',
-            fecha: null,
-        }))
-        .filter((historia) => historia.producto); // si la prenda ya no está, su ejemplo tampoco
+export const historiasDeEjemplo = () =>
+    (MOSTRAR_EJEMPLOS ? ['calle-base', 'zona-heavy', 'street-classic'] : []).map((id) => ({
+        url: `img/historias/ejemplo-${id}.mp4`,
+        producto: obtenerProductos().find((p) => p.id === id) ?? null, // null = sale sin botón
+        frase: '',
+        fecha: null,
+    }));
 
 /**
  * Los videos de la sección. Con el primer video que subas a Supabase,
@@ -79,8 +77,7 @@ const historiasDeEjemplo = () =>
  */
 export async function cargarVideos() {
     const subidos = await leerVideosSubidos();
-    if (subidos.length > 0 || !MOSTRAR_EJEMPLOS) return subidos;
-    return historiasDeEjemplo();
+    return subidos.length > 0 ? subidos : historiasDeEjemplo();
 }
 
 /**

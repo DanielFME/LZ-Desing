@@ -41,6 +41,17 @@ jobs:
           cp -r index.html 404.html robots.txt sitemap.xml css js img _sitio/
           touch _sitio/.nojekyll
 
+      # El navegador guarda los archivos unos minutos. Si guarda unos viejos y baja otros
+      # nuevos, la página se daña. Por eso les ponemos la versión: main.js?v=abc123.
+      # Solo cambia la copia publicada; tu código queda igual.
+      - name: Ponerle versión a los archivos
+        run: |
+          VERSION="${GITHUB_SHA::8}"
+          sed -i -E "s#(href=\"css/[^\"]+\.css|src=\"js/[^\"]+\.js)\"#\1?v=$VERSION\"#g" _sitio/index.html
+          find _sitio/js -name '*.js' -exec sed -i -E "s#(from '\.[^']+\.js)'#\1?v=$VERSION'#g" {} +
+          grep -q "js/main.js?v=$VERSION" _sitio/index.html
+          grep -q "?v=$VERSION'" _sitio/js/main.js
+
       - name: Configurar Pages
         uses: actions/configure-pages@v5
 
