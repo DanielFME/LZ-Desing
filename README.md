@@ -70,6 +70,7 @@ js/
   config.js           Número de WhatsApp, URL y clave PÚBLICA de Supabase
   supabase.js         Cliente mínimo de Supabase hecho con fetch
   productos.js        Carga productos desde Supabase (+ respaldo local)
+  muestras.js         Conjuntos deportivos de ejemplo (beta): no se pueden pedir
   videos.js           Lee la lista de videos del bucket "videos" de Supabase Storage
   main.js             Punto de entrada: conecta todas las piezas
   carrito.js          Lógica del carrito (agregar, quitar, guardar), sin HTML

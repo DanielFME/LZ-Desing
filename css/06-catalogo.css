@@ -5,7 +5,7 @@
    JavaScript: js/ui/catalogo.js (crea las tarjetas).
    ============================================================= */
 
-/* Fila de botones "Todos", "Buzos", "Camisetas" */
+/* Fila de botones "Todos", "Buzos", "Camisetas", "Deportivo" */
 .filtros {
     display: flex;
     flex-wrap: wrap;
@@ -19,6 +19,28 @@
     /* Tantas columnas como quepan, cada una de mínimo 260px */
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     gap: 1.5rem;
+}
+
+/* Aviso "Muy pronto" (cuando la categoría no tiene productos) */
+.catalogo-vacio {
+    max-width: 560px;
+    margin-inline: auto;
+    padding: clamp(2rem, 6vw, 3.5rem) 1.5rem;
+    border: 2px dashed var(--linea);
+    border-radius: var(--radio);
+    text-align: center;
+    color: var(--crema-suave);
+}
+
+.catalogo-vacio p {
+    margin: 0;
+}
+
+.catalogo-vacio .catalogo-vacio__titulo {
+    margin-bottom: 0.5rem;
+    font-family: var(--fuente-marcador);
+    font-size: 1.8rem;
+    color: var(--crema);
 }
 
 /* ---------- Tarjeta de producto ---------- */
@@ -62,8 +84,9 @@
     transform: scale(1.05);
 }
 
-/* Letrero "Agotado" sobre la foto */
-.producto__agotado {
+/* Letreros "Agotado" y "Muestra" sobre la foto */
+.producto__agotado,
+.producto__muestra {
     position: absolute;
     top: 1rem;
     left: -0.5rem;
@@ -74,6 +97,11 @@
     font-size: 0.8rem;
     text-transform: uppercase;
     letter-spacing: 0.1em;
+}
+
+.producto__muestra {
+    background: var(--naranja);
+    color: var(--negro);
 }
 
 /* Textos debajo de la foto */

@@ -33,6 +33,11 @@
     background: #d9d9d9;
 }
 
+/* Foto más alta que ancha: se ve completa, sin recortar (la clase la pone detalle.js) */
+.detalle__imagen--vertical {
+    object-fit: contain;
+}
+
 .detalle__info {
     padding: 2rem;
 }

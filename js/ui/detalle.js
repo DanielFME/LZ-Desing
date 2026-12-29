@@ -92,7 +92,10 @@ function pintarCompra() {
     const disponible = estado.talla ? carrito.disponibleParaAgregar(varianteActual()) : 0;
     textoStock.className = 'detalle__stock';
 
-    if (!estado.talla) {
+    if (estado.producto.muestra) {
+        textoStock.textContent = 'Es una muestra: todavía no se puede pedir.';
+        textoStock.classList.add('detalle__stock--pocas');
+    } else if (!estado.talla) {
         textoStock.textContent = 'Elige una talla.';
     } else if (disponible <= 0) {
         textoStock.textContent = 'Ya tienes en el carrito todas las unidades de esta talla.';
@@ -153,4 +156,11 @@ botonAgregar.addEventListener('click', () => {
 // Cerrar al hacer clic en el fondo oscuro (fuera de la caja).
 dialogo.addEventListener('click', (evento) => {
     if (evento.target === dialogo) dialogo.close();
+});
+
+// ---------- Fotos verticales ----------
+// Una foto más alta que ancha (de cuerpo entero, como un conjunto) se muestra
+// completa: si se recorta, no se ven bien las dos piezas. El estilo está en css/11-detalle.css.
+$('[data-detalle-imagen]', dialogo).addEventListener('load', ({ target }) => {
+    target.classList.toggle('detalle__imagen--vertical', target.naturalHeight > target.naturalWidth);
 });

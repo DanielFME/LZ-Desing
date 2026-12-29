@@ -8,6 +8,7 @@
 // responde, para que la tienda nunca quede en blanco.
 // =============================================================
 import { consultar } from './supabase.js';
+import { conMuestras } from './muestras.js';
 
 /**
  * Productos de respaldo (misma forma que llega de Supabase).
@@ -68,7 +69,7 @@ const PRODUCTOS_RESPALDO = Object.freeze([
 
 // La lista que usa toda la tienda. Empieza con el respaldo y se
 // reemplaza por la de Supabase cuando esta responde.
-let productos = PRODUCTOS_RESPALDO;
+let productos = conMuestras(PRODUCTOS_RESPALDO);
 
 /**
  * Trae productos activos con sus variantes en UNA sola consulta.
@@ -84,7 +85,7 @@ export async function cargarProductos() {
                 '&activo=eq.true&order=orden.asc',
         );
         if (!Array.isArray(datos) || datos.length === 0) throw new Error('Sin productos');
-        productos = Object.freeze(datos);
+        productos = Object.freeze(conMuestras(datos));
         return true;
     } catch (error) {
         console.warn('No pude leer Supabase, uso los productos de respaldo:', error.message);

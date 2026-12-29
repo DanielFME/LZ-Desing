@@ -30,7 +30,7 @@ function cargar() {
         return guardado
             .map(({ id, color, talla, cantidad }) => {
                 const producto = buscarProducto(id);
-                if (!producto) return null;
+                if (!producto || producto.muestra) return null;
                 const maximo = stockDe(producto, color, talla);
                 const cant = Math.min(Number.parseInt(cantidad, 10) || 0, maximo);
                 return cant > 0 ? { id, color, talla, cantidad: cant } : null;
@@ -91,7 +91,7 @@ export function cantidadEnCarrito(variante) {
 /** Cuántas unidades más se pueden agregar sin pasar el stock. */
 export function disponibleParaAgregar(variante) {
     const producto = buscarProducto(variante.id);
-    if (!producto) return 0;
+    if (!producto || producto.muestra) return 0; // las muestras no se pueden pedir
     return stockDe(producto, variante.color, variante.talla) - cantidadEnCarrito(variante);
 }
 
