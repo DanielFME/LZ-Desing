@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+  <!-- Dibujo provisional: cámbialo por la foto real del conjunto -->
+  <rect width="900" height="1200" fill="#d9d9d9"/>
+  <path d="M345 180 L372 180 Q385 270 450 275 Q515 270 528 180 L555 180 Q562 270 602 310 L592 430 Q450 455 308 430 L298 310 Q338 270 345 180Z" fill="#7d2039" stroke="#c9768b" stroke-width="5" stroke-linejoin="round"/><path d="M306 402 Q450 428 594 402" fill="none" stroke="#c9768b" stroke-width="5"/>
+  <path d="M330 545 Q450 565 570 545 L618 830 Q545 850 474 835 L450 715 L426 835 Q355 850 282 830Z" fill="#7d2039" stroke="#c9768b" stroke-width="5" stroke-linejoin="round"/><path d="M318 598 Q450 622 582 598 M450 612 L450 720 M296 745 L311 660 M604 745 L589 660" fill="none" stroke="#c9768b" stroke-width="5" stroke-linecap="round"/>
+  <text x="450" y="1105" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="700" letter-spacing="6" fill="#555">DIBUJO DE MUESTRA</text>
+</svg>

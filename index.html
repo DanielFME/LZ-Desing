@@ -206,6 +206,14 @@
 
                 <!-- Aquí JavaScript pone las tarjetas, copiando "plantilla-producto" (al final de este archivo) -->
                 <ul class="catalogo" data-catalogo></ul>
+
+                <!-- Se muestra al tocar una categoría que todavía no tiene productos -->
+                <div role="status">
+                    <div class="catalogo-vacio" data-catalogo-vacio hidden>
+                        <p class="catalogo-vacio__titulo">Muy pronto</p>
+                        <p>Estamos preparando los conjuntos de gym para mujer.</p>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -410,6 +418,7 @@
                 <span class="producto__media">
                     <img class="producto__imagen" alt="" loading="lazy" width="400" height="400">
                     <span class="producto__agotado" hidden>Agotado</span>
+                    <span class="producto__muestra" hidden>Muestra</span>
                 </span>
                 <span class="producto__info">
                     <span class="producto__categoria"></span>

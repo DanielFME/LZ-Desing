@@ -10,6 +10,10 @@ import { $, clonarPlantilla, crearOpcion, formatearPrecio, unicos } from '../uti
 // Nombre del filtro que muestra todo.
 const TODOS = 'Todos';
 
+// Categorías que salen siempre, aunque todavía no tengan productos.
+// Escríbelas IGUAL que en la columna "categoria" de Supabase (con la misma mayúscula).
+const CATEGORIAS_FIJAS = ['Deportivo'];
+
 /**
  * Enciende el catálogo. "alElegirProducto" es la función que se llama
  * cuando el cliente toca una tarjeta (main.js le pasa abrirDetalle).
@@ -18,12 +22,18 @@ const TODOS = 'Todos';
 export function iniciarCatalogo({ alElegirProducto }) {
     const contenedorFiltros = $('[data-filtros]');
     const lista = $('[data-catalogo]');
+    const avisoVacio = $('[data-catalogo-vacio]');
     let categoriaActiva = TODOS;
 
-    // Un botón por cada categoría que exista en los productos, más "Todos".
+    // Un botón por cada categoría que exista en los productos, más "Todos" y las fijas.
+    // unicos() quita los repetidos: cuando haya productos deportivos no salen dos botones.
     // Si en Supabase agregas una categoría nueva, su filtro aparece solo.
     function pintarFiltros() {
-        const categorias = [TODOS, ...unicos(obtenerProductos().map((p) => p.categoria))];
+        const categorias = unicos([
+            TODOS,
+            ...obtenerProductos().map((p) => p.categoria),
+            ...CATEGORIAS_FIJAS,
+        ]);
         const botones = categorias.map((categoria) =>
             crearOpcion({
                 texto: categoria,
@@ -35,12 +45,14 @@ export function iniciarCatalogo({ alElegirProducto }) {
         contenedorFiltros.replaceChildren(...botones);
     }
 
-    // Muestra solo los productos de la categoría elegida.
+    // Muestra solo los productos de la categoría elegida, o "Muy pronto" si no hay ninguno.
     function pintarProductos() {
         const visibles = obtenerProductos().filter(
-            (p) => categoriaActiva === TODOS || p.categoria === categoriaActiva,
+            // En "Todos" no salen las muestras (js/muestras.js), solo lo que se puede pedir.
+            (p) => (categoriaActiva === TODOS ? !p.muestra : p.categoria === categoriaActiva),
         );
         lista.replaceChildren(...visibles.map(crearTarjeta));
+        avisoVacio.hidden = visibles.length > 0;
     }
 
     // Copia la plantilla y la llena con los datos de UN producto.
@@ -58,6 +70,7 @@ export function iniciarCatalogo({ alElegirProducto }) {
         $('.producto__tallas', tarjeta).textContent = tallas.join(' · ');
         $('.producto__precio', tarjeta).textContent = formatearPrecio(producto.precio);
         $('.producto__agotado', tarjeta).hidden = !agotado;
+        $('.producto__muestra', tarjeta).hidden = !producto.muestra;
 
         const boton = $('.producto__boton', tarjeta);
         boton.dataset.id = producto.id;

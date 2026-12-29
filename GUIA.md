@@ -54,9 +54,47 @@ En `index.html`, busca con **Ctrl+F** el nombre de la sección en mayúsculas:
 | Precio, nombre o descripción de una prenda | Supabase → tabla `productos` |
 | Tallas, colores y stock | Supabase → tabla `variantes` |
 | Agregar una prenda | Supabase (pasos en el [README](README.md)) |
+| Los botones que salen siempre ("Deportivo") | `js/ui/catalogo.js` → `CATEGORIAS_FIJAS` |
+| El aviso "Muy pronto" de una categoría vacía | `index.html` → busca `data-catalogo-vacio` |
 | Subir un video | Supabase → Storage → `videos` (pasos en el [README](README.md)) |
 | El número de WhatsApp que recibe los pedidos | `js/config.js` |
 | Lo que dice el mensaje del pedido | `js/whatsapp.js` → `mensajePedido` |
+
+## Conjuntos deportivos: de la muestra al producto real
+
+Los conjuntos que salen en **Deportivo** son ejemplos inventados. Tienen el letrero "Muestra"
+y nadie los puede pedir.
+
+**Cambiar una muestra:** abre `js/muestras.js`. Cambia lo que está entre comillas en `nombre`,
+`descripcion` o `tallasDe('Negro')` (el color), y el número de `precio` (sin puntos: `130000`).
+
+**Cambiar su foto:** copia la foto en `img/muestras/` con un nombre sin espacios ni tildes y escribe
+ese nombre en `imagenes`, por ejemplo `['img/muestras/mi-foto.jpg']`. Se ve mejor vertical, con
+el conjunto completo en el centro.
+
+**Esconder las muestras:** en `js/muestras.js` cambia `MOSTRAR_MUESTRAS = true` por `false`.
+Saldrá el aviso "Muy pronto".
+
+**Vender un conjunto de verdad:**
+
+1. Copia la foto en `img/` y sube ese cambio a GitHub.
+2. En Supabase abre **SQL Editor** → **New query**, pega esto, cambia los datos y pulsa **Run**:
+
+```sql
+insert into public.productos (id, nombre, categoria, precio, descripcion, imagenes, orden) values
+    ('conjunto-negro', 'Nombre del conjunto', 'Deportivo', 130000,
+     'Descripción del conjunto.', array['img/mi-foto.jpg'], 4);
+
+-- Una línea por cada talla; el número del final es cuántos tienes.
+insert into public.variantes (producto_id, color, talla, stock) values
+    ('conjunto-negro', 'Negro', 'S', 2),
+    ('conjunto-negro', 'Negro', 'M', 3),
+    ('conjunto-negro', 'Negro', 'L', 1);
+```
+
+El `id` (`conjunto-negro`) va en minúsculas y con guiones, distinto para cada conjunto e igual en
+las dos partes. Con el primer conjunto real, las muestras desaparecen solas. Después cambias precio
+y stock en **Table Editor**, como con las demás prendas.
 
 ## Tres reglas para no romper nada
 
