@@ -5,7 +5,7 @@
 // De dónde salen los videos y sus frases: js/videos.js.
 // El video a pantalla completa: js/ui/historia.js.
 // =============================================================
-import { cargarVideos } from '../videos.js';
+import { cargarVideos, historiasDeEjemplo } from '../videos.js';
 import { abrirHistorias } from './historia.js';
 import { $, clonarPlantilla } from '../utils.js';
 
@@ -37,10 +37,8 @@ export async function iniciarVideos({ alElegirProducto }) {
     const lista = $('[data-historias]');
     const vacio = $('[data-historias-vacio]');
 
-    let historias = (await cargarVideos()).map((video) => ({
-        ...video,
-        cuando: video.fecha ? haceCuanto(video.fecha) : '',
-    }));
+    let historias = [];
+    let probamosEjemplos = false;
     const vistas = leerVistas();
     const circulos = new Map(); // historia → su botón
 
@@ -50,8 +48,15 @@ export async function iniciarVideos({ alElegirProducto }) {
         vacio.hidden = historias.length > 0;
     };
 
-    lista.replaceChildren(...historias.map(crearCirculo));
-    revisarVacio();
+    function pintar(videos) {
+        historias = videos.map((video) => ({
+            ...video,
+            cuando: video.fecha ? haceCuanto(video.fecha) : '',
+        }));
+        lista.replaceChildren(...historias.map(crearCirculo));
+        revisarVacio();
+    }
+    pintar(await cargarVideos());
 
     // Copia la plantilla y la llena con los datos de UNA historia.
     function crearCirculo(historia) {
@@ -75,7 +80,11 @@ export async function iniciarVideos({ alElegirProducto }) {
         portada.addEventListener('error', () => {
             historias = historias.filter((otra) => otra !== historia);
             elemento.remove();
-            revisarVacio();
+            // Si ninguno de los subidos sirvió, salen los de ejemplo (una sola vez).
+            if (historias.length === 0 && !probamosEjemplos) {
+                probamosEjemplos = true;
+                pintar(historiasDeEjemplo());
+            } else revisarVacio();
         });
         portada.src = `${historia.url}#t=0.1`;
         return elemento;
