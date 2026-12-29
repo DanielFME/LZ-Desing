@@ -41,7 +41,7 @@ En `index.html`, busca con **Ctrl+F** el nombre de la sección en mayúsculas:
 |---|---|
 | El menú | `ENCABEZADO` |
 | El título grande y la foto del gato | `INICIO` |
-| Las palabras de la cinta | `CINTA` (hay dos líneas iguales, cambia las dos) |
+| Las palabras de la cinta | `CINTA` (hay seis líneas iguales, cámbialas todas) |
 | Los títulos del catálogo | `CATÁLOGO` |
 | Los puntos 01, 02 y 03 | `VALORES` |
 | La historia de la marca | `HISTORIA` |

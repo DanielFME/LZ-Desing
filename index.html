@@ -17,7 +17,7 @@
             CATÁLOGO ............... filtros y productos (los productos vienen de Supabase)
             VIDEOS ................. sección "Día a día" (los videos vienen de Supabase)
             VALORES ................ los puntos 01, 02 y 03
-            HISTORIA ............... "La marca detrás del estilo"
+            HISTORIA ............... "La marca detrás del estilo" (escondida)
             CONTACTO ............... WhatsApp y correo
             PIE DE PÁGINA .......... la última línea
             DETALLE DE PRODUCTO .... ventana que se abre al tocar un producto
@@ -122,7 +122,7 @@
         <div class="contenedor encabezado__fila">
             <!-- Logo y nombre -->
             <a class="marca" href="#inicio" aria-label="LzDesing, ir al inicio">
-                <img src="img/Lz%20Desing.jpeg" alt="" class="marca__logo" width="44" height="44">
+                <img src="img/Gato.jpeg" alt="" class="marca__logo" width="44" height="44">
                 <span class="marca__texto">Lz<span>Desing</span></span>
             </a>
 
@@ -130,7 +130,7 @@
             <nav id="menu-principal" class="menu" aria-label="Principal">
                 <a href="#coleccion">Colección</a>
                 <a href="#videos">Día a día</a>
-                <a href="#nosotros">Historia</a>
+                <!-- <a href="#nosotros">Historia</a> -->
                 <a href="#contacto">Contacto</a>
             </nav>
 
@@ -155,7 +155,7 @@
         <section id="inicio" class="hero">
             <div class="contenedor hero__grid">
                 <div class="hero__texto">
-                    <p class="etiqueta">Hecho en Bogotá · Desde la familia</p>
+                    <p class="etiqueta">Estilo que nace en Bogotá</p>
                     <!-- Título gigante. Lo que va en "resaltado" sale con fondo naranja -->
                     <h1 class="hero__titulo">
                         Vestimos <span class="resaltado">la calle</span> y el hogar.
@@ -165,7 +165,7 @@
                     </p>
                     <div class="hero__acciones">
                         <a href="#coleccion" class="boton boton--principal">Ver colección</a>
-                        <a href="#nosotros" class="boton boton--borde">Nuestra historia</a>
+                        <!-- <a href="#nosotros" class="boton boton--borde">Nuestra historia</a> -->
                     </div>
                 </div>
 
@@ -179,11 +179,15 @@
 
         <!-- ==================== CINTA ====================
              La franja naranja que se mueve.
-             Las dos líneas de <span> son iguales a propósito: así la vuelta no se corta.
-             Si cambias una, cambia la otra igual.
+             Las seis líneas de <span> son iguales a propósito: así la vuelta no se corta.
+             Si cambias una, cambia las otras igual. Deja siempre un número par de líneas.
              Estilos y velocidad: css/05-inicio.css -->
         <div class="cinta" aria-hidden="true">
             <div class="cinta__pista">
+                <span>Don't worry</span><span>Trust in the process</span><span class="nombre-marca">LzDesing</span><span>Bogotá</span>
+                <span>Don't worry</span><span>Trust in the process</span><span class="nombre-marca">LzDesing</span><span>Bogotá</span>
+                <span>Don't worry</span><span>Trust in the process</span><span class="nombre-marca">LzDesing</span><span>Bogotá</span>
+                <span>Don't worry</span><span>Trust in the process</span><span class="nombre-marca">LzDesing</span><span>Bogotá</span>
                 <span>Don't worry</span><span>Trust in the process</span><span class="nombre-marca">LzDesing</span><span>Bogotá</span>
                 <span>Don't worry</span><span>Trust in the process</span><span class="nombre-marca">LzDesing</span><span>Bogotá</span>
             </div>
@@ -196,9 +200,11 @@
         <section id="coleccion" class="seccion" aria-labelledby="titulo-coleccion">
             <div class="contenedor">
                 <header class="seccion__encabezado">
-                    <p class="etiqueta">Colección</p>
-                    <h2 id="titulo-coleccion" class="seccion__titulo">Drop actual</h2>
-                    <p class="seccion__bajada">Elige prenda, color y talla. Pides por WhatsApp y coordinamos pago y envío.</p>
+                    <p class="etiqueta">Nuestras Colecciones</p>
+                    <h2 id="titulo-coleccion" class="seccion__titulo">Descubre tu propio estilo</h2>
+                    <p class="seccion__bajada">Estilo deportivo y urbano a tu medida. Escoge diseño,
+                        talla y color, y pide por WhatsApp con asesoría personalizada.
+                    </p>
                 </header>
 
                 <!-- Aquí JavaScript pone los botones "Todos", "Buzos", "Camisetas"... -->
@@ -224,9 +230,9 @@
         <section id="videos" class="seccion seccion--videos" aria-labelledby="titulo-videos">
             <div class="contenedor">
                 <header class="seccion__encabezado">
-                    <p class="etiqueta">Día a día</p>
-                    <h2 id="titulo-videos" class="seccion__titulo"><span class="nombre-marca">LzDesing</span> en la vida real</h2>
-                    <p class="seccion__bajada">Al gym, a la calle, a lo que salga. Así se lleva la ropa de verdad, sin poses y sin filtros.</p>
+                    <p class="etiqueta">Experiencia <span class="nombre-marca">LzDesing</span></p>
+                    <h2 id="titulo-videos" class="seccion__titulo">Estilo que te acompaña</h2>
+                    <p class="seccion__bajada">Ropa deportiva y urbana para cada momento</p>
                 </header>
 
                 <!-- Aquí JavaScript pone los videos, copiando "plantilla-video" -->
@@ -255,8 +261,9 @@
                 <ul class="valores">
                     <li class="valor">
                         <span class="valor__numero">01</span>
-                        <h3>Estilo calle</h3>
-                        <p>Una estética auténtica, con actitud y personalidad propia.</p>
+                        <h3>Estilo urbano</h3>
+                        <p>Prendas auténticas con actitud, versatilidad y personalidad
+                            propia para destacar en tu día a día.</p>
                     </li>
                     <li class="valor">
                         <span class="valor__numero">02</span>
@@ -272,9 +279,11 @@
             </div>
         </section>
 
-        <!-- ==================== HISTORIA ====================
-             La historia de la marca y sus tres pilares.
-             Estilos: css/09-historia.css -->
+        <!-- ==================== HISTORIA (ESCONDIDA) ====================
+             La historia de la marca y sus tres pilares. Estilos: css/09-historia.css
+             Para mostrarla otra vez: borra la línea "ESCONDIDO" de abajo y la de "FIN DE LO ESCONDIDO",
+             y haz lo mismo con los enlaces a #nosotros del menú y de la portada. -->
+        <!-- ESCONDIDO
         <section id="nosotros" class="seccion" aria-labelledby="titulo-historia">
             <div class="contenedor historia">
                 <div>
@@ -292,6 +301,7 @@
                 </div>
             </div>
         </section>
+        FIN DE LO ESCONDIDO -->
 
         <!-- ==================== CONTACTO ====================
              Botones de WhatsApp y correo.

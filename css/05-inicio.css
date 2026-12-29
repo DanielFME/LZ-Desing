@@ -73,11 +73,11 @@
     margin-block: 1rem;
 }
 
-/* 22s = lo que tarda en dar la vuelta. Más segundos = más lenta */
+/* 66s = lo que tarda en dar la vuelta. Más segundos = más lenta */
 .cinta__pista {
     display: flex;
     width: max-content;
-    animation: desplazar 22s linear infinite;
+    animation: desplazar 66s linear infinite;
 }
 
 .cinta__pista span {
