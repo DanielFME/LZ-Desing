@@ -5,10 +5,14 @@
 // Estilos: css/12-carrito.css
 // Las cuentas (sumar, quitar, total) están en js/carrito.js.
 // =============================================================
+import { COSTO_ENVIO } from '../config.js';
 import { buscarProducto } from '../productos.js';
 import * as carrito from '../carrito.js';
 import { enlaceWhatsApp, mensajePedido } from '../whatsapp.js';
 import { llamarFuncion } from '../supabase.js';
+import * as pedido from '../pedido.js';
+import { pintarInformacion } from './informacion.js';
+import { abrirVentana, cerrarVentana } from './ventanas.js';
 import { $, clonarPlantilla, formatearPrecio, mostrarAviso } from '../utils.js';
 
 // ---------- Partes del panel (los data-... de index.html) ----------
@@ -17,12 +21,14 @@ const lista = $('[data-carrito-lista]', dialogo);
 const textoVacio = $('[data-carrito-vacio]', dialogo);
 const formulario = $('[data-form-pedido]', dialogo);
 const total = $('[data-carrito-total]', dialogo);
+const pedidoListo = $('[data-pedido-listo]', dialogo);
+const textoError = $('[data-carrito-error]', dialogo);
 
 // ---------- Abrir y pintar ----------
 
 /** Abre el panel (lo usa el botón del encabezado). */
 export function abrirCarrito() {
-    dialogo.showModal();
+    abrirVentana(dialogo);
 }
 
 /** Copia la plantilla y la llena con UNA prenda del carrito. */
@@ -47,8 +53,21 @@ function crearItem(item) {
 function pintar(items) {
     lista.replaceChildren(...items.map(crearItem));
     textoVacio.hidden = items.length > 0;
-    formulario.hidden = items.length === 0;
-    total.textContent = formatearPrecio(carrito.totalPrecio());
+
+    // Si este mismo carrito ya se pidió, en vez del formulario sale "Abrir WhatsApp otra vez".
+    const pendiente = items.length > 0 ? pedido.pedidoSinCambios() : null;
+    formulario.hidden = items.length === 0 || pendiente !== null;
+    pedidoListo.hidden = pendiente === null;
+    if (pendiente) {
+        $('[data-pedido-enlace]', dialogo).href = pendiente.enlace;
+        $('[data-pedido-texto]', dialogo).textContent = pendiente.numero
+            ? `Tu pedido #${pendiente.numero} está listo. ¿Ya enviaste el mensaje en WhatsApp?`
+            : 'Tu pedido está listo. ¿Ya enviaste el mensaje en WhatsApp?';
+    }
+    textoError.hidden = true;
+    $('[data-carrito-prendas]', dialogo).textContent = formatearPrecio(carrito.totalPrecio());
+    $('[data-carrito-envio]', dialogo).textContent = formatearPrecio(COSTO_ENVIO);
+    total.textContent = formatearPrecio(carrito.totalPrecio() + COSTO_ENVIO);
 }
 
 // ---------- Botones −, + y ✕ de cada prenda ----------
@@ -91,7 +110,7 @@ async function registrarPedido(items, nombre, ciudad) {
  *   1. Lee el nombre y la ciudad.
  *   2. Registra el pedido en Supabase, que devuelve el número de pedido.
  *   3. Abre WhatsApp con el mensaje ya escrito.
- *   4. Vacía el carrito y muestra el aviso de gracias.
+ *   4. Deja el carrito guardado y pregunta si el mensaje sí se envió.
  */
 formulario.addEventListener('submit', async (evento) => {
     evento.preventDefault(); // que el formulario no recargue la página
@@ -110,29 +129,42 @@ formulario.addEventListener('submit', async (evento) => {
     if (ventana) ventana.opener = null; // la pestaña nueva no puede controlar esta página
 
     boton.disabled = true;
+    textoError.hidden = true;
     try {
         const numeroPedido = await registrarPedido(items, nombre, ciudad);
-        const enlace = enlaceWhatsApp(mensajePedido(items, total, { nombre, ciudad, numeroPedido }));
+        const enlace = enlaceWhatsApp(
+            mensajePedido(items, total, { nombre, ciudad, numeroPedido, reemplazaA: pedido.numeroAnterior() }),
+        );
+
+        // Guardar va primero: si WhatsApp abre en esta misma pestaña, la página se va.
+        pedido.guardarPendiente({ numero: numeroPedido, enlace });
+        pintar(carrito.obtenerItems());
 
         if (ventana) ventana.location.href = enlace;
         else window.location.href = enlace; // si el navegador bloqueó la pestaña
-
-        carrito.vaciar();
-        formulario.reset();
-        dialogo.close();
-        mostrarAviso(numeroPedido ? `Pedido #${numeroPedido} enviado. ¡Gracias!` : 'Pedido listo en WhatsApp. ¡Gracias!');
     } catch (error) {
         ventana?.close();
-        mostrarAviso(`No se pudo hacer el pedido: ${error.message}`);
+        textoError.textContent = `No se pudo hacer el pedido: ${error.message}`;
+        textoError.hidden = false;
     } finally {
         boton.disabled = false;
     }
 });
 
-// Cerrar al hacer clic en el fondo oscuro (fuera del panel).
-dialogo.addEventListener('click', (evento) => {
-    if (evento.target === dialogo) dialogo.close();
+// "Ya lo envié": ahora sí se vacía el carrito.
+$('[data-pedido-enviado]', dialogo).addEventListener('click', () => {
+    pedido.olvidarPendiente();
+    carrito.vaciar();
+    formulario.reset();
+    cerrarVentana(dialogo, () => mostrarAviso('¡Gracias! Te respondemos por WhatsApp.'));
 });
+
+// Carrito vacío → "Ver colección".
+$('[data-ir-coleccion]', dialogo).addEventListener('click', () => {
+    cerrarVentana(dialogo, () => $('#coleccion').scrollIntoView());
+});
+
+pintarInformacion($('[data-carrito-informacion]', dialogo), { temas: ['envios', 'pagos'] });
 
 // Conecta el panel con el carrito: desde aquí, cada cambio se pinta solo.
 carrito.suscribir(pintar);

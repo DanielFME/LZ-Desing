@@ -11,6 +11,13 @@
  */
 export const WHATSAPP_NUMERO = '573007729675';
 
+/**
+ * Lo que cuesta el envío en Bogotá, en pesos y sin puntos (8000 = $8.000).
+ * Se suma al total del carrito y al mensaje de WhatsApp.
+ * ⚠️ Si lo cambias, cambia también el texto de "envios" en js/informacion.js.
+ */
+export const COSTO_ENVIO = 8000;
+
 // ---------- Supabase (la base de datos) ----------
 // Esta clave es PÚBLICA a propósito (empieza por sb_publishable_):
 // la protección real son las reglas RLS de supabase/esquema.sql.

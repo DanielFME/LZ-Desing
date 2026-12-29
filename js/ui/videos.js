@@ -1,88 +1,91 @@
 // =============================================================
 // INTERFAZ: VIDEOS
-// Pinta la sección "Día a día". Si no hay videos, muestra "Grabando…".
-// HTML: sección VIDEOS y plantilla-video · Estilos: css/07-videos.css
+// Pinta los círculos de "Día a día". Al tocar uno se abre la historia.
+// HTML: sección VIDEOS y plantilla-circulo · Estilos: css/07-videos.css
 // De dónde salen los videos y sus frases: js/videos.js.
+// El video a pantalla completa: js/ui/historia.js.
 // =============================================================
 import { cargarVideos } from '../videos.js';
+import { abrirHistorias } from './historia.js';
 import { $, clonarPlantilla } from '../utils.js';
 
+const CLAVE_VISTAS = 'lz-historias-vistas-v1';
+
+/** Las historias que este cliente ya vio (para pintar el aro gris). */
+function leerVistas() {
+    try {
+        const guardado = JSON.parse(localStorage.getItem(CLAVE_VISTAS));
+        return new Set(Array.isArray(guardado) ? guardado : []);
+    } catch {
+        return new Set();
+    }
+}
+
+function guardarVistas(vistas) {
+    try {
+        localStorage.setItem(CLAVE_VISTAS, JSON.stringify([...vistas]));
+    } catch {
+        // Sin almacenamiento: el aro gris dura mientras la página esté abierta.
+    }
+}
+
 /**
- * Enciende la sección. "alElegirProducto" se llama al tocar "Ver prenda".
+ * Enciende la sección. "alElegirProducto" se llama al tocar "Ver" la prenda.
  * @param {{ alElegirProducto: (id: string) => void }} opciones
  */
 export async function iniciarVideos({ alElegirProducto }) {
-    const lista = $('[data-videos]');
-    const vacio = $('[data-videos-vacio]');
+    const lista = $('[data-historias]');
+    const vacio = $('[data-historias-vacio]');
 
-    const videos = await cargarVideos();
+    let historias = (await cargarVideos()).map((video) => ({
+        ...video,
+        cuando: video.fecha ? haceCuanto(video.fecha) : '',
+    }));
+    const vistas = leerVistas();
+    const circulos = new Map(); // historia → su botón
 
-    // Muestra el aviso si no quedó ningún video en la lista.
+    // Muestra el mensaje del gato si no quedó ninguna historia.
     const revisarVacio = () => {
-        const hayVideos = lista.children.length > 0;
-        lista.hidden = !hayVideos;
-        vacio.hidden = hayVideos;
+        lista.hidden = historias.length === 0;
+        vacio.hidden = historias.length > 0;
     };
 
-    lista.replaceChildren(...videos.map(crearTarjeta));
+    lista.replaceChildren(...historias.map(crearCirculo));
     revisarVacio();
 
-    // Copia la plantilla y la llena con los datos de UN video.
-    function crearTarjeta({ url, producto, frase, fecha }) {
-        const tarjeta = clonarPlantilla('plantilla-video');
-        const video = $('video', tarjeta);
+    // Copia la plantilla y la llena con los datos de UNA historia.
+    function crearCirculo(historia) {
+        const elemento = clonarPlantilla('plantilla-circulo');
+        const boton = $('.circulo', elemento);
+        circulos.set(historia, boton);
+
+        // Debajo del círculo: la frase, o la prenda, o hace cuánto se subió.
+        const texto = historia.frase || historia.producto?.nombre || historia.cuando || 'LzDesing';
+        $('.circulo__texto', boton).textContent = texto;
+        boton.setAttribute('aria-label', `Ver historia: ${texto}`);
+        boton.classList.toggle('circulo--vista', vistas.has(historia.url));
+        boton.addEventListener('click', () =>
+            abrirHistorias(historias, historias.indexOf(historia), { alVer, alElegirProducto }),
+        );
 
         // "#t=0.1" hace que el navegador muestre el primer cuadro como portada.
-        video.src = `${url}#t=0.1`;
-        video.setAttribute('aria-label', producto ? `Video de ${producto.nombre}` : 'Video de LzDesing');
-
+        const portada = $('video', boton);
         // Si el celular grabó en un formato que este navegador no reproduce,
-        // quitamos la tarjeta en vez de mostrar un cuadro roto.
-        video.addEventListener('error', () => {
-            tarjeta.remove();
+        // quitamos el círculo en vez de mostrar uno roto.
+        portada.addEventListener('error', () => {
+            historias = historias.filter((otra) => otra !== historia);
+            elemento.remove();
             revisarVacio();
         });
-
-        // Etiqueta arriba del video, como en las historias: "Hace 2 días".
-        const cuando = $('.video__cuando', tarjeta);
-        if (fecha) cuando.textContent = haceCuanto(fecha);
-        else cuando.remove();
-
-        // Frase y prenda son opcionales: lo que no haya, se quita.
-        const textoFrase = $('.video__frase', tarjeta);
-        if (frase) textoFrase.textContent = frase;
-        else textoFrase.remove();
-
-        const prenda = $('.video__prenda', tarjeta);
-        if (producto) {
-            $('.video__nombre', tarjeta).textContent = `Lleva: ${producto.nombre}`;
-            $('.video__boton', tarjeta).dataset.id = producto.id;
-        } else {
-            prenda.remove();
-        }
-        if (!frase && !producto) $('.video__pie', tarjeta).remove();
-        return tarjeta;
+        portada.src = `${historia.url}#t=0.1`;
+        return elemento;
     }
 
-    // Que suene un solo video a la vez: al darle play a uno, pausamos los demás.
-    // "play" no burbujea, por eso usamos captura (el true del final).
-    lista.addEventListener(
-        'play',
-        (evento) => {
-            for (const otro of lista.querySelectorAll('video')) {
-                if (otro !== evento.target) otro.pause();
-            }
-        },
-        true,
-    );
-
-    // Botón "Ver prenda": pausa los videos y abre el detalle del producto.
-    lista.addEventListener('click', (evento) => {
-        const boton = evento.target.closest('[data-id]');
-        if (!boton) return;
-        for (const video of lista.querySelectorAll('video')) video.pause();
-        alElegirProducto(boton.dataset.id);
-    });
+    function alVer(historia) {
+        circulos.get(historia).classList.add('circulo--vista');
+        vistas.add(historia.url);
+        guardarVistas(vistas);
+    }
 }
 
 // Intl.RelativeTimeFormat arma "hace 3 días" en español sin librerías.

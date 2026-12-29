@@ -13,6 +13,8 @@
      - Ventanas (.dialogo): base del detalle y del carrito
      - Aviso flotante (.aviso)
      - Ayudas de accesibilidad
+     - El gato anfitrión (.gato-dice)
+     - Información que se despliega (.informacion)
    ============================================================= */
 
 /* ---------- Caja central ---------- */
@@ -245,7 +247,7 @@ span.nombre-marca.nombre-marca {
 }
 
 /* ---------- Aviso flotante ---------- */
-/* El mensaje de abajo: "agregado al carrito". Está escondido bajo la pantalla... */
+/* El mensaje de abajo: "¡Gracias!". Está escondido bajo la pantalla... */
 .aviso {
     position: fixed;
     left: 50%;
@@ -292,4 +294,97 @@ span.nombre-marca.nombre-marca {
 
 .saltar:focus {
     top: 1rem;
+}
+
+/* ---------- El gato anfitrión ---------- */
+/* La cara del gato y lo que dice, en un globo. Se usa en el detalle, el carrito y "Deportivo" */
+.gato-dice {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-align: left;
+}
+
+.gato-dice__foto {
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border: 2px solid var(--crema);
+    border-radius: 50%;
+}
+
+/* El globo. "p" y "h2" usan la misma letra de marcador */
+.gato-dice .gato-dice__texto {
+    position: relative;
+    margin: 0;
+    padding: 0.6rem 0.9rem;
+    border-radius: var(--radio);
+    background: var(--crema);
+    color: var(--negro);
+    font-family: var(--fuente-marcador);
+    font-size: 1.05rem;
+    line-height: 1.35;
+    text-transform: none;
+}
+
+/* La puntica del globo, hacia el gato */
+.gato-dice__texto::before {
+    content: '';
+    position: absolute;
+    left: -8px;
+    top: 50%;
+    border: 8px solid transparent;
+    border-left: 0;
+    border-right-color: var(--crema);
+    transform: translateY(-50%);
+}
+
+.gato-dice--chico .gato-dice__foto {
+    width: 48px;
+    height: 48px;
+}
+
+.gato-dice--chico .gato-dice__texto {
+    font-size: 0.95rem;
+}
+
+/* ---------- Información que se despliega (medidas, envíos, pagos, cambios) ---------- */
+.informacion:empty {
+    display: none;
+}
+
+.informacion details {
+    border-top: 1px solid var(--linea);
+}
+
+.informacion details:last-child {
+    border-bottom: 1px solid var(--linea);
+}
+
+.informacion summary {
+    padding: 0.7rem 0;
+    font-size: 0.85rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.informacion p {
+    font-size: 0.9rem;
+    color: var(--crema-suave);
+    white-space: pre-line; /* respeta los saltos de línea del texto */
+}
+
+.informacion table {
+    width: 100%;
+    margin-bottom: 1rem;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.informacion th,
+.informacion td {
+    padding: 0.4rem;
+    border-bottom: 1px solid var(--linea);
+    text-align: left;
 }

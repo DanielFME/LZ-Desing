@@ -55,15 +55,18 @@ En `index.html`, busca con **Ctrl+F** el nombre de la sección en mayúsculas:
 | Tallas, colores y stock | Supabase → tabla `variantes` |
 | Agregar una prenda | Supabase (pasos en el [README](README.md)) |
 | Los botones que salen siempre ("Deportivo") | `js/ui/catalogo.js` → `CATEGORIAS_FIJAS` |
-| El aviso "Muy pronto" de una categoría vacía | `index.html` → busca `data-catalogo-vacio` |
+| El aviso "Avísame cuando llegue" de una categoría vacía | `index.html` → busca `data-catalogo-vacio` |
+| Corte, medidas, envíos, pagos y cambios | `js/informacion.js` (lo que dejes vacío no se muestra) |
+| Lo que dice el gato | `index.html` → busca `gato-dice__texto` |
 | Subir un video | Supabase → Storage → `videos` (pasos en el [README](README.md)) |
 | El número de WhatsApp que recibe los pedidos | `js/config.js` |
+| El costo del envío | `js/config.js` → `COSTO_ENVIO`, y el texto de `envios` en `js/informacion.js` |
 | Lo que dice el mensaje del pedido | `js/whatsapp.js` → `mensajePedido` |
 
 ## Conjuntos deportivos: de la muestra al producto real
 
-Los conjuntos que salen en **Deportivo** son ejemplos inventados. Tienen el letrero "Muestra"
-y nadie los puede pedir.
+En **Deportivo** sale el gato con el botón "Avísame cuando llegue", que te escribe por WhatsApp.
+Los conjuntos de ejemplo siguen guardados, pero escondidos.
 
 **Cambiar una muestra:** abre `js/muestras.js`. Cambia lo que está entre comillas en `nombre`,
 `descripcion` o `tallasDe('Negro')` (el color), y el número de `precio` (sin puntos: `130000`).
@@ -72,8 +75,8 @@ y nadie los puede pedir.
 ese nombre en `imagenes`, por ejemplo `['img/muestras/mi-foto.jpg']`. Se ve mejor vertical, con
 el conjunto completo en el centro.
 
-**Esconder las muestras:** en `js/muestras.js` cambia `MOSTRAR_MUESTRAS = true` por `false`.
-Saldrá el aviso "Muy pronto".
+**Volver a mostrar las muestras:** en `js/muestras.js` cambia `MOSTRAR_MUESTRAS = false` por `true`.
+Salen con el letrero "Muestra" y nadie las puede pedir.
 
 **Vender un conjunto de verdad:**
 

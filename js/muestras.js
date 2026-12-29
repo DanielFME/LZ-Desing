@@ -1,15 +1,16 @@
 // =============================================================
 // CONJUNTOS DE MUESTRA (beta de "Deportivo")
 // Son ejemplos INVENTADOS para ver cómo queda la sección.
-// Salen solo al tocar "Deportivo", con el letrero "Muestra",
+// Están ESCONDIDOS: en "Deportivo" sale el botón "Avísame cuando llegue".
+// Si los muestras, salen solo al tocar "Deportivo", con el letrero "Muestra",
 // y NO se pueden agregar al carrito.
 //
 // Se quitan solos cuando agregues en Supabase el primer producto
 // real con la categoría "Deportivo". Pasos en GUIA.md.
 // =============================================================
 
-/** Cambia true por false para esconder las muestras: saldrá "Muy pronto". */
-const MOSTRAR_MUESTRAS = true;
+/** false = sale "Avísame cuando llegue". Cambia a true para ver las muestras. */
+const MOSTRAR_MUESTRAS = false;
 
 /** Las tallas de ejemplo, todas del mismo color. */
 const tallasDe = (color) => ['S', 'M', 'L', 'XL'].map((talla) => ({ color, talla, stock: 1 }));

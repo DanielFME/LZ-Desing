@@ -15,14 +15,16 @@
             INICIO ................. portada con el título grande y el gato
             CINTA .................. franja naranja que se mueve
             CATÁLOGO ............... filtros y productos (los productos vienen de Supabase)
-            VIDEOS ................. sección "Día a día" (los videos vienen de Supabase)
+            VIDEOS ................. sección "Día a día": historias con los videos de Supabase
             VALORES ................ los puntos 01, 02 y 03
             HISTORIA ............... "La marca detrás del estilo" (escondida)
             CONTACTO ............... WhatsApp y correo
             PIE DE PÁGINA .......... la última línea
             DETALLE DE PRODUCTO .... ventana que se abre al tocar un producto
+            AGREGADO ............... ventana "Ver carrito / Seguir comprando"
+            HISTORIA ABIERTA ....... el video a pantalla completa, como en Instagram
             CARRITO ................ panel que sale por la derecha
-            AVISO .................. mensajito "agregado al carrito"
+            AVISO .................. mensajito que sube desde abajo
             PLANTILLAS ............. moldes de las tarjetas que crea JavaScript
 
         CONSEJOS PARA CAMBIAR COSAS:
@@ -161,7 +163,7 @@
                         Vestimos <span class="resaltado">la calle</span> y el hogar.
                     </h1>
                     <p class="hero__bajada">
-                        Ropa con identidad, actitud y personalidad para quienes marcan su propio estilo.
+                        Buzos y camisetas hechos en familia, en Bogotá. Don't worry: escoge el tuyo y lo cuadramos por WhatsApp.
                     </p>
                     <div class="hero__acciones">
                         <a href="#coleccion" class="boton boton--principal">Ver colección</a>
@@ -213,11 +215,16 @@
                 <!-- Aquí JavaScript pone las tarjetas, copiando "plantilla-producto" (al final de este archivo) -->
                 <ul class="catalogo" data-catalogo></ul>
 
-                <!-- Se muestra al tocar una categoría que todavía no tiene productos -->
+                <!-- Se muestra al tocar una categoría que todavía no tiene productos.
+                     El enlace del botón (un mensaje de WhatsApp) lo pone js/ui/catalogo.js -->
                 <div role="status">
                     <div class="catalogo-vacio" data-catalogo-vacio hidden>
-                        <p class="catalogo-vacio__titulo">Muy pronto</p>
+                        <div class="gato-dice">
+                            <img class="gato-dice__foto" src="img/Gato.jpeg" alt="" width="64" height="64">
+                            <p class="gato-dice__texto">Todavía no llegan. Déjame tu mensaje y te aviso.</p>
+                        </div>
                         <p>Estamos preparando los conjuntos de gym para mujer.</p>
+                        <a class="boton boton--whatsapp" data-avisame href="#contacto" target="_blank" rel="noopener noreferrer">Avísame cuando llegue</a>
                     </div>
                 </div>
             </div>
@@ -226,6 +233,8 @@
         <!-- ==================== VIDEOS ====================
              La sección "Día a día". Los videos se suben en Supabase → Storage → bucket "videos"
              y aparecen solos aquí (los pasos están en el README).
+             Cada video es un círculo, como las historias de Instagram. Mientras no haya
+             ninguno, el gato avisa que la primera historia viene en camino.
              Estilos: css/07-videos.css · JavaScript: js/ui/videos.js -->
         <section id="videos" class="seccion seccion--videos" aria-labelledby="titulo-videos">
             <div class="contenedor">
@@ -235,17 +244,13 @@
                     <p class="seccion__bajada">Ropa deportiva y urbana para cada momento</p>
                 </header>
 
-                <!-- Aquí JavaScript pone los videos, copiando "plantilla-video" -->
-                <ul class="videos" data-videos hidden></ul>
+                <!-- Aquí JavaScript pone los círculos, copiando "plantilla-circulo" -->
+                <ul class="historias" data-historias hidden></ul>
 
                 <!-- Se muestra mientras no haya ningún video subido -->
-                <div class="videos-vacio" data-videos-vacio>
-                    <span class="videos-vacio__icono" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5L8 5.5Z" fill="currentColor"/></svg>
-                    </span>
-                    <p class="videos-vacio__titulo">Grabando…</p>
-                    <p>Muy pronto: videos cortos del día a día, del gym a la calle, con la ropa puesta. Mientras tanto, date una vuelta por la colección.</p>
-                    <a href="#coleccion" class="boton boton--borde">Ver colección</a>
+                <div class="gato-dice" data-historias-vacio hidden>
+                    <span class="circulo__aro"><img class="circulo__portada" src="img/Gato.jpeg" alt="" width="84" height="84"></span>
+                    <p class="gato-dice__texto">Aquí van nuestras historias con la ropa puesta. La primera sale muy pronto.</p>
                 </div>
             </div>
         </section>
@@ -262,8 +267,8 @@
                     <li class="valor">
                         <span class="valor__numero">01</span>
                         <h3>Estilo urbano</h3>
-                        <p>Prendas auténticas con actitud, versatilidad y personalidad
-                            propia para destacar en tu día a día.</p>
+                        <p>Si le pregunta a la mamá, es pa abrigarse. Si nos pregunta a nosotros,
+                            es pa que lo volteen a mirar.</p>
                     </li>
                     <li class="valor">
                         <span class="valor__numero">02</span>
@@ -273,7 +278,7 @@
                     <li class="valor">
                         <span class="valor__numero">03</span>
                         <h3>Vínculo familiar</h3>
-                        <p>Todo nace desde la cercanía, la confianza y el cuidado por la comunidad.</p>
+                        <p>Somos familia y atendemos como familia: con confianza y sin enredos.</p>
                     </li>
                 </ul>
             </div>
@@ -350,10 +355,9 @@
                 <p class="etiqueta" data-detalle-categoria></p>
                 <h2 id="detalle-nombre" class="detalle__nombre" data-detalle-nombre></h2>
                 <p class="detalle__precio" data-detalle-precio></p>
-                <p class="detalle__descripcion" data-detalle-descripcion></p>
 
-                <!-- Botones para elegir color y talla -->
-                <fieldset class="opciones">
+                <!-- Botones para elegir color (solo sale si hay más de uno) y talla -->
+                <fieldset class="opciones" data-grupo-color>
                     <legend>Color</legend>
                     <div class="opciones__lista" data-opciones-color></div>
                 </fieldset>
@@ -361,19 +365,83 @@
                     <legend>Talla</legend>
                     <div class="opciones__lista" data-opciones-talla></div>
                 </fieldset>
-                <!-- "Elige una talla", "¡Últimas 2!", "5 disponibles"... -->
-                <p class="detalle__stock" data-detalle-stock aria-live="polite"></p>
 
-                <!-- Cantidad (− 1 +) y botón de agregar -->
-                <div class="detalle__comprar">
-                    <div class="cantidad">
-                        <button type="button" data-restar aria-label="Quitar uno">−</button>
-                        <output data-valor>1</output>
-                        <button type="button" data-sumar aria-label="Agregar uno">+</button>
+                <p class="detalle__descripcion" data-detalle-descripcion></p>
+
+                <!-- Corte, medidas, envíos, pagos y cambios. Los textos se escriben en js/informacion.js;
+                     lo que esté sin llenar no se muestra. -->
+                <div class="informacion" data-detalle-informacion></div>
+
+                <!-- El gato ayuda con la talla: abre WhatsApp con el nombre de la prenda -->
+                <div class="gato-dice gato-dice--chico">
+                    <img class="gato-dice__foto" src="img/Gato.jpeg" alt="" width="48" height="48">
+                    <p class="gato-dice__texto">¿No sabes qué talla llevar?
+                        <a data-ayuda-talla href="#contacto" target="_blank" rel="noopener noreferrer">Pregúntame por WhatsApp</a>
+                    </p>
+                </div>
+
+                <!-- Barra de compra: en celular queda siempre visible abajo -->
+                <div class="detalle__barra">
+                    <!-- "¡Últimas 2!", "5 disponibles"... -->
+                    <p class="detalle__stock" data-detalle-stock aria-live="polite"></p>
+                    <!-- Cantidad (− 1 +) y botón de agregar -->
+                    <div class="detalle__comprar">
+                        <div class="cantidad">
+                            <button type="button" data-restar aria-label="Quitar uno">−</button>
+                            <output data-valor>1</output>
+                            <button type="button" data-sumar aria-label="Agregar uno">+</button>
+                        </div>
+                        <button type="button" class="boton boton--principal" data-agregar>Agregar al carrito</button>
                     </div>
-                    <button type="button" class="boton boton--principal" data-agregar>Agregar al carrito</button>
                 </div>
             </div>
+        </div>
+    </dialog>
+
+    <!-- ==================== AGREGADO ====================
+         La ventanita que sale después de agregar una prenda, con los dos caminos posibles.
+         Estilos: css/11-detalle.css · JavaScript: js/ui/agregado.js -->
+    <dialog class="dialogo agregado" data-agregado aria-labelledby="agregado-titulo">
+        <div class="gato-dice">
+            <img class="gato-dice__foto" src="img/Gato.jpeg" alt="" width="64" height="64">
+            <h2 id="agregado-titulo" class="gato-dice__texto">¡Buena elección! Ya está en tu carrito.</h2>
+        </div>
+        <div class="agregado__prenda">
+            <img class="item__imagen" data-agregado-imagen src="img/Lz%20Desing.jpeg" alt="" width="72" height="72">
+            <div>
+                <p class="item__nombre" data-agregado-nombre></p>
+                <p class="item__variante" data-agregado-variante></p>
+            </div>
+        </div>
+        <button type="button" class="boton boton--principal boton--ancho" data-ver-carrito>Ver carrito</button>
+        <button type="button" class="boton boton--borde boton--ancho" data-seguir>Seguir comprando</button>
+    </dialog>
+
+    <!-- ==================== HISTORIA ABIERTA ====================
+         El video a pantalla completa. Pasa solo al siguiente. Tocar a la derecha adelanta,
+         a la izquierda devuelve, y dejar el dedo puesto lo pausa.
+         Estilos: css/07-videos.css · JavaScript: js/ui/historia.js -->
+    <dialog class="dialogo visor" data-visor aria-label="Historias de LzDesing">
+        <video class="visor__video" data-visor-video playsinline></video>
+        <button type="button" class="visor__zona visor__zona--antes" data-visor-antes aria-label="Historia anterior"></button>
+        <button type="button" class="visor__zona visor__zona--despues" data-visor-despues aria-label="Historia siguiente"></button>
+
+        <div class="visor__arriba">
+            <!-- Una rayita por cada historia; JavaScript las crea y las va llenando -->
+            <div class="visor__barras" data-visor-barras aria-hidden="true"></div>
+            <div class="visor__fila">
+                <img class="visor__logo" src="img/Gato.jpeg" alt="" width="36" height="36">
+                <strong>LzDesing</strong>
+                <span class="visor__cuando" data-visor-cuando></span>
+                <button type="button" class="visor__boton" data-visor-pausa>Pausar</button>
+                <button type="button" class="visor__boton" data-visor-sonido>Silenciar</button>
+                <button type="button" class="visor__boton" data-visor-cerrar aria-label="Cerrar historias">✕</button>
+            </div>
+        </div>
+
+        <div class="visor__abajo">
+            <p class="visor__frase" data-visor-frase></p>
+            <button type="button" class="boton boton--principal boton--ancho" data-visor-prenda></button>
         </div>
     </dialog>
 
@@ -388,29 +456,54 @@
         </div>
 
         <!-- Se ve cuando no hay nada en el carrito -->
-        <p class="carrito__vacio" data-carrito-vacio>Tu carrito está vacío. ¡Date una vuelta por la colección!</p>
+        <div class="carrito__vacio" data-carrito-vacio>
+            <div class="gato-dice">
+                <img class="gato-dice__foto" src="img/Gato.jpeg" alt="" width="64" height="64">
+                <p class="gato-dice__texto">Aquí no hay nada todavía. Don't worry, la colección está a un toque.</p>
+            </div>
+            <button type="button" class="boton boton--borde" data-ir-coleccion>Ver colección</button>
+        </div>
         <!-- Aquí JavaScript pone las prendas, copiando "plantilla-item-carrito" -->
         <ul class="carrito__lista" data-carrito-lista></ul>
 
         <!-- Total y datos del cliente. Aparece cuando hay al menos una prenda.
              required = obligatorio; maxlength = máximo de letras -->
         <form class="carrito__pedido" data-form-pedido hidden>
+            <!-- El costo del envío está en js/config.js -->
+            <p class="carrito__renglon">Prendas <span data-carrito-prendas></span></p>
+            <p class="carrito__renglon">Envío en Bogotá <span data-carrito-envio></span></p>
             <p class="carrito__total">Total <strong data-carrito-total>$0</strong></p>
             <label>
                 Tu nombre
                 <input name="nombre" autocomplete="name" required maxlength="60" placeholder="Nombre y apellido">
             </label>
             <label>
-                Ciudad / barrio de entrega <small>(opcional)</small>
-                <input name="ciudad" autocomplete="address-level2" maxlength="80" placeholder="Ej: Bogotá, Suba">
+                Barrio de entrega en Bogotá <small>(opcional)</small>
+                <input name="ciudad" autocomplete="address-level3" maxlength="80" placeholder="Ej: Suba, La Gaitana">
             </label>
+            <!-- Envíos y formas de pago (de js/informacion.js); escondido si no están escritos -->
+            <div class="informacion" data-carrito-informacion></div>
+            <!-- Si algo falla (por ejemplo, se acabó una talla), el motivo sale aquí -->
+            <p class="carrito__error" role="alert" data-carrito-error hidden></p>
             <button type="submit" class="boton boton--whatsapp boton--ancho">Pedir por WhatsApp</button>
-            <p class="carrito__nota">Se abre WhatsApp con tu pedido escrito. Allí confirmamos pago y envío.</p>
+            <p class="carrito__nota">Se abre WhatsApp con tu pedido escrito. Allí cuadramos el pago y la entrega.</p>
         </form>
+
+        <!-- Sale después de "Pedir por WhatsApp". Las prendas siguen guardadas
+             hasta que el cliente diga que ya envió el mensaje. -->
+        <div class="carrito__pedido" data-pedido-listo hidden>
+            <div class="gato-dice">
+                <img class="gato-dice__foto" src="img/Gato.jpeg" alt="" width="64" height="64">
+                <p class="gato-dice__texto" data-pedido-texto></p>
+            </div>
+            <a class="boton boton--whatsapp boton--ancho" data-pedido-enlace href="#contacto" target="_blank" rel="noopener noreferrer">Abrir WhatsApp otra vez</a>
+            <button type="button" class="boton boton--borde boton--ancho" data-pedido-enviado>Ya lo envié</button>
+            <p class="carrito__nota">Tu carrito sigue guardado. Si cambias algo, podrás pedir de nuevo.</p>
+        </div>
     </dialog>
 
     <!-- ==================== AVISO ====================
-         El mensajito que sube desde abajo ("agregado al carrito").
+         El mensajito que sube desde abajo ("¡Gracias!").
          Estilos: css/03-componentes.css · JavaScript: mostrarAviso() en js/utils.js -->
     <div class="aviso" role="status" aria-live="polite" data-aviso></div>
 
@@ -426,7 +519,7 @@
         <li class="producto">
             <button type="button" class="producto__boton">
                 <span class="producto__media">
-                    <img class="producto__imagen" alt="" loading="lazy" width="400" height="400">
+                    <img class="producto__imagen" alt="" loading="lazy" width="400" height="300">
                     <span class="producto__agotado" hidden>Agotado</span>
                     <span class="producto__muestra" hidden>Muestra</span>
                 </span>
@@ -460,22 +553,14 @@
         </li>
     </template>
 
-    <!-- Tarjeta de video (la llena js/ui/videos.js) -->
-    <template id="plantilla-video">
-        <li class="video">
-            <!-- controls = botones del navegador; playsinline = en iPhone no abre pantalla completa sola;
-                 preload="metadata" = solo baja lo mínimo para la portada (ahorra datos de Supabase) -->
-            <div class="video__marco">
-                <video class="video__reproductor" controls playsinline preload="metadata"></video>
-                <span class="video__cuando"></span>
-            </div>
-            <div class="video__pie">
-                <p class="video__frase"></p>
-                <div class="video__prenda">
-                    <span class="video__nombre"></span>
-                    <button type="button" class="video__boton">Ver prenda</button>
-                </div>
-            </div>
+    <!-- Círculo de una historia (lo llena js/ui/videos.js) -->
+    <template id="plantilla-circulo">
+        <li>
+            <button type="button" class="circulo">
+                <!-- preload="metadata" = solo baja lo mínimo para la portada (ahorra datos de Supabase) -->
+                <span class="circulo__aro"><video class="circulo__portada" muted playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video></span>
+                <span class="circulo__texto"></span>
+            </button>
         </li>
     </template>
 </body>
