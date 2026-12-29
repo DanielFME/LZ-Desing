@@ -87,7 +87,7 @@ js/
   ui/menu.js          Menú hamburguesa en celular
   ui/videos.js        Los círculos de "Día a día"
   ui/historia.js      La historia abierta: el video a pantalla completa
-img/                  Imágenes
+img/                  Imágenes y, en historias/, los videos de ejemplo de "Día a día"
 404.html              Página que sale si alguien abre un enlace que no existe
 robots.txt, sitemap.xml  Ayudan a Google a encontrar la tienda
 .github/workflows/pages.yml  Publica la tienda en GitHub Pages
@@ -124,7 +124,9 @@ con la ropa puesta. Aparece sola todo video que esté en Supabase Storage, en la
 (bucket) `videos`, del más nuevo al más viejo, cada uno con su "hace 2 días".
 Cada video es un círculo, como las historias de Instagram: al tocarlo se abre a pantalla completa
 y va pasando solo al siguiente. El aro se pone gris cuando el cliente ya lo vio.
-Mientras no haya ninguno, el gato avisa que la primera historia viene en camino.
+Mientras no haya ninguno salen tres historias de ejemplo hechas con las fotos de las prendas
+(carpeta `img/historias/`). Desaparecen solas con tu primer video. Para quitarlas antes, en `js/videos.js`
+cambia `MOSTRAR_EJEMPLOS = true` por `false`: el gato avisará que la primera historia viene en camino.
 **No hay que tocar código ni volver a publicar la página.**
 
 ### Preparar Supabase (una sola vez)

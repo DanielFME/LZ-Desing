@@ -20,6 +20,9 @@ import { listarArchivos } from './supabase.js';
 import { obtenerProductos } from './productos.js';
 
 export const BUCKET_VIDEOS = 'videos';
+/** Historias de ejemplo mientras no hay videos. Cambia true por false para quitarlas. */
+const MOSTRAR_EJEMPLOS = true;
+
 const MAXIMO_VIDEOS = 24; // cuántos se muestran como máximo (los más nuevos)
 
 /** Dirección pública de un archivo del bucket (encodeURIComponent por si tiene espacios o tildes). */
@@ -57,11 +60,34 @@ function fraseDelArchivo(nombre, producto) {
 }
 
 /**
- * Trae la lista de videos, del más nuevo al más viejo.
- * Devuelve [] si no hay videos o si Supabase no responde:
- * en ese caso la página muestra el mensaje del gato.
+ * Tres historias hechas con las fotos de las prendas (carpeta img/historias/).
+ * Van sin fecha ni frase: debajo del círculo sale el nombre de la prenda.
+ */
+const historiasDeEjemplo = () =>
+    ['calle-base', 'zona-heavy', 'street-classic']
+        .map((id) => ({
+            url: `img/historias/ejemplo-${id}.mp4`,
+            producto: obtenerProductos().find((p) => p.id === id),
+            frase: '',
+            fecha: null,
+        }))
+        .filter((historia) => historia.producto); // si la prenda ya no está, su ejemplo tampoco
+
+/**
+ * Los videos de la sección. Con el primer video que subas a Supabase,
+ * los ejemplos desaparecen solos.
  */
 export async function cargarVideos() {
+    const subidos = await leerVideosSubidos();
+    if (subidos.length > 0 || !MOSTRAR_EJEMPLOS) return subidos;
+    return historiasDeEjemplo();
+}
+
+/**
+ * Trae la lista de videos de Supabase, del más nuevo al más viejo.
+ * Devuelve [] si no hay videos o si Supabase no responde.
+ */
+async function leerVideosSubidos() {
     try {
         const archivos = await listarArchivos(BUCKET_VIDEOS, {
             limit: 100,

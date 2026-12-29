@@ -48,7 +48,7 @@
         También bloquea los estilos escritos dentro del HTML (style="..."): escríbelos en css/.
     -->
     <meta http-equiv="Content-Security-Policy"
-          content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src https://scdrzooqhzxlsuweujkq.supabase.co; connect-src 'self' https://scdrzooqhzxlsuweujkq.supabase.co; base-uri 'self'; form-action 'self'; object-src 'none'">
+          content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self' https://scdrzooqhzxlsuweujkq.supabase.co; connect-src 'self' https://scdrzooqhzxlsuweujkq.supabase.co; base-uri 'self'; form-action 'self'; object-src 'none'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
 
     <!-- Nombre en la pestaña del navegador, texto que muestra Google y color de la barra en celular -->
@@ -234,7 +234,7 @@
              La sección "Día a día". Los videos se suben en Supabase → Storage → bucket "videos"
              y aparecen solos aquí (los pasos están en el README).
              Cada video es un círculo, como las historias de Instagram. Mientras no haya
-             ninguno, el gato avisa que la primera historia viene en camino.
+             ninguno salen tres de ejemplo, hechos con las fotos (js/videos.js).
              Estilos: css/07-videos.css · JavaScript: js/ui/videos.js -->
         <section id="videos" class="seccion seccion--videos" aria-labelledby="titulo-videos">
             <div class="contenedor">

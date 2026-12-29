@@ -59,6 +59,7 @@ En `index.html`, busca con **Ctrl+F** el nombre de la sección en mayúsculas:
 | Corte, medidas, envíos, pagos y cambios | `js/informacion.js` (lo que dejes vacío no se muestra) |
 | Lo que dice el gato | `index.html` → busca `gato-dice__texto` |
 | Subir un video | Supabase → Storage → `videos` (pasos en el [README](README.md)) |
+| Quitar las historias de ejemplo | `js/videos.js` → `MOSTRAR_EJEMPLOS` (se quitan solas con tu primer video) |
 | El número de WhatsApp que recibe los pedidos | `js/config.js` |
 | El costo del envío | `js/config.js` → `COSTO_ENVIO`, y el texto de `envios` en `js/informacion.js` |
 | Lo que dice el mensaje del pedido | `js/whatsapp.js` → `mensajePedido` |
