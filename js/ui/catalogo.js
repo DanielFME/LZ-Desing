@@ -39,7 +39,7 @@ export function iniciarCatalogo({ alElegirProducto }) {
 
         const imagen = $('.producto__imagen', tarjeta);
         imagen.src = producto.imagenes[0];
-        imagen.alt = `${producto.nombre}, ${producto.categoria.toLowerCase()} de LZ Design`;
+        imagen.alt = `${producto.nombre}, ${producto.categoria.toLowerCase()} de LzDesing`;
 
         $('.producto__categoria', tarjeta).textContent = producto.categoria;
         $('.producto__nombre', tarjeta).textContent = producto.nombre;

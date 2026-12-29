@@ -1,5 +1,5 @@
 -- =============================================================
--- LZ DESIGN · BASE DE DATOS (Supabase / PostgreSQL)
+-- LzDesing · BASE DE DATOS (Supabase / PostgreSQL)
 --
 -- Cómo usarlo: en Supabase abre "SQL Editor" → "New query",
 -- pega TODO este archivo y dale "Run". Puedes volver a correrlo:
@@ -179,15 +179,23 @@ grant execute on function public.crear_pedido(text, text, jsonb) to anon, authen
 -- -------------------------------------------------------------
 insert into public.productos (id, nombre, categoria, precio, descripcion, imagenes, orden) values
     ('calle-base', 'Calle Base', 'Buzos', 125000,
-     'El buzo perfecto pa las noches estrelladas de nuestra fría Bogotá. "Don''t worry, trust in the process" adelante y el lobo LZ en la espalda.',
+     'El buzo perfecto pa las noches estrelladas de nuestra fría Bogotá. "Don''t worry, trust in the process" adelante y el lobo de LzDesing en la espalda.',
      array['img/Dise%C3%B1os/IMG-20260811-WA0010.jpg'], 1),
     ('zona-heavy', 'Zona Heavy', 'Camisetas', 85000,
      'Don''t worry por el estilo. Camiseta oversize con ilustración de playa adelante y el conejo "Don''t worry" en la espalda.',
      array['img/Dise%C3%B1os/IMG-20260811-WA0011.jpg'], 2),
     ('street-classic', 'Street Classic', 'Buzos', 110000,
-     '¿Estrellas? ¿Gatos? ¿Bogotá eres tú? El lobo LZ bajo el cielo estrellado adelante y "By LZ Design" en la espalda.',
+     '¿Estrellas? ¿Gatos? ¿Bogotá eres tú? El lobo de LzDesing bajo el cielo estrellado adelante y la firma de la marca en la espalda.',
      array['img/Dise%C3%B1os/IMG-20260811-WA0012.jpg'], 3)
 on conflict (id) do nothing;
+
+-- Corrige el nombre de la marca en las descripciones que ya estaban guardadas.
+-- Solo toca esas frases; precio, stock y lo demás quedan igual.
+update public.productos
+set descripcion = replace(replace(descripcion,
+        '"By LZ Design" en la espalda', 'la firma de la marca en la espalda'),
+        'lobo LZ ', 'lobo de LzDesing ')
+where descripcion like '%By LZ Design%' or descripcion like '%lobo LZ %';
 
 insert into public.variantes (producto_id, color, talla, stock) values
     ('calle-base', 'Negro', 'S', 3),
