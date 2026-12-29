@@ -1,0 +1,46 @@
+/* =============================================================
+   9. HISTORIA: "La marca detrás del estilo"
+
+   HTML: index.html, sección "HISTORIA".
+   ============================================================= */
+
+/* Dos columnas: título a la izquierda y texto a la derecha */
+.historia {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 3rem;
+}
+
+.historia__texto p {
+    color: var(--crema-suave);
+    font-size: 1.05rem;
+}
+
+/* Los recuadros con línea dorada: Identidad, Comodidad, Confianza */
+.historia__pilares {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 2rem;
+}
+
+.historia__pilares li {
+    padding: 1rem 1.25rem;
+    border-left: 4px solid var(--dorado);
+    background: var(--asfalto);
+}
+
+.historia__pilares strong {
+    display: block;
+    font-family: var(--fuente-titulo);
+    font-weight: 400;
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    color: var(--dorado);
+}
+
+/* ---------- En celular y tablet (pantallas de hasta 820px) ---------- */
+@media (max-width: 820px) {
+    .historia {
+        grid-template-columns: 1fr;
+    }
+}

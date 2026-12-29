@@ -1,0 +1,33 @@
+/* =============================================================
+   8. VALORES: los tres puntos 01, 02 y 03 sobre fondo crema
+
+   HTML: index.html, sección "VALORES".
+   El fondo crema viene de .seccion--clara (03-componentes.css).
+   ============================================================= */
+
+.valores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem;
+}
+
+.valor {
+    border-top: 3px solid var(--negro);
+    padding-top: 1.25rem;
+}
+
+.valor__numero {
+    font-family: var(--fuente-marcador);
+    color: var(--naranja);
+    font-size: 1.4rem;
+}
+
+.valor h3 {
+    font-size: 2rem;
+    margin-block: 0.4rem 0.6rem;
+}
+
+.valor p {
+    margin: 0;
+    color: #3d3d3d;
+}

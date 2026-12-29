@@ -8,6 +8,10 @@ import { SUPABASE_URL, SUPABASE_CLAVE_PUBLICA } from './config.js';
 
 const ESPERA_MAXIMA_MS = 6000; // si Supabase no responde en 6 s, seguimos sin él
 
+/**
+ * Hace una petición a Supabase y devuelve la respuesta ya convertida en datos.
+ * Las tres funciones de abajo la usan; el resto del código no la ve.
+ */
 async function pedir(ruta, opciones = {}) {
     const respuesta = await fetch(`${SUPABASE_URL}${ruta}`, {
         ...opciones,

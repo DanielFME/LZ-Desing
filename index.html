@@ -1,18 +1,55 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"> <!-- permite tildes y eñes; debe ir de primero -->
+
+    <!--
+        LzDesing · PÁGINA PRINCIPAL
+
+        Aquí está el CONTENIDO: textos, fotos y botones, en el mismo orden en que se ven.
+        Los colores y tamaños están en la carpeta css/. Lo que se mueve o reacciona, en js/.
+
+        MAPA (busca el nombre en mayúsculas con Ctrl+F para llegar rápido):
+
+            ENCABEZADO ............. logo, menú y botón del carrito
+            INICIO ................. portada con el título grande y el gato
+            CINTA .................. franja naranja que se mueve
+            CATÁLOGO ............... filtros y productos (los productos vienen de Supabase)
+            VIDEOS ................. sección "Día a día" (los videos vienen de Supabase)
+            VALORES ................ los puntos 01, 02 y 03
+            HISTORIA ............... "La marca detrás del estilo"
+            CONTACTO ............... WhatsApp y correo
+            PIE DE PÁGINA .......... la última línea
+            DETALLE DE PRODUCTO .... ventana que se abre al tocar un producto
+            CARRITO ................ panel que sale por la derecha
+            AVISO .................. mensajito "agregado al carrito"
+            PLANTILLAS ............. moldes de las tarjetas que crea JavaScript
+
+        CONSEJOS PARA CAMBIAR COSAS:
+          - Los textos que están entre > y < se pueden cambiar sin miedo.
+          - Las clases (class="...") conectan con css/. Si cambias el nombre aquí, cámbialo allá.
+          - Lo que empieza por data- (ej. data-catalogo) lo usa JavaScript: no lo borres ni lo renombres.
+
+        ¿No sabes qué archivo abrir? Mira GUIA.md.
+    -->
+
+    <!-- Lo que sigue, hasta </head>, no se ve en la página: es información para el navegador, Google y WhatsApp. -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <!--
         Content-Security-Policy: le dice al navegador de dónde puede cargar cosas.
         Solo permitimos scripts y estilos propios + las fuentes de Google.
         Así, si alguien lograra inyectar un <script> en la página, el navegador lo bloquea.
+
+        ⚠️ Si agregas algo de otro sitio (una librería, un mapa, una imagen externa) y no aparece,
+        es por esta regla: hay que sumar la dirección de ese sitio aquí.
+        También bloquea los estilos escritos dentro del HTML (style="..."): escríbelos en css/.
     -->
     <meta http-equiv="Content-Security-Policy"
           content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src https://scdrzooqhzxlsuweujkq.supabase.co; connect-src 'self' https://scdrzooqhzxlsuweujkq.supabase.co; base-uri 'self'; form-action 'self'; object-src 'none'">
     <meta name="referrer" content="strict-origin-when-cross-origin">
 
+    <!-- Nombre en la pestaña del navegador, texto que muestra Google y color de la barra en celular -->
     <title>LzDesing · Ropa urbana hecha en Bogotá</title>
     <meta name="description" content="LzDesing: buzos y camisetas con diseño propio, hechos en familia en Bogotá. Elige talla y color y pide por WhatsApp.">
     <meta name="theme-color" content="#0d0d0d">
@@ -45,28 +82,51 @@
     <meta name="twitter:description" content="Buzos y camisetas con diseño propio, hechos en familia. Pide por WhatsApp.">
     <meta name="twitter:image" content="https://danielfme.github.io/LZ-Desing/img/Gato.jpeg">
 
+    <!-- El iconito de la pestaña -->
     <link rel="icon" type="image/jpeg" href="img/Lz%20Desing.jpeg">
     <link rel="apple-touch-icon" href="img/Lz%20Desing.jpeg">
 
+    <!-- Letras de Google Fonts: Anton (títulos), Inter (textos) y Permanent Marker (marcador) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&family=Permanent+Marker&display=swap">
-    <link rel="stylesheet" href="css/estilos.css">
+
+    <!--
+        Estilos: un archivo por cada parte de la página, en el mismo orden.
+        El orden importa: si dos reglas chocan, normalmente gana la del archivo que va más abajo.
+    -->
+    <link rel="stylesheet" href="css/01-variables.css">      <!-- colores, letras y medidas -->
+    <link rel="stylesheet" href="css/02-base.css">           <!-- reglas generales -->
+    <link rel="stylesheet" href="css/03-componentes.css">    <!-- botones y piezas que se repiten -->
+    <link rel="stylesheet" href="css/04-encabezado.css">
+    <link rel="stylesheet" href="css/05-inicio.css">
+    <link rel="stylesheet" href="css/06-catalogo.css">
+    <link rel="stylesheet" href="css/07-videos.css">
+    <link rel="stylesheet" href="css/08-valores.css">
+    <link rel="stylesheet" href="css/09-historia.css">
+    <link rel="stylesheet" href="css/10-contacto-y-pie.css">
+    <link rel="stylesheet" href="css/11-detalle.css">
+    <link rel="stylesheet" href="css/12-carrito.css">
 
     <!-- type="module" = JavaScript moderno con import/export. Se ejecuta después de cargar el HTML. -->
     <script type="module" src="js/main.js"></script>
 </head>
 <body>
+    <!-- Enlace escondido para quien navega con teclado: aparece al pulsar Tab -->
     <a class="saltar" href="#contenido">Saltar al contenido</a>
 
-    <!-- ===================== ENCABEZADO ===================== -->
+    <!-- ==================== ENCABEZADO ====================
+         La barra de arriba. Se queda fija al bajar.
+         Estilos: css/04-encabezado.css · Menú de celular: js/ui/menu.js -->
     <header class="encabezado">
         <div class="contenedor encabezado__fila">
+            <!-- Logo y nombre -->
             <a class="marca" href="#inicio" aria-label="LzDesing, ir al inicio">
                 <img src="img/Lz%20Desing.jpeg" alt="" class="marca__logo" width="44" height="44">
                 <span class="marca__texto">Lz<span>Desing</span></span>
             </a>
 
+            <!-- Menú. href="#videos" lleva a la sección que tiene id="videos" -->
             <nav id="menu-principal" class="menu" aria-label="Principal">
                 <a href="#coleccion">Colección</a>
                 <a href="#videos">Día a día</a>
@@ -74,11 +134,13 @@
                 <a href="#contacto">Contacto</a>
             </nav>
 
+            <!-- Botón del carrito. El dibujo de la bolsa es el <svg>; el número lo pone js/main.js -->
             <button class="boton-carrito" type="button" data-abrir-carrito aria-label="Abrir carrito">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Zm3 0a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
                 <span class="boton-carrito__contador" data-contador-carrito hidden>0</span>
             </button>
 
+            <!-- Botón ☰: solo se ve en celular -->
             <button class="boton-menu" type="button" aria-expanded="false" aria-controls="menu-principal">
                 <span class="sr-only">Abrir menú</span>
                 <span class="boton-menu__barras" aria-hidden="true"></span>
@@ -87,11 +149,14 @@
     </header>
 
     <main id="contenido">
-        <!-- ===================== HERO ===================== -->
+        <!-- ==================== INICIO ====================
+             La portada: lo primero que ve el cliente.
+             Estilos: css/05-inicio.css -->
         <section id="inicio" class="hero">
             <div class="contenedor hero__grid">
                 <div class="hero__texto">
                     <p class="etiqueta">Hecho en Bogotá · Desde la familia</p>
+                    <!-- Título gigante. Lo que va en "resaltado" sale con fondo naranja -->
                     <h1 class="hero__titulo">
                         Vestimos <span class="resaltado">la calle</span> y el hogar.
                     </h1>
@@ -104,6 +169,7 @@
                     </div>
                 </div>
 
+                <!-- Foto de la portada. Para cambiarla: guarda la nueva en img/ y pon su nombre en src -->
                 <figure class="hero__imagen">
                     <img src="img/Gato.jpeg" alt="Ilustración del gato de LzDesing" width="520" height="520">
                     <figcaption class="sticker">Don't worry</figcaption>
@@ -111,7 +177,11 @@
             </div>
         </section>
 
-        <!-- Cinta animada. aria-hidden porque es solo decoración. -->
+        <!-- ==================== CINTA ====================
+             La franja naranja que se mueve.
+             Las dos líneas de <span> son iguales a propósito: así la vuelta no se corta.
+             Si cambias una, cambia la otra igual.
+             Estilos y velocidad: css/05-inicio.css -->
         <div class="cinta" aria-hidden="true">
             <div class="cinta__pista">
                 <span>Don't worry</span><span>Trust in the process</span><span class="nombre-marca">LzDesing</span><span>Bogotá</span>
@@ -119,7 +189,10 @@
             </div>
         </div>
 
-        <!-- ===================== CATÁLOGO ===================== -->
+        <!-- ==================== CATÁLOGO ====================
+             Aquí solo están los títulos. Los filtros y los productos los pone JavaScript.
+             Nombres, precios, tallas y stock: se cambian en Supabase, no aquí.
+             Estilos: css/06-catalogo.css · JavaScript: js/ui/catalogo.js -->
         <section id="coleccion" class="seccion" aria-labelledby="titulo-coleccion">
             <div class="contenedor">
                 <header class="seccion__encabezado">
@@ -128,16 +201,18 @@
                     <p class="seccion__bajada">Elige prenda, color y talla. Pides por WhatsApp y coordinamos pago y envío.</p>
                 </header>
 
+                <!-- Aquí JavaScript pone los botones "Todos", "Buzos", "Camisetas"... -->
                 <div class="filtros" role="group" aria-label="Filtrar por categoría" data-filtros></div>
 
-                <!-- Aquí JavaScript pinta las tarjetas usando la plantilla del final -->
+                <!-- Aquí JavaScript pone las tarjetas, copiando "plantilla-producto" (al final de este archivo) -->
                 <ul class="catalogo" data-catalogo></ul>
             </div>
         </section>
 
-        <!-- ===================== VIDEOS =====================
-             Los videos se suben en Supabase → Storage → bucket "videos"
-             y aparecen solos aquí (ver js/videos.js y el README). -->
+        <!-- ==================== VIDEOS ====================
+             La sección "Día a día". Los videos se suben en Supabase → Storage → bucket "videos"
+             y aparecen solos aquí (los pasos están en el README).
+             Estilos: css/07-videos.css · JavaScript: js/ui/videos.js -->
         <section id="videos" class="seccion seccion--videos" aria-labelledby="titulo-videos">
             <div class="contenedor">
                 <header class="seccion__encabezado">
@@ -146,6 +221,7 @@
                     <p class="seccion__bajada">Al gym, a la calle, a lo que salga. Así se lleva la ropa de verdad, sin poses y sin filtros.</p>
                 </header>
 
+                <!-- Aquí JavaScript pone los videos, copiando "plantilla-video" -->
                 <ul class="videos" data-videos hidden></ul>
 
                 <!-- Se muestra mientras no haya ningún video subido -->
@@ -160,9 +236,13 @@
             </div>
         </section>
 
-        <!-- ===================== VALORES ===================== -->
+        <!-- ==================== VALORES ====================
+             Los tres puntos 01, 02 y 03 sobre fondo crema.
+             Para agregar otro, copia un <li class="valor"> completo y cambia los textos.
+             Estilos: css/08-valores.css -->
         <section class="seccion seccion--clara" aria-labelledby="titulo-valores">
             <div class="contenedor">
+                <!-- sr-only = este título no se ve; lo leen las personas ciegas con lector de pantalla -->
                 <h2 id="titulo-valores" class="sr-only">Por qué LzDesing</h2>
                 <ul class="valores">
                     <li class="valor">
@@ -184,7 +264,9 @@
             </div>
         </section>
 
-        <!-- ===================== HISTORIA ===================== -->
+        <!-- ==================== HISTORIA ====================
+             La historia de la marca y sus tres pilares.
+             Estilos: css/09-historia.css -->
         <section id="nosotros" class="seccion" aria-labelledby="titulo-historia">
             <div class="contenedor historia">
                 <div>
@@ -203,13 +285,16 @@
             </div>
         </section>
 
-        <!-- ===================== CONTACTO ===================== -->
+        <!-- ==================== CONTACTO ====================
+             Botones de WhatsApp y correo.
+             Estilos: css/10-contacto-y-pie.css -->
         <section id="contacto" class="seccion contacto" aria-labelledby="titulo-contacto">
             <div class="contenedor contacto__caja">
                 <h2 id="titulo-contacto" class="seccion__titulo">Hablemos</h2>
                 <p>Pedidos, tallas, envíos o ideas nuevas. Te respondemos por WhatsApp.</p>
                 <div class="contacto__acciones">
-                    <!-- main.js completa este enlace con el número que está en js/productos.js -->
+                    <!-- El número al que ESCRIBEN los clientes está en js/config.js (js/main.js lo pone en este enlace).
+                         Si lo cambias allá, cambia también el número que se LEE aquí abajo. -->
                     <a class="boton boton--whatsapp" data-enlace-whatsapp href="https://wa.me/573007729675" target="_blank" rel="noopener noreferrer">
                         WhatsApp 300 772 9675
                     </a>
@@ -219,6 +304,9 @@
         </section>
     </main>
 
+    <!-- ==================== PIE DE PÁGINA ====================
+         El año se actualiza solo (js/main.js).
+         Estilos: css/10-contacto-y-pie.css -->
     <footer class="pie">
         <div class="contenedor pie__fila">
             <span>© <span data-anio>2026</span> LzDesing · FAM. CLN</span>
@@ -226,7 +314,11 @@
         </div>
     </footer>
 
-    <!-- ===================== DETALLE DE PRODUCTO =====================
+    <!-- ==================== DETALLE DE PRODUCTO ====================
+         La ventana que se abre al tocar un producto. Está vacía: JavaScript la llena
+         con la foto, el nombre, el precio, los colores y las tallas del producto elegido.
+         Estilos: css/11-detalle.css · JavaScript: js/ui/detalle.js
+
          <dialog> es un elemento nativo de HTML para ventanas modales:
          ya trae cerrar con Esc, foco atrapado y fondo oscuro (::backdrop). -->
     <dialog class="dialogo detalle" data-detalle aria-labelledby="detalle-nombre">
@@ -234,6 +326,7 @@
             <button class="dialogo__cerrar" aria-label="Cerrar">✕</button>
         </form>
         <div class="detalle__grid">
+            <!-- Foto (esta es provisional, JavaScript la cambia) -->
             <img class="detalle__imagen" data-detalle-imagen src="img/Lz%20Desing.jpeg" alt="">
             <div class="detalle__info">
                 <p class="etiqueta" data-detalle-categoria></p>
@@ -241,6 +334,7 @@
                 <p class="detalle__precio" data-detalle-precio></p>
                 <p class="detalle__descripcion" data-detalle-descripcion></p>
 
+                <!-- Botones para elegir color y talla -->
                 <fieldset class="opciones">
                     <legend>Color</legend>
                     <div class="opciones__lista" data-opciones-color></div>
@@ -249,8 +343,10 @@
                     <legend>Talla</legend>
                     <div class="opciones__lista" data-opciones-talla></div>
                 </fieldset>
+                <!-- "Elige una talla", "¡Últimas 2!", "5 disponibles"... -->
                 <p class="detalle__stock" data-detalle-stock aria-live="polite"></p>
 
+                <!-- Cantidad (− 1 +) y botón de agregar -->
                 <div class="detalle__comprar">
                     <div class="cantidad">
                         <button type="button" data-restar aria-label="Quitar uno">−</button>
@@ -263,16 +359,23 @@
         </div>
     </dialog>
 
-    <!-- ===================== CARRITO (panel lateral) ===================== -->
+    <!-- ==================== CARRITO ====================
+         El panel que sale por la derecha, con las prendas y el formulario del pedido.
+         Estilos: css/12-carrito.css · JavaScript: js/ui/panel-carrito.js
+         El mensaje que llega a WhatsApp se escribe en js/whatsapp.js -->
     <dialog class="dialogo carrito" data-carrito aria-labelledby="carrito-titulo">
         <div class="carrito__cabecera">
             <h2 id="carrito-titulo">Tu carrito</h2>
             <form method="dialog"><button class="dialogo__cerrar" aria-label="Cerrar carrito">✕</button></form>
         </div>
 
+        <!-- Se ve cuando no hay nada en el carrito -->
         <p class="carrito__vacio" data-carrito-vacio>Tu carrito está vacío. ¡Date una vuelta por la colección!</p>
+        <!-- Aquí JavaScript pone las prendas, copiando "plantilla-item-carrito" -->
         <ul class="carrito__lista" data-carrito-lista></ul>
 
+        <!-- Total y datos del cliente. Aparece cuando hay al menos una prenda.
+             required = obligatorio; maxlength = máximo de letras -->
         <form class="carrito__pedido" data-form-pedido hidden>
             <p class="carrito__total">Total <strong data-carrito-total>$0</strong></p>
             <label>
@@ -288,11 +391,19 @@
         </form>
     </dialog>
 
+    <!-- ==================== AVISO ====================
+         El mensajito que sube desde abajo ("agregado al carrito").
+         Estilos: css/03-componentes.css · JavaScript: mostrarAviso() en js/utils.js -->
     <div class="aviso" role="status" aria-live="polite" data-aviso></div>
 
-    <!-- ===================== PLANTILLAS =====================
+    <!-- ==================== PLANTILLAS ====================
+         Moldes vacíos. Por cada producto, video o prenda del carrito, JavaScript
+         hace una copia del molde y la llena con los datos.
+         Si cambias un molde aquí, cambian todas sus tarjetas.
+
          <template> no se muestra. JavaScript lo copia y le pone el texto con
          textContent (nunca innerHTML), así ningún dato puede inyectar código. -->
+    <!-- Tarjeta de producto del catálogo (la llena js/ui/catalogo.js) -->
     <template id="plantilla-producto">
         <li class="producto">
             <button type="button" class="producto__boton">
@@ -310,6 +421,7 @@
         </li>
     </template>
 
+    <!-- Una prenda dentro del carrito (la llena js/ui/panel-carrito.js) -->
     <template id="plantilla-item-carrito">
         <li class="item">
             <img class="item__imagen" alt="" width="72" height="72">
@@ -328,6 +440,8 @@
             <button type="button" class="item__quitar" data-quitar aria-label="Quitar del carrito">✕</button>
         </li>
     </template>
+
+    <!-- Tarjeta de video (la llena js/ui/videos.js) -->
     <template id="plantilla-video">
         <li class="video">
             <!-- controls = botones del navegador; playsinline = en iPhone no abre pantalla completa sola;

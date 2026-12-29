@@ -1,0 +1,113 @@
+/* =============================================================
+   6. CATÁLOGO: filtros y tarjetas de productos
+
+   HTML: index.html, sección "CATÁLOGO" y plantilla "plantilla-producto".
+   JavaScript: js/ui/catalogo.js (crea las tarjetas).
+   ============================================================= */
+
+/* Fila de botones "Todos", "Buzos", "Camisetas" */
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+/* La cuadrícula de productos */
+.catalogo {
+    display: grid;
+    /* Tantas columnas como quepan, cada una de mínimo 260px */
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+}
+
+/* ---------- Tarjeta de producto ---------- */
+/* Toda la tarjeta es un botón que abre el detalle */
+.producto__boton {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 2px solid var(--linea);
+    border-radius: var(--radio);
+    background: var(--asfalto);
+    color: inherit;
+    text-align: left;
+    transition: transform var(--transicion), border-color var(--transicion), box-shadow var(--transicion);
+}
+
+/* Al pasar el mouse: se levanta con sombra naranja */
+.producto__boton:hover:not(:disabled) {
+    transform: translate(-4px, -4px);
+    border-color: var(--crema);
+    box-shadow: 8px 8px 0 var(--naranja);
+}
+
+/* Foto */
+.producto__media {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: #d9d9d9;
+}
+
+.producto__imagen {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    transition: transform 400ms ease;
+}
+
+/* La foto se acerca un poco al pasar el mouse */
+.producto__boton:hover .producto__imagen {
+    transform: scale(1.05);
+}
+
+/* Letrero "Agotado" sobre la foto */
+.producto__agotado {
+    position: absolute;
+    top: 1rem;
+    left: -0.5rem;
+    padding: 0.2rem 1rem;
+    background: var(--negro);
+    color: var(--crema);
+    font-weight: 800;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+/* Textos debajo de la foto */
+.producto__info {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.15rem 1rem;
+    padding: 1rem 1.25rem 1.25rem;
+}
+
+.producto__categoria {
+    grid-column: 1 / -1;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--dorado);
+}
+
+.producto__nombre {
+    font-family: var(--fuente-titulo);
+    font-size: 1.7rem;
+    text-transform: uppercase;
+    line-height: 1.1;
+}
+
+.producto__precio {
+    align-self: center;
+    font-weight: 800;
+    font-size: 1.05rem;
+}
+
+.producto__tallas {
+    grid-column: 1 / -1;
+    font-size: 0.85rem;
+    color: var(--crema-suave);
+}

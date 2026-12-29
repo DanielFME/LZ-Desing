@@ -1,0 +1,48 @@
+/* =============================================================
+   10. CONTACTO Y PIE DE PÁGINA
+
+   HTML: index.html, secciones "CONTACTO" y "PIE DE PÁGINA".
+   ============================================================= */
+
+/* ---------- Contacto ---------- */
+/* El recuadro con sombra dorada */
+.contacto__caja {
+    padding: clamp(2rem, 6vw, 4rem);
+    border: 3px solid var(--crema);
+    text-align: center;
+    box-shadow: 12px 12px 0 var(--dorado);
+}
+
+.contacto__caja p {
+    color: var(--crema-suave);
+}
+
+.contacto__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.contacto__acciones .boton {
+    text-transform: none;
+    letter-spacing: 0.02em;
+}
+
+/* ---------- Pie de página ---------- */
+.pie {
+    border-top: 1px solid var(--linea);
+    padding-block: 2rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--crema-suave);
+}
+
+.pie__fila {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem;
+}

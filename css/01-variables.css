@@ -1,0 +1,38 @@
+/* =============================================================
+   1. VARIABLES: colores, letras y medidas de TODA la tienda
+
+   Empieza por aquí si quieres cambiar el diseño.
+   Cada variable se define una vez y se usa en los demás archivos así:
+       color: var(--naranja);
+   Si cambias el valor aquí, cambia en toda la página a la vez.
+   ============================================================= */
+
+:root {
+    /* --- Colores de fondo, del más oscuro al más claro --- */
+    --negro: #0d0d0d;           /* fondo de la página */
+    --asfalto: #171717;         /* fondo de tarjetas, ventanas y casillas */
+    --linea: #333;              /* bordes y líneas divisorias */
+
+    /* --- Colores de texto --- */
+    --crema: #f1e9dc;           /* texto principal, y fondo de la sección clara */
+    --crema-suave: #b9b1a5;     /* texto secundario (descripciones) */
+
+    /* --- Colores que resaltan --- */
+    --dorado: #c9a45c;          /* el dorado de los estampados: etiquetas y "Desing" del logo */
+    --naranja: #ff5a1f;         /* acento de señal de tránsito: cinta, contador, sombras */
+    --verde-wa: #25d366;        /* botones de WhatsApp */
+
+    /* --- Letras ---
+       Vienen de Google Fonts. Para usar otra hay que cambiar DOS cosas:
+       el nombre aquí y el enlace de fonts.googleapis.com en index.html.
+       Lo que va después de la coma es el reemplazo si la letra no carga. */
+    --fuente-titulo: 'Anton', 'Impact', sans-serif;           /* títulos grandes */
+    --fuente-texto: 'Inter', system-ui, sans-serif;           /* textos normales */
+    --fuente-marcador: 'Permanent Marker', cursive;           /* letra tipo marcador: sticker, frases */
+
+    /* --- Medidas y efectos --- */
+    --ancho-max: 1200px;        /* ancho máximo del contenido en pantallas grandes */
+    --radio: 4px;               /* esquinas casi rectas = look más urbano. Más alto = más redondas */
+    --sombra-dura: 6px 6px 0 var(--negro);
+    --transicion: 200ms ease;   /* velocidad de los efectos al pasar el mouse */
+}

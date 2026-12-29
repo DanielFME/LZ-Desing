@@ -1,0 +1,295 @@
+/* =============================================================
+   3. COMPONENTES: piezas que se repiten en varias secciones
+
+   Si cambias algo aquí, cambia en todos los lugares donde se usa.
+
+   En este archivo, en orden:
+     - Caja central (.contenedor)
+     - Secciones (.seccion): espacio y títulos
+     - Nombre de la marca, etiquetas, resaltado y sticker
+     - Botones (.boton)
+     - Opciones (.opcion): filtros, colores y tallas
+     - Cantidad (.cantidad): los botones − 1 +
+     - Ventanas (.dialogo): base del detalle y del carrito
+     - Aviso flotante (.aviso)
+     - Ayudas de accesibilidad
+   ============================================================= */
+
+/* ---------- Caja central ---------- */
+/* Centra el contenido y le pone un ancho máximo */
+.contenedor {
+    width: min(100% - 2rem, var(--ancho-max));
+    margin-inline: auto;
+}
+
+/* ---------- Secciones ---------- */
+/* Espacio arriba y abajo de cada sección.
+   clamp(mínimo, ideal, máximo): la medida se adapta sola a la pantalla */
+.seccion {
+    padding-block: clamp(3.5rem, 8vw, 6rem);
+}
+
+/* Variante con fondo crema y letra negra (la usa "Valores") */
+.seccion--clara {
+    background: var(--crema);
+    color: var(--negro);
+}
+
+.seccion__encabezado {
+    max-width: 640px;
+    margin-bottom: 2rem;
+}
+
+/* Título grande de cada sección */
+.seccion__titulo {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    margin-bottom: 1rem;
+}
+
+/* Texto debajo del título */
+.seccion__bajada {
+    color: var(--crema-suave);
+}
+
+/* ---------- Textos especiales ---------- */
+/* El nombre se escribe siempre "LzDesing", aunque el texto de alrededor vaya en mayúsculas */
+span.nombre-marca.nombre-marca {
+    text-transform: none;
+}
+
+/* Letrero pequeño dorado encima de los títulos */
+.etiqueta {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--dorado);
+}
+
+/* Texto con fondo naranja ("la calle" en la portada) */
+.resaltado {
+    color: var(--negro);
+    background: var(--naranja);
+    padding: 0 0.15em;
+    /* Hace que el fondo se repita bien si el texto salta de línea */
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
+/* Etiqueta inclinada con letra de marcador ("Don't worry" sobre la foto) */
+.sticker {
+    font-family: var(--fuente-marcador);
+    background: var(--dorado);
+    color: var(--negro);
+    padding: 0.4rem 0.9rem;
+    transform: rotate(-6deg);
+    box-shadow: 3px 3px 0 var(--negro);
+}
+
+/* ---------- Botones ---------- */
+/* Lo que comparten todos los botones */
+.boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.75rem 1.5rem;
+    border: 2px solid var(--crema);
+    border-radius: var(--radio);
+    font-weight: 800;
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: transform var(--transicion), box-shadow var(--transicion), background-color var(--transicion);
+}
+
+/* Al pasar el mouse: se levanta y deja sombra */
+.boton:hover:not(:disabled) {
+    transform: translate(-3px, -3px);
+    box-shadow: var(--sombra-dura), 6px 6px 0 1px var(--crema);
+}
+
+/* Cuando no se puede usar */
+.boton:disabled {
+    opacity: 0.45;
+}
+
+/* Variantes: se escriben junto a .boton, por ejemplo class="boton boton--borde" */
+.boton--principal {
+    background: var(--crema);
+    color: var(--negro);
+}
+
+.boton--borde {
+    background: transparent;
+    color: var(--crema);
+}
+
+.boton--whatsapp {
+    background: var(--verde-wa);
+    border-color: var(--verde-wa);
+    color: var(--negro);
+}
+
+.boton--ancho {
+    width: 100%;
+}
+
+/* ---------- Opciones: filtros, colores y tallas ---------- */
+.opcion {
+    min-width: 52px;
+    min-height: 42px;
+    padding: 0.4rem 1rem;
+    border: 2px solid var(--linea);
+    border-radius: var(--radio);
+    background: transparent;
+    color: var(--crema);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    transition: border-color var(--transicion), background-color var(--transicion);
+}
+
+.opcion:hover:not(:disabled) {
+    border-color: var(--crema);
+}
+
+/* La opción que está elegida */
+.opcion[aria-pressed='true'] {
+    background: var(--crema);
+    border-color: var(--crema);
+    color: var(--negro);
+}
+
+/* La que no hay (sale tachada) */
+.opcion:disabled {
+    opacity: 0.35;
+    text-decoration: line-through;
+}
+
+/* ---------- Cantidad: botones − 1 + ---------- */
+.cantidad {
+    display: inline-flex;
+    align-items: center;
+    border: 2px solid var(--linea);
+    border-radius: var(--radio);
+}
+
+.cantidad button {
+    width: 44px;
+    height: 44px;
+    border: 0;
+    background: transparent;
+    color: var(--crema);
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+.cantidad button:disabled {
+    opacity: 0.3;
+}
+
+.cantidad output {
+    min-width: 2rem;
+    text-align: center;
+    font-weight: 800;
+}
+
+/* Versión pequeña, para el carrito */
+.cantidad--chica button {
+    width: 32px;
+    height: 32px;
+    font-size: 1rem;
+}
+
+/* ---------- Ventanas (detalle y carrito) ---------- */
+.dialogo {
+    padding: 0;
+    border: 2px solid var(--crema);
+    border-radius: var(--radio);
+    background: var(--asfalto);
+    color: var(--crema);
+}
+
+/* Lo oscuro que tapa la página detrás de la ventana */
+.dialogo::backdrop {
+    background: rgb(0 0 0 / 0.7);
+    backdrop-filter: blur(3px);
+}
+
+/* Botón ✕ */
+.dialogo__cerrar {
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--linea);
+    border-radius: var(--radio);
+    background: var(--negro);
+    color: var(--crema);
+    font-size: 1rem;
+}
+
+.dialogo__cerrar:hover {
+    border-color: var(--crema);
+}
+
+.dialogo__cerrar-form {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 1;
+}
+
+/* ---------- Aviso flotante ---------- */
+/* El mensaje de abajo: "agregado al carrito". Está escondido bajo la pantalla... */
+.aviso {
+    position: fixed;
+    left: 50%;
+    bottom: 1.5rem;
+    z-index: 50;
+    max-width: calc(100% - 2rem);
+    padding: 0.8rem 1.25rem;
+    background: var(--crema);
+    color: var(--negro);
+    font-weight: 800;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-dura);
+    transform: translate(-50%, 200%);
+    transition: transform 300ms ease;
+}
+
+/* ...y JavaScript le pone esta clase para que suba */
+.aviso--visible {
+    transform: translate(-50%, 0);
+}
+
+/* ---------- Accesibilidad ---------- */
+/* Oculta visualmente pero lo lee un lector de pantalla */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Enlace "Saltar al contenido": solo aparece al usar la tecla Tab */
+.saltar {
+    position: absolute;
+    left: 1rem;
+    top: -100px;
+    z-index: 100;
+    padding: 0.6rem 1rem;
+    background: var(--naranja);
+    color: var(--negro);
+    font-weight: 800;
+}
+
+.saltar:focus {
+    top: 1rem;
+}
