@@ -224,7 +224,7 @@ on conflict (producto_id, color, talla) do nothing;
 --
 -- Storage es el "disco" de Supabase para archivos. Aquí creamos
 -- una carpeta pública llamada "videos". Todo video que se suba
--- ahí aparece solo en la sección "En video" de la tienda.
+-- ahí aparece solo en la sección "Día a día" de la tienda.
 --
 -- public = true          → cualquiera puede VER los videos (es la idea).
 -- file_size_limit        → máximo 50 MB por video (el tope del plan gratis).

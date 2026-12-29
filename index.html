@@ -15,13 +15,14 @@
             INICIO ................. portada con el título grande y el gato
             CINTA .................. franja naranja que se mueve
             CATÁLOGO ............... filtros y productos (los productos vienen de Supabase)
-            VIDEOS ................. sección "Día a día" (escondida hasta que haya videos en Supabase)
+            VIDEOS ................. sección "Día a día": historias con los videos de Supabase
             VALORES ................ los puntos 01, 02 y 03
             HISTORIA ............... "La marca detrás del estilo" (escondida)
             CONTACTO ............... WhatsApp y correo
             PIE DE PÁGINA .......... la última línea
             DETALLE DE PRODUCTO .... ventana que se abre al tocar un producto
             AGREGADO ............... ventana "Ver carrito / Seguir comprando"
+            HISTORIA ABIERTA ....... el video a pantalla completa, como en Instagram
             CARRITO ................ panel que sale por la derecha
             AVISO .................. mensajito que sube desde abajo
             PLANTILLAS ............. moldes de las tarjetas que crea JavaScript
@@ -130,8 +131,7 @@
             <!-- Menú. href="#videos" lleva a la sección que tiene id="videos" -->
             <nav id="menu-principal" class="menu" aria-label="Principal">
                 <a href="#coleccion">Colección</a>
-                <!-- Escondido hasta que haya videos: lo muestra js/ui/videos.js -->
-                <a href="#videos" data-enlace-videos hidden>Día a día</a>
+                <a href="#videos">Día a día</a>
                 <!-- <a href="#nosotros">Historia</a> -->
                 <a href="#contacto">Contacto</a>
             </nav>
@@ -202,10 +202,10 @@
         <section id="coleccion" class="seccion" aria-labelledby="titulo-coleccion">
             <div class="contenedor">
                 <header class="seccion__encabezado">
-                    <p class="etiqueta">La colección</p>
-                    <h2 id="titulo-coleccion" class="seccion__titulo">Pa la calle y pa la casa</h2>
-                    <p class="seccion__bajada">Escoge diseño y talla. El pedido nos llega por WhatsApp
-                        y te contestamos nosotros, la familia.
+                    <p class="etiqueta">Nuestras Colecciones</p>
+                    <h2 id="titulo-coleccion" class="seccion__titulo">Descubre tu propio estilo</h2>
+                    <p class="seccion__bajada">Estilo deportivo y urbano a tu medida. Escoge diseño,
+                        talla y color, y pide por WhatsApp con asesoría personalizada.
                     </p>
                 </header>
 
@@ -233,9 +233,10 @@
         <!-- ==================== VIDEOS ====================
              La sección "Día a día". Los videos se suben en Supabase → Storage → bucket "videos"
              y aparecen solos aquí (los pasos están en el README).
-             Mientras no haya ninguno, la sección y su enlace del menú quedan escondidos.
+             Cada video es un círculo, como las historias de Instagram. Mientras no haya
+             ninguno, el gato avisa que la primera historia viene en camino.
              Estilos: css/07-videos.css · JavaScript: js/ui/videos.js -->
-        <section id="videos" class="seccion seccion--videos" aria-labelledby="titulo-videos" data-seccion-videos hidden>
+        <section id="videos" class="seccion seccion--videos" aria-labelledby="titulo-videos">
             <div class="contenedor">
                 <header class="seccion__encabezado">
                     <p class="etiqueta">Experiencia <span class="nombre-marca">LzDesing</span></p>
@@ -243,8 +244,14 @@
                     <p class="seccion__bajada">Ropa deportiva y urbana para cada momento</p>
                 </header>
 
-                <!-- Aquí JavaScript pone los videos, copiando "plantilla-video" -->
-                <ul class="videos" data-videos></ul>
+                <!-- Aquí JavaScript pone los círculos, copiando "plantilla-circulo" -->
+                <ul class="historias" data-historias hidden></ul>
+
+                <!-- Se muestra mientras no haya ningún video subido -->
+                <div class="gato-dice" data-historias-vacio hidden>
+                    <span class="circulo__aro"><img class="circulo__portada" src="img/Gato.jpeg" alt="" width="84" height="84"></span>
+                    <p class="gato-dice__texto">Aquí van nuestras historias con la ropa puesta. La primera sale muy pronto.</p>
+                </div>
             </div>
         </section>
 
@@ -410,6 +417,34 @@
         <button type="button" class="boton boton--borde boton--ancho" data-seguir>Seguir comprando</button>
     </dialog>
 
+    <!-- ==================== HISTORIA ABIERTA ====================
+         El video a pantalla completa. Pasa solo al siguiente. Tocar a la derecha adelanta,
+         a la izquierda devuelve, y dejar el dedo puesto lo pausa.
+         Estilos: css/07-videos.css · JavaScript: js/ui/historia.js -->
+    <dialog class="dialogo visor" data-visor aria-label="Historias de LzDesing">
+        <video class="visor__video" data-visor-video playsinline></video>
+        <button type="button" class="visor__zona visor__zona--antes" data-visor-antes aria-label="Historia anterior"></button>
+        <button type="button" class="visor__zona visor__zona--despues" data-visor-despues aria-label="Historia siguiente"></button>
+
+        <div class="visor__arriba">
+            <!-- Una rayita por cada historia; JavaScript las crea y las va llenando -->
+            <div class="visor__barras" data-visor-barras aria-hidden="true"></div>
+            <div class="visor__fila">
+                <img class="visor__logo" src="img/Gato.jpeg" alt="" width="36" height="36">
+                <strong>LzDesing</strong>
+                <span class="visor__cuando" data-visor-cuando></span>
+                <button type="button" class="visor__boton" data-visor-pausa>Pausar</button>
+                <button type="button" class="visor__boton" data-visor-sonido>Silenciar</button>
+                <button type="button" class="visor__boton" data-visor-cerrar aria-label="Cerrar historias">✕</button>
+            </div>
+        </div>
+
+        <div class="visor__abajo">
+            <p class="visor__frase" data-visor-frase></p>
+            <button type="button" class="boton boton--principal boton--ancho" data-visor-prenda></button>
+        </div>
+    </dialog>
+
     <!-- ==================== CARRITO ====================
          El panel que sale por la derecha, con las prendas y el formulario del pedido.
          Estilos: css/12-carrito.css · JavaScript: js/ui/panel-carrito.js
@@ -518,22 +553,14 @@
         </li>
     </template>
 
-    <!-- Tarjeta de video (la llena js/ui/videos.js) -->
-    <template id="plantilla-video">
-        <li class="video">
-            <!-- controls = botones del navegador; playsinline = en iPhone no abre pantalla completa sola;
-                 preload="metadata" = solo baja lo mínimo para la portada (ahorra datos de Supabase) -->
-            <div class="video__marco">
-                <video class="video__reproductor" controls playsinline preload="metadata"></video>
-                <span class="video__cuando"></span>
-            </div>
-            <div class="video__pie">
-                <p class="video__frase"></p>
-                <div class="video__prenda">
-                    <span class="video__nombre"></span>
-                    <button type="button" class="video__boton">Ver prenda</button>
-                </div>
-            </div>
+    <!-- Círculo de una historia (lo llena js/ui/videos.js) -->
+    <template id="plantilla-circulo">
+        <li>
+            <button type="button" class="circulo">
+                <!-- preload="metadata" = solo baja lo mínimo para la portada (ahorra datos de Supabase) -->
+                <span class="circulo__aro"><video class="circulo__portada" muted playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video></span>
+                <span class="circulo__texto"></span>
+            </button>
         </li>
     </template>
 </body>

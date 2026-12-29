@@ -7,8 +7,8 @@
 // Son videos cortos del día a día (gym, calle, casa) con la ropa
 // puesta. El NOMBRE del archivo es opcional, pero sirve para dos cosas:
 //
-//   1. Si EMPIEZA con el id de un producto → botón "Ver prenda".
-//   2. Las palabras que siguen → frase corta debajo del video.
+//   1. Si EMPIEZA con el id de un producto → botón para ver esa prenda.
+//   2. Las palabras que siguen → frase corta en la historia.
 //
 //   rumbo-al-gym.mp4               → frase "Rumbo al gym", sin prenda
 //   calle-base-rumbo-al-gym.mp4    → frase "Rumbo al gym" + botón de Calle Base
@@ -59,7 +59,7 @@ function fraseDelArchivo(nombre, producto) {
 /**
  * Trae la lista de videos, del más nuevo al más viejo.
  * Devuelve [] si no hay videos o si Supabase no responde:
- * en ese caso la página muestra el mensaje de "muy pronto".
+ * en ese caso la página muestra el mensaje del gato.
  */
 export async function cargarVideos() {
     try {
