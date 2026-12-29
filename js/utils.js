@@ -1,5 +1,10 @@
+// =============================================================
+// UTILIDADES
 // Funciones pequeñas que se usan en varias partes.
+// No son de ninguna sección en particular.
+// =============================================================
 
+// Formato de pesos colombianos, sin decimales.
 const formato = new Intl.NumberFormat('es-CO', {
     style: 'currency',
     currency: 'COP',
@@ -25,7 +30,7 @@ export function clonarPlantilla(id) {
     return plantilla.content.firstElementChild.cloneNode(true);
 }
 
-/** Crea un botón de opción (color o talla). Usa textContent: seguro ante datos raros. */
+/** Crea un botón de opción (filtro, color o talla). Usa textContent: seguro ante datos raros. */
 export function crearOpcion({ texto, activa, deshabilitada, datos }) {
     const boton = document.createElement('button');
     boton.type = 'button';
@@ -38,7 +43,8 @@ export function crearOpcion({ texto, activa, deshabilitada, datos }) {
 }
 
 let temporizadorAviso;
-/** Muestra un mensaje corto abajo de la pantalla. */
+
+/** Muestra un mensaje corto abajo de la pantalla y lo esconde a los 2,6 segundos (2600). */
 export function mostrarAviso(texto) {
     const aviso = $('[data-aviso]');
     aviso.textContent = texto;

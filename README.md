@@ -6,6 +6,8 @@ color, talla y cantidad, arman su carrito y envían el pedido por WhatsApp.
 Sitio estático: solo HTML, CSS y JavaScript moderno, **sin frameworks ni librerías**.
 Así puedes entender cada línea.
 
+**¿Quieres cambiar algo y no sabes dónde está? Abre [GUIA.md](GUIA.md).**
+
 ## Cómo verla en tu computador
 
 Los archivos JavaScript usan `import` / `export` (módulos), y el navegador no los
@@ -56,13 +58,18 @@ un tiempo, así que si cambias la imagen puede tardar en actualizarse.
 
 ```
 index.html            Toda la estructura de la página y las <template> de tarjetas
-css/estilos.css       Todos los estilos (variables arriba, responsive abajo)
+GUIA.md               "Quiero cambiar X → abre este archivo"
+css/                  Un archivo por sección, en el orden de la página
+  01-variables.css    Colores, letras y medidas de toda la tienda
+  02-base.css         Reglas generales
+  03-componentes.css  Botones, títulos, ventanas y piezas que se repiten
+  04 a 12             Encabezado, inicio, catálogo, videos, valores, historia, contacto, detalle, carrito
 supabase/
   esquema.sql         Tablas, reglas de seguridad (RLS), función crear_pedido y bucket de videos
 js/
-  config.js           URL y clave PÚBLICA de Supabase
+  config.js           Número de WhatsApp, URL y clave PÚBLICA de Supabase
   supabase.js         Cliente mínimo de Supabase hecho con fetch
-  productos.js        Carga productos desde Supabase (+ respaldo local) y número de WhatsApp
+  productos.js        Carga productos desde Supabase (+ respaldo local)
   videos.js           Lee la lista de videos del bucket "videos" de Supabase Storage
   main.js             Punto de entrada: conecta todas las piezas
   carrito.js          Lógica del carrito (agregar, quitar, guardar), sin HTML
@@ -72,7 +79,7 @@ js/
   ui/detalle.js       Ventana de producto (color, talla, cantidad)
   ui/panel-carrito.js Panel lateral del carrito y formulario de pedido
   ui/menu.js          Menú hamburguesa en celular
-  ui/videos.js        Sección "En video" (o el aviso de "muy pronto" si no hay videos)
+  ui/videos.js        Sección "Día a día" (o el aviso de "muy pronto" si no hay videos)
 img/                  Imágenes
 404.html              Página que sale si alguien abre un enlace que no existe
 robots.txt, sitemap.xml  Ayudan a Google a encontrar la tienda
@@ -87,7 +94,8 @@ Los productos, el stock y los pedidos viven en Supabase.
   o `variantes` (stock por color y talla). Stock `0` = la talla sale tachada.
 - **Ocultar un producto:** pon `activo` en `false`.
 - **Agregar un producto:** una fila en `productos` (el `id` en minúsculas y con guiones,
-  ej. `gorra-lz`) y sus filas en `variantes`. Sube la foto a `img/` o pega una URL.
+  ej. `gorra-lz`) y sus filas en `variantes`. Sube la foto a `img/` y escribe su ruta en `imagenes`.
+  (Una foto de otro sitio web no se ve: la regla de seguridad de `index.html` la bloquea.)
 - **Ver pedidos:** tabla `pedidos`. Cada pedido llega con número, nombre, productos y
   total calculado por el servidor. Cambia `estado` a `confirmado`, `enviado` o `cancelado`.
   Cuando confirmes uno, baja el stock a mano en `variantes`.
@@ -96,9 +104,10 @@ Los productos, el stock y los pedidos viven en Supabase.
 Si Supabase no responde, la tienda muestra los productos de respaldo de `js/productos.js`
 y el pedido igual sale por WhatsApp (sin número).
 
-**Cambiar el número de WhatsApp:** `WHATSAPP_NUMERO` en `js/productos.js`.
+**Cambiar el número de WhatsApp:** `WHATSAPP_NUMERO` en `js/config.js`, y el número
+que se lee en la sección CONTACTO de `index.html`.
 
-**Cambiar colores o fuentes:** las variables al inicio de `css/estilos.css`.
+**Cambiar colores o fuentes:** `css/01-variables.css`.
 
 ## Videos del día a día
 
@@ -172,7 +181,7 @@ así que alcanza para bastantes visitas. En Supabase → *Settings → Usage* ve
 | Supabase Storage (archivos) | `videos.js` | Subes un archivo y la página lo descubre sola |
 | `<dialog>` nativo | detalle y carrito | Cerrar con Esc, foco y fondo oscuro sin librerías |
 | Delegación de eventos | `ui/catalogo.js` | Un solo listener para muchos botones |
-| CSS Grid, `clamp()`, variables | `css/estilos.css` | Diseño adaptable sin Bootstrap |
+| CSS Grid, `clamp()`, variables | `css/` | Diseño adaptable sin Bootstrap |
 | Nombres BEM (`bloque__parte--variante`) | HTML y CSS | Clases fáciles de leer y sin choques |
 
 ## Seguridad

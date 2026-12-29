@@ -1,10 +1,18 @@
+// =============================================================
+// INTERFAZ: CATÁLOGO
 // Pinta los filtros y las tarjetas de productos.
+// HTML: sección CATÁLOGO y plantilla-producto
+// Estilos: css/06-catalogo.css
+// =============================================================
 import { obtenerProductos, hayStock } from '../productos.js';
 import { $, clonarPlantilla, crearOpcion, formatearPrecio, unicos } from '../utils.js';
 
+// Nombre del filtro que muestra todo.
 const TODOS = 'Todos';
 
 /**
+ * Enciende el catálogo. "alElegirProducto" es la función que se llama
+ * cuando el cliente toca una tarjeta (main.js le pasa abrirDetalle).
  * @param {{ alElegirProducto: (id: string) => void }} opciones
  */
 export function iniciarCatalogo({ alElegirProducto }) {
@@ -12,6 +20,8 @@ export function iniciarCatalogo({ alElegirProducto }) {
     const lista = $('[data-catalogo]');
     let categoriaActiva = TODOS;
 
+    // Un botón por cada categoría que exista en los productos, más "Todos".
+    // Si en Supabase agregas una categoría nueva, su filtro aparece solo.
     function pintarFiltros() {
         const categorias = [TODOS, ...unicos(obtenerProductos().map((p) => p.categoria))];
         const botones = categorias.map((categoria) =>
@@ -25,6 +35,7 @@ export function iniciarCatalogo({ alElegirProducto }) {
         contenedorFiltros.replaceChildren(...botones);
     }
 
+    // Muestra solo los productos de la categoría elegida.
     function pintarProductos() {
         const visibles = obtenerProductos().filter(
             (p) => categoriaActiva === TODOS || p.categoria === categoriaActiva,
@@ -32,6 +43,7 @@ export function iniciarCatalogo({ alElegirProducto }) {
         lista.replaceChildren(...visibles.map(crearTarjeta));
     }
 
+    // Copia la plantilla y la llena con los datos de UN producto.
     function crearTarjeta(producto) {
         const tarjeta = clonarPlantilla('plantilla-producto');
         const tallas = unicos(producto.variantes.map((v) => v.talla));
@@ -62,11 +74,13 @@ export function iniciarCatalogo({ alElegirProducto }) {
         pintarProductos();
     });
 
+    // Tocar una tarjeta abre el detalle de ese producto.
     lista.addEventListener('click', (evento) => {
         const boton = evento.target.closest('[data-id]');
         if (boton) alElegirProducto(boton.dataset.id);
     });
 
+    // Primera vez que se pinta, al abrir la página.
     pintarFiltros();
     pintarProductos();
 }

@@ -9,9 +9,6 @@
 // =============================================================
 import { consultar } from './supabase.js';
 
-/** Número de WhatsApp: código de país + número, sin "+" ni espacios. */
-export const WHATSAPP_NUMERO = '573007729675';
-
 /**
  * Productos de respaldo (misma forma que llega de Supabase).
  * - id:          único y sin espacios (se usa internamente)
@@ -69,6 +66,8 @@ const PRODUCTOS_RESPALDO = Object.freeze([
 
 // ---------- Carga desde Supabase ----------
 
+// La lista que usa toda la tienda. Empieza con el respaldo y se
+// reemplaza por la de Supabase cuando esta responde.
 let productos = PRODUCTOS_RESPALDO;
 
 /**

@@ -1,0 +1,181 @@
+/* =============================================================
+   12. CARRITO: el panel que sale por la derecha
+
+   HTML: index.html, sección "CARRITO" y plantilla "plantilla-item-carrito".
+   JavaScript: js/ui/panel-carrito.js.
+   Los colores base vienen de .dialogo (03-componentes.css).
+   ============================================================= */
+
+.carrito {
+    width: min(100%, 420px);
+    max-width: 100%; /* el <dialog> trae un max-width por defecto que lo dejaba corrido */
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0 0 0 auto; /* lo pega a la derecha */
+    border-width: 0 0 0 2px;
+    border-radius: 0;
+}
+
+.carrito[open] {
+    display: flex;
+    flex-direction: column;
+    animation: deslizar 250ms ease-out;
+}
+
+@keyframes deslizar {
+    from { transform: translateX(100%); }
+}
+
+/* ---------- Título y botón ✕ ---------- */
+.carrito__cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--linea);
+}
+
+.carrito__cabecera h2 {
+    font-size: 2rem;
+}
+
+.carrito__cabecera form {
+    margin: 0;
+}
+
+/* Mensaje cuando no hay nada */
+.carrito__vacio {
+    margin: auto;
+    padding: 2rem;
+    text-align: center;
+    color: var(--crema-suave);
+}
+
+/* ---------- Lista de prendas ---------- */
+.carrito__lista {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem 1.5rem;
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+}
+
+/* Cada prenda: foto, información y ✕ para quitarla */
+.item {
+    display: grid;
+    grid-template-columns: 72px 1fr auto;
+    gap: 0.9rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px dashed var(--linea);
+}
+
+.item__imagen {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: var(--radio);
+}
+
+.item__info p {
+    margin: 0;
+}
+
+.item__nombre {
+    font-family: var(--fuente-titulo);
+    font-size: 1.2rem;
+    text-transform: uppercase;
+}
+
+.item__variante {
+    font-size: 0.85rem;
+    color: var(--crema-suave);
+}
+
+.item__fila {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0.4rem;
+    gap: 0.5rem;
+}
+
+.item__subtotal {
+    font-weight: 800;
+}
+
+.item__quitar {
+    align-self: start;
+    border: 0;
+    background: transparent;
+    color: var(--crema-suave);
+    padding: 0.25rem;
+}
+
+.item__quitar:hover {
+    color: var(--naranja);
+}
+
+/* ---------- Total y formulario del pedido ---------- */
+.carrito__pedido {
+    display: grid;
+    gap: 0.9rem;
+    padding: 1.25rem 1.5rem 1.5rem;
+    border-top: 2px solid var(--crema);
+    background: var(--negro);
+}
+
+.carrito__pedido[hidden] {
+    display: none;
+}
+
+.carrito__total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 0;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.carrito__total strong {
+    font-family: var(--fuente-titulo);
+    font-weight: 400;
+    font-size: 2rem;
+    letter-spacing: 0.02em;
+}
+
+/* Casillas "Tu nombre" y "Ciudad" */
+.carrito__pedido label {
+    display: grid;
+    gap: 0.3rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.carrito__pedido small {
+    color: var(--crema-suave);
+    font-weight: 400;
+}
+
+.carrito__pedido input {
+    min-height: 46px;
+    padding: 0.6rem 0.8rem;
+    border: 2px solid var(--linea);
+    border-radius: var(--radio);
+    background: var(--asfalto);
+    color: var(--crema);
+}
+
+.carrito__pedido input:focus {
+    border-color: var(--crema);
+    outline: none;
+}
+
+.carrito__nota {
+    margin: 0;
+    font-size: 0.8rem;
+    text-align: center;
+    color: var(--crema-suave);
+}

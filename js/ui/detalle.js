@@ -1,8 +1,16 @@
-// Ventana de detalle: elegir color, talla y cantidad, y agregar al carrito.
+// =============================================================
+// INTERFAZ: DETALLE DE PRODUCTO
+// La ventana para elegir color, talla y cantidad, y agregar al carrito.
+// HTML: sección DETALLE DE PRODUCTO · Estilos: css/11-detalle.css
+//
+// Cómo funciona: "estado" guarda lo que el cliente va eligiendo.
+// Cada clic cambia el estado y vuelve a pintar la ventana.
+// =============================================================
 import { buscarProducto, stockDe } from '../productos.js';
 import * as carrito from '../carrito.js';
 import { $, crearOpcion, formatearPrecio, mostrarAviso, unicos } from '../utils.js';
 
+// ---------- Partes de la ventana (los data-... de index.html) ----------
 const dialogo = $('[data-detalle]');
 const listaColores = $('[data-opciones-color]', dialogo);
 const listaTallas = $('[data-opciones-talla]', dialogo);
@@ -12,15 +20,21 @@ const botonRestar = $('[data-restar]', dialogo);
 const botonSumar = $('[data-sumar]', dialogo);
 const botonAgregar = $('[data-agregar]', dialogo);
 
+// ---------- Estado ----------
 // Lo que el cliente tiene elegido en este momento.
 const estado = { producto: null, color: null, talla: null, cantidad: 1 };
 
+/** La combinación elegida, en el formato que entiende el carrito. */
 const varianteActual = () => ({ id: estado.producto.id, color: estado.color, talla: estado.talla });
 
+// ---------- Abrir y pintar ----------
+
+/** Abre la ventana con los datos del producto que tenga ese id. */
 export function abrirDetalle(id) {
     const producto = buscarProducto(id);
     if (!producto) return;
 
+    // Empieza con el primer color que tenga unidades y sin talla elegida.
     const primeraConStock = producto.variantes.find((v) => v.stock > 0);
     Object.assign(estado, {
         producto,
@@ -29,6 +43,7 @@ export function abrirDetalle(id) {
         cantidad: 1,
     });
 
+    // Llena la foto y los textos.
     const imagen = $('[data-detalle-imagen]', dialogo);
     imagen.src = producto.imagenes[0];
     imagen.alt = producto.nombre;
@@ -41,6 +56,7 @@ export function abrirDetalle(id) {
     dialogo.showModal();
 }
 
+/** Pinta los botones de color y talla. Los que no tienen stock salen tachados. */
 function pintar() {
     const { producto, color, talla } = estado;
     const colores = unicos(producto.variantes.map((v) => v.color));
@@ -71,6 +87,7 @@ function pintar() {
     pintarCompra();
 }
 
+/** Pinta el texto de disponibles, la cantidad y el botón "Agregar al carrito". */
 function pintarCompra() {
     const disponible = estado.talla ? carrito.disponibleParaAgregar(varianteActual()) : 0;
     textoStock.className = 'detalle__stock';
@@ -95,6 +112,9 @@ function pintarCompra() {
     botonAgregar.disabled = disponible <= 0;
 }
 
+// ---------- Clics del cliente ----------
+
+// Elegir color: se borra la talla, porque cada color tiene su propio stock.
 listaColores.addEventListener('click', (evento) => {
     const boton = evento.target.closest('[data-color]');
     if (!boton) return;
@@ -103,6 +123,7 @@ listaColores.addEventListener('click', (evento) => {
     pintar();
 });
 
+// Elegir talla.
 listaTallas.addEventListener('click', (evento) => {
     const boton = evento.target.closest('[data-talla]');
     if (!boton) return;
@@ -110,6 +131,7 @@ listaTallas.addEventListener('click', (evento) => {
     pintar();
 });
 
+// Botones − y +.
 botonRestar.addEventListener('click', () => {
     estado.cantidad -= 1;
     pintarCompra();
@@ -120,6 +142,7 @@ botonSumar.addEventListener('click', () => {
     pintarCompra();
 });
 
+// Agregar al carrito: cierra la ventana y muestra el aviso.
 botonAgregar.addEventListener('click', () => {
     const agregadas = carrito.agregar(varianteActual(), estado.cantidad);
     if (agregadas === 0) return;

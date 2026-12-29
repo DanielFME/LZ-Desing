@@ -1,20 +1,31 @@
-// Panel lateral del carrito y envío del pedido por WhatsApp.
+// =============================================================
+// INTERFAZ: CARRITO
+// El panel lateral y el envío del pedido por WhatsApp.
+// HTML: sección CARRITO y plantilla-item-carrito
+// Estilos: css/12-carrito.css
+// Las cuentas (sumar, quitar, total) están en js/carrito.js.
+// =============================================================
 import { buscarProducto } from '../productos.js';
 import * as carrito from '../carrito.js';
 import { enlaceWhatsApp, mensajePedido } from '../whatsapp.js';
 import { llamarFuncion } from '../supabase.js';
 import { $, clonarPlantilla, formatearPrecio, mostrarAviso } from '../utils.js';
 
+// ---------- Partes del panel (los data-... de index.html) ----------
 const dialogo = $('[data-carrito]');
 const lista = $('[data-carrito-lista]', dialogo);
 const textoVacio = $('[data-carrito-vacio]', dialogo);
 const formulario = $('[data-form-pedido]', dialogo);
 const total = $('[data-carrito-total]', dialogo);
 
+// ---------- Abrir y pintar ----------
+
+/** Abre el panel (lo usa el botón del encabezado). */
 export function abrirCarrito() {
     dialogo.showModal();
 }
 
+/** Copia la plantilla y la llena con UNA prenda del carrito. */
 function crearItem(item) {
     const producto = buscarProducto(item.id);
     const fila = clonarPlantilla('plantilla-item-carrito');
@@ -32,6 +43,7 @@ function crearItem(item) {
     return fila;
 }
 
+/** Vuelve a pintar todo el panel. Se llama sola cada vez que el carrito cambia. */
 function pintar(items) {
     lista.replaceChildren(...items.map(crearItem));
     textoVacio.hidden = items.length > 0;
@@ -39,6 +51,7 @@ function pintar(items) {
     total.textContent = formatearPrecio(carrito.totalPrecio());
 }
 
+// ---------- Botones −, + y ✕ de cada prenda ----------
 lista.addEventListener('click', (evento) => {
     const boton = evento.target.closest('button');
     const fila = evento.target.closest('.item');
@@ -51,6 +64,8 @@ lista.addEventListener('click', (evento) => {
     if ('restar' in boton.dataset) carrito.cambiarCantidad(variante, -1);
     if ('quitar' in boton.dataset) carrito.quitar(variante);
 });
+
+// ---------- Enviar el pedido ----------
 
 /**
  * Guarda el pedido en Supabase y devuelve su número.
@@ -71,8 +86,15 @@ async function registrarPedido(items, nombre, ciudad) {
     }
 }
 
+/**
+ * Al pulsar "Pedir por WhatsApp":
+ *   1. Lee el nombre y la ciudad.
+ *   2. Registra el pedido en Supabase, que devuelve el número de pedido.
+ *   3. Abre WhatsApp con el mensaje ya escrito.
+ *   4. Vacía el carrito y muestra el aviso de gracias.
+ */
 formulario.addEventListener('submit', async (evento) => {
-    evento.preventDefault();
+    evento.preventDefault(); // que el formulario no recargue la página
     const datos = new FormData(formulario);
     const nombre = String(datos.get('nombre')).trim();
     const ciudad = String(datos.get('ciudad')).trim();
@@ -107,8 +129,10 @@ formulario.addEventListener('submit', async (evento) => {
     }
 });
 
+// Cerrar al hacer clic en el fondo oscuro (fuera del panel).
 dialogo.addEventListener('click', (evento) => {
     if (evento.target === dialogo) dialogo.close();
 });
 
+// Conecta el panel con el carrito: desde aquí, cada cambio se pinta solo.
 carrito.suscribir(pintar);

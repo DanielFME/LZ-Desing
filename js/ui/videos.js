@@ -1,8 +1,14 @@
-// Pinta la sección "Día a día". Si todavía no hay videos, muestra el aviso de "muy pronto".
+// =============================================================
+// INTERFAZ: VIDEOS
+// Pinta la sección "Día a día". Si no hay videos, muestra "Grabando…".
+// HTML: sección VIDEOS y plantilla-video · Estilos: css/07-videos.css
+// De dónde salen los videos y sus frases: js/videos.js.
+// =============================================================
 import { cargarVideos } from '../videos.js';
 import { $, clonarPlantilla } from '../utils.js';
 
 /**
+ * Enciende la sección. "alElegirProducto" se llama al tocar "Ver prenda".
  * @param {{ alElegirProducto: (id: string) => void }} opciones
  */
 export async function iniciarVideos({ alElegirProducto }) {
@@ -21,6 +27,7 @@ export async function iniciarVideos({ alElegirProducto }) {
     lista.replaceChildren(...videos.map(crearTarjeta));
     revisarVacio();
 
+    // Copia la plantilla y la llena con los datos de UN video.
     function crearTarjeta({ url, producto, frase, fecha }) {
         const tarjeta = clonarPlantilla('plantilla-video');
         const video = $('video', tarjeta);
@@ -69,6 +76,7 @@ export async function iniciarVideos({ alElegirProducto }) {
         true,
     );
 
+    // Botón "Ver prenda": pausa los videos y abre el detalle del producto.
     lista.addEventListener('click', (evento) => {
         const boton = evento.target.closest('[data-id]');
         if (!boton) return;

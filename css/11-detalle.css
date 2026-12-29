@@ -1,0 +1,113 @@
+/* =============================================================
+   11. DETALLE: la ventana que se abre al tocar un producto
+
+   HTML: index.html, sección "DETALLE DE PRODUCTO".
+   JavaScript: js/ui/detalle.js.
+   El borde y el botón ✕ vienen de .dialogo (03-componentes.css).
+   ============================================================= */
+
+.detalle {
+    width: min(100% - 2rem, 900px);
+    max-height: calc(100dvh - 2rem);
+}
+
+.detalle[open] {
+    animation: aparecer 220ms ease-out;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(16px); }
+}
+
+/* Foto a la izquierda, información a la derecha */
+.detalle__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.detalle__imagen {
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    object-fit: cover;
+    background: #d9d9d9;
+}
+
+.detalle__info {
+    padding: 2rem;
+}
+
+.detalle__nombre {
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    margin-bottom: 0.4rem;
+}
+
+.detalle__precio {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--naranja);
+}
+
+.detalle__descripcion {
+    color: var(--crema-suave);
+}
+
+/* ---------- Elegir color y talla ---------- */
+.opciones {
+    margin: 0 0 1rem;
+    padding: 0;
+    border: 0;
+}
+
+.opciones legend {
+    margin-bottom: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+}
+
+.opciones__lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+/* ---------- Disponibles y botón de agregar ---------- */
+.detalle__stock {
+    min-height: 1.6em;
+    font-weight: 600;
+    color: var(--crema-suave);
+}
+
+/* "¡Últimas 2!" en dorado y "ya tienes todas" en naranja */
+.detalle__stock--pocas { color: var(--dorado); }
+.detalle__stock--agotado { color: var(--naranja); }
+
+.detalle__comprar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.detalle__comprar .boton {
+    flex: 1;
+}
+
+/* ---------- En celular y tablet (pantallas de hasta 820px) ---------- */
+@media (max-width: 820px) {
+    /* La foto pasa arriba de la información */
+    .detalle__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .detalle__imagen {
+        min-height: 0;
+        max-height: 45vh;
+        aspect-ratio: 4 / 3;
+    }
+
+    .detalle__info {
+        padding: 1.5rem;
+    }
+}

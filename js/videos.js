@@ -20,7 +20,7 @@ import { listarArchivos } from './supabase.js';
 import { obtenerProductos } from './productos.js';
 
 export const BUCKET_VIDEOS = 'videos';
-const MAXIMO_VIDEOS = 24;
+const MAXIMO_VIDEOS = 24; // cuántos se muestran como máximo (los más nuevos)
 
 /** Dirección pública de un archivo del bucket (encodeURIComponent por si tiene espacios o tildes). */
 const urlPublica = (nombre) =>

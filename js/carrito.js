@@ -6,10 +6,15 @@
 // =============================================================
 import { buscarProducto, stockDe } from './productos.js';
 
+// Nombre con el que se guarda el carrito en el navegador del cliente.
 const CLAVE_GUARDADO = 'lz-carrito-v1';
 
-/** @type {{id: string, color: string, talla: string, cantidad: number}[]} */
+/**
+ * Lo que hay en el carrito: una línea por cada combinación de prenda + color + talla.
+ * @type {{id: string, color: string, talla: string, cantidad: number}[]}
+ */
 let items = []; // se llena con iniciarCarrito(), cuando ya cargaron los productos
+// Las funciones que quieren enterarse cuando el carrito cambia (ver suscribir).
 const suscriptores = new Set();
 
 // ---------- Guardar / cargar del navegador ----------
@@ -36,6 +41,7 @@ function cargar() {
     }
 }
 
+/** Guarda el carrito en el navegador, para que siga ahí si el cliente cierra la página. */
 function guardar() {
     try {
         localStorage.setItem(CLAVE_GUARDADO, JSON.stringify(items));
@@ -44,12 +50,13 @@ function guardar() {
     }
 }
 
+/** Se llama después de CADA cambio: guarda y avisa a la interfaz para que se vuelva a pintar. */
 function avisarCambio() {
     guardar();
     suscriptores.forEach((funcion) => funcion(obtenerItems()));
 }
 
-// ---------- API pública ----------
+// ---------- Lo que pueden usar los demás archivos ----------
 
 /** Lee el carrito guardado. Llamar DESPUÉS de cargar los productos (para validar el stock real). */
 export function iniciarCarrito() {
@@ -73,6 +80,7 @@ export function suscribir(funcion) {
 /** Copia de los items (para que nadie los modifique desde afuera). */
 export const obtenerItems = () => items.map((item) => ({ ...item }));
 
+/** ¿Son la misma prenda, del mismo color y la misma talla? */
 const mismaVariante = (a, b) => a.id === b.id && a.color === b.color && a.talla === b.talla;
 
 /** Cuántas unidades de esa variante ya hay en el carrito. */
@@ -110,12 +118,15 @@ export function cambiarCantidad(variante, delta) {
     avisarCambio();
 }
 
+/** Quita una prenda completa, sin importar cuántas unidades tenga. */
 export function quitar(variante) {
     items = items.filter((item) => !mismaVariante(item, variante));
     avisarCambio();
 }
 
+/** Cuántas prendas hay en total (el número del botón del carrito). */
 export const totalUnidades = () => items.reduce((suma, item) => suma + item.cantidad, 0);
 
+/** Cuánto suma todo el carrito, en pesos. */
 export const totalPrecio = () =>
     items.reduce((suma, item) => suma + buscarProducto(item.id).precio * item.cantidad, 0);

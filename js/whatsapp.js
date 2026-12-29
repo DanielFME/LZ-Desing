@@ -1,5 +1,11 @@
-// Arma el mensaje del pedido y el enlace de WhatsApp (wa.me).
-import { WHATSAPP_NUMERO, buscarProducto } from './productos.js';
+// =============================================================
+// MENSAJE DE WHATSAPP
+// Arma el texto del pedido y el enlace que abre WhatsApp (wa.me).
+// Para cambiar lo que dice el mensaje, edita mensajePedido().
+// El número está en js/config.js.
+// =============================================================
+import { WHATSAPP_NUMERO } from './config.js';
+import { buscarProducto } from './productos.js';
 import { formatearPrecio } from './utils.js';
 
 /** Enlace que abre un chat con nuestro número y, opcionalmente, un texto ya escrito. */
@@ -10,7 +16,11 @@ export function enlaceWhatsApp(texto = '') {
     return texto ? `${base}?text=${encodeURIComponent(texto)}` : base;
 }
 
-/** Texto del pedido, con una línea por producto. */
+/**
+ * Texto del pedido, con una línea por producto.
+ * Cada renglón de la lista del final es un renglón del mensaje; '' deja uno en blanco.
+ * En WhatsApp, *texto* entre asteriscos sale en negrita.
+ */
 export function mensajePedido(items, total, { nombre, ciudad, numeroPedido }) {
     const lineas = items.map((item) => {
         const producto = buscarProducto(item.id);

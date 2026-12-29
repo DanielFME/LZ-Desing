@@ -1,0 +1,94 @@
+/* =============================================================
+   2. BASE: cómo se ven los elementos normales de HTML
+
+   Reglas generales para <body>, <h1>, <p>, <img>, <button>...
+   Se aplican a toda la página. Casi nunca hay que tocar este archivo.
+   ============================================================= */
+
+/* El ancho de cada caja incluye su borde y su relleno (así las medidas cuadran) */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px; /* para que el encabezado fijo no tape los títulos */
+}
+
+/* Toda la página: letra, color de texto y color de fondo */
+body {
+    margin: 0;
+    overflow-x: clip; /* evita scroll horizontal por la cinta inclinada */
+    font-family: var(--fuente-texto);
+    line-height: 1.6;
+    color: var(--crema);
+    background-color: var(--negro);
+    /* Textura de grano hecha con SVG en línea: sin imágenes extra */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");
+}
+
+/* Las imágenes nunca se salen de su caja */
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+/* Todos los títulos */
+h1,
+h2,
+h3 {
+    margin: 0;
+    font-family: var(--fuente-titulo);
+    font-weight: 400;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+}
+
+p {
+    margin: 0 0 1rem;
+}
+
+/* Listas sin puntos ni sangría */
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Borde naranja al moverse por la página con la tecla Tab */
+:focus-visible {
+    outline: 3px solid var(--naranja);
+    outline-offset: 3px;
+}
+
+/* Si la persona pidió menos movimiento en su sistema, lo respetamos */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
