@@ -24,6 +24,17 @@ export function $(selector, raiz = document) {
     return elemento;
 }
 
+/**
+ * Las fotos salen en un marco de 4:3. Si la foto tiene casi esa forma, llena el marco;
+ * si es más ancha o más alta, se muestra completa para no cortar el estampado.
+ */
+export function ajustarFoto(imagen) {
+    imagen.addEventListener('load', () => {
+        const forma = imagen.naturalWidth / imagen.naturalHeight;
+        imagen.classList.toggle('foto--completa', Math.abs(forma - 4 / 3) > 0.07);
+    });
+}
+
 /** Copia el contenido de un <template> y devuelve su primer elemento. */
 export function clonarPlantilla(id) {
     const plantilla = document.getElementById(id);

@@ -27,6 +27,13 @@
     margin-bottom: 1.5rem;
 }
 
+/* El cuadro naranja mide lo mismo que las letras, para no tapar las líneas de al lado */
+.hero__titulo .resaltado {
+    display: inline-block;
+    padding: 0.06em 0.12em;
+    line-height: 0.95;
+}
+
 .hero__bajada {
     max-width: 46ch;
     font-size: 1.1rem;
@@ -100,13 +107,56 @@
 
 /* ---------- En celular y tablet (pantallas de hasta 820px) ---------- */
 @media (max-width: 820px) {
-    /* Una sola columna: el texto arriba y la foto abajo */
+    /* Portada corta, para llegar rápido a las prendas:
+       el título a todo lo ancho y, debajo, el texto con el gato al lado */
+    .hero {
+        padding-block: 1.75rem 1.5rem;
+    }
+
     .hero__grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr clamp(120px, 34vw, 240px);
+        gap: 1rem 1.5rem;
+    }
+
+    /* "contents" deja que cada texto se acomode directo en la cuadrícula */
+    .hero__texto {
+        display: contents;
+    }
+
+    .hero__texto .etiqueta,
+    .hero__titulo {
+        grid-column: 1 / -1;
+        margin: 0;
+    }
+
+    .hero__bajada {
+        margin: 0;
+        font-size: 1rem;
+    }
+
+    .hero__acciones {
+        grid-column: 1;
     }
 
     .hero__imagen {
-        max-width: 420px;
-        margin-inline: auto 1rem;
+        grid-column: 2;
+        grid-row: 3 / span 2;
+        margin-right: 8px;
+    }
+
+    .hero__imagen img {
+        box-shadow: 8px 8px 0 var(--naranja);
+    }
+
+    .hero__imagen .sticker {
+        left: -0.75rem;
+        bottom: 0.5rem;
+        padding: 0.2rem 0.6rem;
+        font-size: 0.85rem;
+    }
+
+    .cinta__pista span {
+        padding-block: 0.3rem;
+        font-size: 1.1rem;
     }
 }

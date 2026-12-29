@@ -31,8 +31,13 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 1.25rem 1.5rem;
+    padding: 1rem 1.5rem;
     border-bottom: 1px solid var(--linea);
+    /* El título y la ✕ se quedan arriba al bajar */
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--asfalto);
 }
 
 .carrito__cabecera h2 {
@@ -48,13 +53,19 @@
     margin: auto;
     padding: 2rem;
     text-align: center;
-    color: var(--crema-suave);
+}
+
+.carrito__vacio .boton {
+    margin-top: 1.5rem;
+}
+
+.carrito__vacio[hidden] {
+    display: none;
 }
 
 /* ---------- Lista de prendas ---------- */
 .carrito__lista {
-    flex: 1;
-    overflow-y: auto;
+    flex: 1 0 auto; /* nunca se encoge: si no cabe todo, baja el panel completo */
     padding: 1rem 1.5rem;
     display: grid;
     align-content: start;
@@ -129,6 +140,14 @@
     display: none;
 }
 
+.carrito__renglon {
+    display: flex;
+    justify-content: space-between;
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--crema-suave);
+}
+
 .carrito__total {
     display: flex;
     justify-content: space-between;
@@ -144,6 +163,12 @@
     font-weight: 400;
     font-size: 2rem;
     letter-spacing: 0.02em;
+}
+
+/* El botón de pedir se queda a la vista, pegado abajo */
+.carrito__pedido [type='submit'] {
+    position: sticky;
+    bottom: 1rem;
 }
 
 /* Casillas "Tu nombre" y "Ciudad" */
@@ -171,6 +196,16 @@
 .carrito__pedido input:focus {
     border-color: var(--crema);
     outline: none;
+}
+
+/* Motivo por el que no se pudo pedir */
+.carrito__error {
+    margin: 0;
+    padding: 0.6rem 0.8rem;
+    border: 2px solid var(--naranja);
+    border-radius: var(--radio);
+    font-size: 0.9rem;
+    font-weight: 600;
 }
 
 .carrito__nota {

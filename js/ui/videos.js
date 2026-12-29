@@ -1,6 +1,6 @@
 // =============================================================
 // INTERFAZ: VIDEOS
-// Pinta la sección "Día a día". Si no hay videos, muestra "Grabando…".
+// Pinta la sección "Día a día". Si no hay videos, la sección queda escondida.
 // HTML: sección VIDEOS y plantilla-video · Estilos: css/07-videos.css
 // De dónde salen los videos y sus frases: js/videos.js.
 // =============================================================
@@ -13,15 +13,16 @@ import { $, clonarPlantilla } from '../utils.js';
  */
 export async function iniciarVideos({ alElegirProducto }) {
     const lista = $('[data-videos]');
-    const vacio = $('[data-videos-vacio]');
+    const seccion = $('[data-seccion-videos]');
+    const enlaceMenu = $('[data-enlace-videos]');
 
     const videos = await cargarVideos();
 
-    // Muestra el aviso si no quedó ningún video en la lista.
+    // Esconde la sección y su enlace del menú si no quedó ningún video en la lista.
     const revisarVacio = () => {
         const hayVideos = lista.children.length > 0;
-        lista.hidden = !hayVideos;
-        vacio.hidden = hayVideos;
+        seccion.hidden = !hayVideos;
+        enlaceMenu.hidden = !hayVideos;
     };
 
     lista.replaceChildren(...videos.map(crearTarjeta));

@@ -64,7 +64,7 @@ export function iniciarCarrito() {
     avisarCambio();
 }
 
-/** Deja el carrito vacío (después de enviar un pedido). */
+/** Deja el carrito vacío (cuando el cliente confirma que envió el pedido). */
 export function vaciar() {
     items = [];
     avisarCambio();

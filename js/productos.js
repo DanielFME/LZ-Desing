@@ -26,7 +26,7 @@ const PRODUCTOS_RESPALDO = Object.freeze([
         nombre: 'Calle Base',
         categoria: 'Buzos',
         precio: 125000,
-        descripcion: 'El buzo perfecto pa las noches estrelladas de nuestra fría Bogotá. "Don\'t worry, trust in the process" adelante y el lobo de LzDesing en la espalda.',
+        descripcion: 'El buzo perfecto pa las noches estrelladas de nuestra fría Bogotá. "Don\'t worry, trust in the process" adelante y el gato de LzDesing en la espalda.',
         imagenes: ['img/Dise%C3%B1os/IMG-20260811-WA0010.jpg'],
         variantes: [
             { color: 'Negro', talla: 'S', stock: 3 },
@@ -54,7 +54,7 @@ const PRODUCTOS_RESPALDO = Object.freeze([
         nombre: 'Street Classic',
         categoria: 'Buzos',
         precio: 110000,
-        descripcion: '¿Estrellas? ¿Gatos? ¿Bogotá eres tú? El lobo de LzDesing bajo el cielo estrellado adelante y la firma de la marca en la espalda.',
+        descripcion: '¿Estrellas? ¿Gatos? ¿Bogotá eres tú? El gato de LzDesing bajo el cielo estrellado adelante y la firma de la marca en la espalda.',
         imagenes: ['img/Dise%C3%B1os/IMG-20260811-WA0012.jpg'],
         variantes: [
             { color: 'Negro', talla: 'S', stock: 2 },

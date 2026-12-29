@@ -16,12 +16,12 @@
 /* La cuadrícula de productos */
 .catalogo {
     display: grid;
-    /* Tantas columnas como quepan, cada una de mínimo 260px */
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    /* Tantas columnas como quepan, cada una de mínimo 320px (o toda la pantalla, si es más angosta) */
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
     gap: 1.5rem;
 }
 
-/* Aviso "Muy pronto" (cuando la categoría no tiene productos) */
+/* Aviso del gato (cuando la categoría no tiene productos) */
 .catalogo-vacio {
     max-width: 560px;
     margin-inline: auto;
@@ -32,15 +32,9 @@
     color: var(--crema-suave);
 }
 
-.catalogo-vacio p {
-    margin: 0;
-}
-
-.catalogo-vacio .catalogo-vacio__titulo {
-    margin-bottom: 0.5rem;
-    font-family: var(--fuente-marcador);
-    font-size: 1.8rem;
-    color: var(--crema);
+.catalogo-vacio .gato-dice {
+    justify-content: center;
+    margin-bottom: 1.25rem;
 }
 
 /* ---------- Tarjeta de producto ---------- */
@@ -74,9 +68,14 @@
 
 .producto__imagen {
     width: 100%;
-    aspect-ratio: 1;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
     transition: transform 400ms ease;
+}
+
+/* Foto con otra forma: se ve completa, sin recortar (la clase la pone ajustarFoto, en js/utils.js) */
+.foto--completa {
+    object-fit: contain;
 }
 
 /* La foto se acerca un poco al pasar el mouse */
@@ -138,4 +137,38 @@
     grid-column: 1 / -1;
     font-size: 0.85rem;
     color: var(--crema-suave);
+}
+
+/* ---------- En celular (hasta 600px) ---------- */
+@media (max-width: 600px) {
+    #coleccion {
+        padding-top: 1.75rem;
+    }
+
+    #coleccion .seccion__titulo {
+        margin-bottom: 0.5rem;
+        font-size: 2rem;
+    }
+
+    #coleccion .seccion__bajada {
+        margin: 0;
+    }
+
+    #coleccion .seccion__encabezado {
+        margin-bottom: 1rem;
+    }
+
+    /* Los filtros van en una sola fila que se desliza de lado */
+    .filtros {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        margin-bottom: 1.25rem;
+        padding-bottom: 0.25rem;
+    }
+
+    .filtros .opcion {
+        flex-shrink: 0;
+        padding-inline: 0.75rem;
+        letter-spacing: 0.02em;
+    }
 }

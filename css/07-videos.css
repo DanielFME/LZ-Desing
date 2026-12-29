@@ -102,63 +102,6 @@
     color: var(--negro);
 }
 
-/* ---------- Aviso "Grabando…" (cuando no hay videos) ---------- */
-.videos-vacio {
-    display: grid;
-    justify-items: center;
-    gap: 0.5rem;
-    max-width: 560px;
-    margin-inline: auto;
-    padding: clamp(2rem, 6vw, 3.5rem) 1.5rem;
-    border: 2px dashed var(--linea);
-    border-radius: var(--radio);
-    text-align: center;
-    color: var(--crema-suave);
-}
-
-.videos[hidden],
-.videos-vacio[hidden] {
-    display: none;
-}
-
-.videos-vacio__icono {
-    display: grid;
-    place-items: center;
-    width: 64px;
-    height: 64px;
-    margin-bottom: 0.5rem;
-    border-radius: 50%;
-    background: var(--naranja);
-    color: var(--negro);
-    box-shadow: var(--sombra-dura);
-    animation: latir 1.8s ease-in-out infinite;
-}
-
-.videos-vacio__icono svg {
-    width: 28px;
-    height: 28px;
-    margin-left: 4px; /* el triángulo de "play" se ve centrado así */
-}
-
-.videos-vacio__titulo {
-    margin: 0;
-    font-family: var(--fuente-marcador);
-    font-size: 1.8rem;
-    color: var(--crema);
-}
-
-.videos-vacio p {
-    margin: 0;
-}
-
-.videos-vacio .boton {
-    margin-top: 1rem;
-}
-
-@keyframes latir {
-    50% { transform: scale(1.08); }
-}
-
 /* ---------- En celular (hasta 600px) ---------- */
 /* Los videos van en fila y se deslizan de lado, como historias */
 @media (max-width: 600px) {

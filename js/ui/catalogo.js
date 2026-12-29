@@ -5,7 +5,8 @@
 // Estilos: css/06-catalogo.css
 // =============================================================
 import { obtenerProductos, hayStock } from '../productos.js';
-import { $, clonarPlantilla, crearOpcion, formatearPrecio, unicos } from '../utils.js';
+import { enlaceWhatsApp } from '../whatsapp.js';
+import { $, ajustarFoto, clonarPlantilla, crearOpcion, formatearPrecio, unicos } from '../utils.js';
 
 // Nombre del filtro que muestra todo.
 const TODOS = 'Todos';
@@ -45,7 +46,7 @@ export function iniciarCatalogo({ alElegirProducto }) {
         contenedorFiltros.replaceChildren(...botones);
     }
 
-    // Muestra solo los productos de la categoría elegida, o "Muy pronto" si no hay ninguno.
+    // Muestra solo los productos de la categoría elegida, o el aviso del gato si no hay ninguno.
     function pintarProductos() {
         const visibles = obtenerProductos().filter(
             // En "Todos" no salen las muestras (js/muestras.js), solo lo que se puede pedir.
@@ -58,10 +59,12 @@ export function iniciarCatalogo({ alElegirProducto }) {
     // Copia la plantilla y la llena con los datos de UN producto.
     function crearTarjeta(producto) {
         const tarjeta = clonarPlantilla('plantilla-producto');
-        const tallas = unicos(producto.variantes.map((v) => v.talla));
         const agotado = !hayStock(producto);
+        // Solo las tallas que sí hay, para que nadie se ilusione con una agotada.
+        const tallas = unicos(producto.variantes.filter((v) => v.stock > 0).map((v) => v.talla));
 
         const imagen = $('.producto__imagen', tarjeta);
+        ajustarFoto(imagen);
         imagen.src = producto.imagenes[0];
         imagen.alt = `${producto.nombre}, ${producto.categoria.toLowerCase()} de LzDesing`;
 
@@ -92,6 +95,11 @@ export function iniciarCatalogo({ alElegirProducto }) {
         const boton = evento.target.closest('[data-id]');
         if (boton) alElegirProducto(boton.dataset.id);
     });
+
+    // "Avísame cuando llegue": el cliente nos escribe y le respondemos cuando haya.
+    $('[data-avisame]').href = enlaceWhatsApp(
+        'Hola LzDesing, avísenme cuando lleguen los conjuntos deportivos, por favor.',
+    );
 
     // Primera vez que se pinta, al abrir la página.
     pintarFiltros();

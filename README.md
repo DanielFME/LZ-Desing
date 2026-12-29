@@ -70,7 +70,9 @@ js/
   config.js           Número de WhatsApp, URL y clave PÚBLICA de Supabase
   supabase.js         Cliente mínimo de Supabase hecho con fetch
   productos.js        Carga productos desde Supabase (+ respaldo local)
-  muestras.js         Conjuntos deportivos de ejemplo (beta): no se pueden pedir
+  muestras.js         Conjuntos deportivos de ejemplo: están escondidos
+  informacion.js      Corte, medidas, envíos, pagos y cambios (los textos que lee el cliente)
+  pedido.js           Recuerda el último pedido, por si el cliente no alcanzó a enviar el WhatsApp
   videos.js           Lee la lista de videos del bucket "videos" de Supabase Storage
   main.js             Punto de entrada: conecta todas las piezas
   carrito.js          Lógica del carrito (agregar, quitar, guardar), sin HTML
@@ -79,8 +81,11 @@ js/
   ui/catalogo.js      Pinta los filtros y las tarjetas
   ui/detalle.js       Ventana de producto (color, talla, cantidad)
   ui/panel-carrito.js Panel lateral del carrito y formulario de pedido
+  ui/agregado.js      Ventanita "Ver carrito / Seguir comprando"
+  ui/informacion.js   Pinta los textos de informacion.js
+  ui/ventanas.js      Abre y cierra ventanas, y hace que "atrás" las cierre
   ui/menu.js          Menú hamburguesa en celular
-  ui/videos.js        Sección "Día a día" (o el aviso de "muy pronto" si no hay videos)
+  ui/videos.js        Sección "Día a día" (escondida si no hay videos)
 img/                  Imágenes
 404.html              Página que sale si alguien abre un enlace que no existe
 robots.txt, sitemap.xml  Ayudan a Google a encontrar la tienda
@@ -99,6 +104,7 @@ Los productos, el stock y los pedidos viven en Supabase.
   (Una foto de otro sitio web no se ve: la regla de seguridad de `index.html` la bloquea.)
 - **Ver pedidos:** tabla `pedidos`. Cada pedido llega con número, nombre, productos y
   total calculado por el servidor. Cambia `estado` a `confirmado`, `enviado` o `cancelado`.
+  El total guardado es solo el de las prendas: el envío se suma en el carrito y en el WhatsApp.
   Cuando confirmes uno, baja el stock a mano en `variantes`.
 - **Instalar desde cero:** *SQL Editor* → pega `supabase/esquema.sql` → *Run*.
 
@@ -115,7 +121,7 @@ que se lee en la sección CONTACTO de `index.html`.
 La sección **Día a día** muestra videos cortos de la vida real (el gym, la calle, la casa)
 con la ropa puesta. Aparece sola todo video que esté en Supabase Storage, en la carpeta
 (bucket) `videos`, del más nuevo al más viejo, cada uno con su "hace 2 días".
-Mientras no haya ninguno, sale un aviso de "Grabando… muy pronto".
+Mientras no haya ninguno, la sección y su enlace del menú quedan escondidos.
 **No hay que tocar código ni volver a publicar la página.**
 
 ### Preparar Supabase (una sola vez)
