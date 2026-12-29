@@ -33,7 +33,7 @@ carrito.suscribir(() => {
 });
 
 // Enlace de contacto a WhatsApp (usa el número de productos.js).
-$('[data-enlace-whatsapp]').href = enlaceWhatsApp('Hola LZ Design, quiero hacer una consulta.');
+$('[data-enlace-whatsapp]').href = enlaceWhatsApp('Hola LzDesing, quiero hacer una consulta.');
 
 // Año del pie de página siempre actualizado.
 $('[data-anio]').textContent = new Date().getFullYear();

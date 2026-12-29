@@ -27,7 +27,7 @@ export async function iniciarVideos({ alElegirProducto }) {
 
         // "#t=0.1" hace que el navegador muestre el primer cuadro como portada.
         video.src = `${url}#t=0.1`;
-        video.setAttribute('aria-label', producto ? `Video de ${producto.nombre}` : 'Video de LZ Design');
+        video.setAttribute('aria-label', producto ? `Video de ${producto.nombre}` : 'Video de LzDesing');
 
         // Si el celular grabó en un formato que este navegador no reproduce,
         // quitamos la tarjeta en vez de mostrar un cuadro roto.

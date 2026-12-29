@@ -20,8 +20,8 @@ export function mensajePedido(items, total, { nombre, ciudad, numeroPedido }) {
 
     return [
         numeroPedido
-            ? `¡Hola LZ Design! Quiero hacer el pedido #${numeroPedido}:`
-            : '¡Hola LZ Design! Quiero hacer este pedido:',
+            ? `¡Hola LzDesing! Quiero hacer el pedido #${numeroPedido}:`
+            : '¡Hola LzDesing! Quiero hacer este pedido:',
         '',
         ...lineas,
         '',

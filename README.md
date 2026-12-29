@@ -1,6 +1,6 @@
-# LZ Design · Tienda web
+# LzDesing · Tienda web
 
-Tienda de ropa urbana de LZ Design (Bogotá). Los clientes ven el catálogo, eligen
+Tienda de ropa urbana de LzDesing (Bogotá). Los clientes ven el catálogo, eligen
 color, talla y cantidad, arman su carrito y envían el pedido por WhatsApp.
 
 Sitio estático: solo HTML, CSS y JavaScript moderno, **sin frameworks ni librerías**.
@@ -30,7 +30,7 @@ subes cambios a la rama `main`. Lo hace el archivo `.github/workflows/pages.yml`
 
 Si algo sale en rojo ❌, entra a esa ejecución en **Actions** y lee el paso que falló.
 
-### Conectar un dominio propio después (ej. `lzdesign.co`)
+### Conectar un dominio propio después (ej. `lzdesing.co`)
 
 1. Compra el dominio (GoDaddy, Namecheap, Hostinger, etc.).
 2. En el panel del dominio, crea estos registros DNS:
