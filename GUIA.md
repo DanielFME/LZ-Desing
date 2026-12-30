@@ -17,13 +17,12 @@ Los productos, precios, stock y videos no están en el código: están en **Supa
 | Qué | Dónde |
 |---|---|
 | Los colores de toda la tienda | `css/01-variables.css` |
-| Los dibujos de grafiti (muro, nombre y sello LZ) | Carpeta `img/grafiti/` |
 | Las letras (fuentes) | `css/01-variables.css` y el enlace de Google Fonts en `index.html` |
 | Qué tan redondas son las esquinas | `css/01-variables.css` → `--radio` |
 | Los botones | `css/03-componentes.css` → `.boton` |
 | El tamaño de los títulos de sección | `css/03-componentes.css` → `.seccion__titulo` |
 | La barra de arriba y el menú | `css/04-encabezado.css` |
-| La portada y la cinta (color, velocidad) | `css/05-inicio.css` |
+| La portada y la cinta naranja (color, velocidad) | `css/05-inicio.css` |
 | Las tarjetas de productos | `css/06-catalogo.css` |
 | La sección de videos | `css/07-videos.css` |
 | Los puntos 01, 02 y 03 | `css/08-valores.css` |
@@ -41,7 +40,7 @@ En `index.html`, busca con **Ctrl+F** el nombre de la sección en mayúsculas:
 | Qué | Busca |
 |---|---|
 | El menú | `ENCABEZADO` |
-| El título grande y el nombre en grafiti | `INICIO` |
+| El título grande de la portada (el grafiti está en `css/05-inicio.css`) | `INICIO` |
 | Las palabras de la cinta | `CINTA` (hay seis líneas iguales, cámbialas todas) |
 | Los títulos del catálogo | `CATÁLOGO` |
 | Los puntos 01, 02 y 03 | `VALORES` |
@@ -58,7 +57,7 @@ En `index.html`, busca con **Ctrl+F** el nombre de la sección en mayúsculas:
 | Los botones que salen siempre ("Deportivo") | `js/ui/catalogo.js` → `CATEGORIAS_FIJAS` |
 | El aviso "Avísame cuando llegue" de una categoría vacía | `index.html` → busca `data-catalogo-vacio` |
 | Corte, medidas, envíos, pagos y cambios | `js/informacion.js` (lo que dejes vacío no se muestra) |
-| Los mensajes con el sello LZ | `index.html` → busca `lz-dice__texto` |
+| Lo que dice el gato | `index.html` → busca `gato-dice__texto` |
 | Subir un video | Supabase → Storage → `videos` (pasos en el [README](README.md)) |
 | Quitar las historias de ejemplo | `js/videos.js` → `MOSTRAR_EJEMPLOS` (se quitan solas con tu primer video) |
 | El número de WhatsApp que recibe los pedidos | `js/config.js` |
@@ -67,7 +66,7 @@ En `index.html`, busca con **Ctrl+F** el nombre de la sección en mayúsculas:
 
 ## Conjuntos deportivos: de la muestra al producto real
 
-En **Deportivo** sale el sello LZ con el botón "Avísame cuando llegue", que te escribe por WhatsApp.
+En **Deportivo** sale el gato con el botón "Avísame cuando llegue", que te escribe por WhatsApp.
 Los conjuntos de ejemplo siguen guardados, pero escondidos.
 
 **Cambiar una muestra:** abre `js/muestras.js`. Cambia lo que está entre comillas en `nombre`,

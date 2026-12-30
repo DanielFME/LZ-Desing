@@ -1,25 +1,28 @@
 /* =============================================================
-   5. INICIO: la portada con grafiti y la cinta
+   5. INICIO: la portada y la cinta naranja
 
    Lo primero que ve el cliente al entrar.
    HTML: index.html, secciones "INICIO" y "CINTA".
    ============================================================= */
 
 /* ---------- Portada ---------- */
-/* El muro de grafiti va de fondo. El degradado oscurece el lado del texto para que se lea.
-   Para cambiar el muro: reemplaza img/grafiti/muro.webp (computador) y muro-celular.webp */
+/* El fondo es la foto del muro con el logo ya pintado, en img/grafiti/. Para cambiarla,
+   guarda la nueva allá y cambia el nombre aquí, más abajo (la de celular) y en el preload de index.html.
+   Los degradados oscurecen el lado izquierdo, para que el texto se lea. */
 .hero {
     display: grid;
     align-items: center;
-    min-height: min(82vh, 760px);
+    min-height: max(44vw, min(82vh, 760px, 60vw));
     padding-block: clamp(3rem, 8vw, 6rem);
     overflow: hidden;
     background:
-        linear-gradient(90deg, rgb(22 12 40 / 0.72), rgb(22 12 40 / 0.5) 42%, transparent 60%),
-        url("../img/grafiti/muro.webp") center bottom / cover;
+        linear-gradient(90deg, rgb(13 13 13 / 0.74), rgb(13 13 13 / 0.5) 40%, transparent 56%),
+        linear-gradient(transparent 82%, rgb(13 13 13 / 0.7)),
+        url('../img/grafiti/muro-logo.webp') right center / cover
+        var(--negro);
 }
 
-/* Dos columnas: texto a la izquierda (un poco más ancha) y el nombre en grafiti a la derecha */
+/* Dos columnas: texto a la izquierda (un poco más ancha) y el grafiti a la derecha */
 .hero__grid {
     display: grid;
     grid-template-columns: 1.2fr 1fr;
@@ -30,12 +33,12 @@
 /* El título gigante */
 .hero__titulo {
     /* clamp(mínimo, ideal, máximo): el texto escala con la pantalla */
-    font-size: clamp(3.2rem, 9vw, 7.5rem);
+    font-size: clamp(3.2rem, 8.6vw, 7.5rem);
     line-height: 0.92;
     margin-bottom: 1.5rem;
 }
 
-/* El cuadro verde limón mide lo mismo que las letras, para no tapar las líneas de al lado */
+/* El cuadro naranja mide lo mismo que las letras, para no tapar las líneas de al lado */
 .hero__titulo .resaltado {
     display: inline-block;
     padding: 0.06em 0.12em;
@@ -46,6 +49,7 @@
     max-width: 46ch;
     font-size: 1.1rem;
     font-weight: 600;
+    color: var(--crema);
     margin-bottom: 2rem;
 }
 
@@ -55,19 +59,14 @@
     gap: 1rem;
 }
 
-/* El nombre LzDesing en grafiti (img/grafiti/nombre.webp) */
-.hero__grafiti {
-    width: 100%;
-}
-
 /* ---------- Cinta que se desplaza ---------- */
 .cinta {
     overflow: hidden;
-    background: var(--limon);
+    background: var(--naranja);
     color: var(--negro);
     border-block: 3px solid var(--negro);
+    position: relative; /* la franja pasa por encima del muro */
     transform: rotate(-1.5deg);
-    position: relative; /* pasa por encima del muro */
     margin-block: -1.2rem 1rem;
 }
 
@@ -96,15 +95,17 @@
     to { transform: translateX(-50%); }
 }
 
-/* ---------- En celular y tablet (pantallas de hasta 820px) ---------- */
-@media (max-width: 820px) {
-    /* Portada en una columna: el grafiti arriba y, debajo, el título, el texto y el botón */
+/* ---------- En celular y tablet (pantallas de hasta 900px) ---------- */
+@media (max-width: 900px) {
+    /* El grafiti arriba, a todo lo ancho, y el texto debajo.
+       88vw = el alto que ocupa el logo pintado */
     .hero {
         min-height: 0;
-        padding-block: 1.75rem 2.5rem;
+        padding-block: 88vw 3rem;
         background:
-            linear-gradient(transparent 30%, rgb(22 12 40 / 0.6) 48%, rgb(22 12 40 / 0.45)),
-            url("../img/grafiti/muro-celular.webp") center top / cover;
+            linear-gradient(transparent 76vw, rgb(13 13 13 / 0.85) 88vw),
+            url('../img/grafiti/muro-logo-celular.webp') center top / 100% auto
+            var(--negro);
     }
 
     .hero__grid {
@@ -112,33 +113,30 @@
         gap: 1rem;
     }
 
-    .hero__grafiti {
-        grid-row: 1;
-        width: min(100%, 400px);
-        max-height: 38vh;
-        object-fit: contain;
-        margin-inline: auto;
-    }
-
-    /* "contents" deja que cada texto se acomode directo en la cuadrícula */
     .hero__texto {
-        display: contents;
+        display: grid;
+        justify-items: start;
+        gap: 1rem;
     }
 
-    .hero__texto .etiqueta,
-    .hero__titulo {
+    .hero__texto > * {
         margin: 0;
     }
 
     .hero__titulo {
-        font-size: clamp(2.7rem, 12vw, 5rem);
+        font-size: clamp(2.7rem, 12vw, 5.5rem);
     }
 
     .hero__bajada {
-        margin: 0;
         font-size: 1rem;
     }
 
+    .hero__pintado {
+        display: none;
+    }
+}
+
+@media (max-width: 820px) {
     .cinta__pista span {
         padding-block: 0.3rem;
         font-size: 1.1rem;

@@ -13,7 +13,7 @@
      - Ventanas (.dialogo): base del detalle y del carrito
      - Aviso flotante (.aviso)
      - Ayudas de accesibilidad
-     - El mensaje de la marca (.lz-dice)
+     - El gato anfitrión (.gato-dice)
      - Información que se despliega (.informacion)
    ============================================================= */
 
@@ -59,7 +59,7 @@ span.nombre-marca.nombre-marca {
     text-transform: none;
 }
 
-/* Letrero pequeño rosado encima de los títulos */
+/* Letrero pequeño dorado encima de los títulos */
 .etiqueta {
     display: inline-block;
     margin-bottom: 0.75rem;
@@ -67,13 +67,13 @@ span.nombre-marca.nombre-marca {
     font-weight: 800;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--rosado);
+    color: var(--dorado);
 }
 
-/* Texto con fondo verde limón ("la calle" en la portada) */
+/* Texto con fondo naranja ("la calle" en la portada) */
 .resaltado {
     color: var(--negro);
-    background: var(--limon);
+    background: var(--naranja);
     padding: 0 0.15em;
     /* Hace que el fondo se repita bien si el texto salta de línea */
     box-decoration-break: clone;
@@ -83,7 +83,7 @@ span.nombre-marca.nombre-marca {
 /* Etiqueta inclinada con letra de marcador ("Don't worry" sobre la foto) */
 .sticker {
     font-family: var(--fuente-marcador);
-    background: var(--rosado);
+    background: var(--dorado);
     color: var(--negro);
     padding: 0.4rem 0.9rem;
     transform: rotate(-6deg);
@@ -287,7 +287,7 @@ span.nombre-marca.nombre-marca {
     top: -100px;
     z-index: 100;
     padding: 0.6rem 1rem;
-    background: var(--limon);
+    background: var(--naranja);
     color: var(--negro);
     font-weight: 800;
 }
@@ -296,16 +296,16 @@ span.nombre-marca.nombre-marca {
     top: 1rem;
 }
 
-/* ---------- El mensaje de la marca ---------- */
-/* El sello "LZ" y un mensaje, en un globo. Se usa en el detalle, el carrito y "Deportivo" */
-.lz-dice {
+/* ---------- El gato anfitrión ---------- */
+/* La cara del gato y lo que dice, en un globo. Se usa en el detalle, el carrito y "Deportivo" */
+.gato-dice {
     display: flex;
     align-items: center;
     gap: 1rem;
     text-align: left;
 }
 
-.lz-dice__foto {
+.gato-dice__foto {
     flex-shrink: 0;
     width: 64px;
     height: 64px;
@@ -315,7 +315,7 @@ span.nombre-marca.nombre-marca {
 }
 
 /* El globo. "p" y "h2" usan la misma letra de marcador */
-.lz-dice .lz-dice__texto {
+.gato-dice .gato-dice__texto {
     position: relative;
     margin: 0;
     padding: 0.6rem 0.9rem;
@@ -328,8 +328,8 @@ span.nombre-marca.nombre-marca {
     text-transform: none;
 }
 
-/* La puntica del globo, hacia el sello */
-.lz-dice__texto::before {
+/* La puntica del globo, hacia el gato */
+.gato-dice__texto::before {
     content: '';
     position: absolute;
     left: -8px;
@@ -340,12 +340,12 @@ span.nombre-marca.nombre-marca {
     transform: translateY(-50%);
 }
 
-.lz-dice--chico .lz-dice__foto {
+.gato-dice--chico .gato-dice__foto {
     width: 48px;
     height: 48px;
 }
 
-.lz-dice--chico .lz-dice__texto {
+.gato-dice--chico .gato-dice__texto {
     font-size: 0.95rem;
 }
 

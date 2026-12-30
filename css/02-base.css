@@ -76,9 +76,9 @@ ul {
     list-style: none;
 }
 
-/* Borde verde limón al moverse por la página con la tecla Tab */
+/* Borde naranja al moverse por la página con la tecla Tab */
 :focus-visible {
-    outline: 3px solid var(--limon);
+    outline: 3px solid var(--naranja);
     outline-offset: 3px;
 }
 

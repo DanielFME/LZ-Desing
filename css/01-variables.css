@@ -3,24 +3,23 @@
 
    Empieza por aquí si quieres cambiar el diseño.
    Cada variable se define una vez y se usa en los demás archivos así:
-       color: var(--limon);
+       color: var(--naranja);
    Si cambias el valor aquí, cambia en toda la página a la vez.
    ============================================================= */
 
 :root {
     /* --- Colores de fondo, del más oscuro al más claro --- */
-    --negro: #160c28;           /* fondo de la página: morado casi negro */
-    --asfalto: #22143c;         /* fondo de tarjetas, ventanas y casillas */
-    --linea: #4a3570;           /* bordes y líneas divisorias */
+    --negro: #0d0d0d;           /* fondo de la página */
+    --asfalto: #171717;         /* fondo de tarjetas, ventanas y casillas */
+    --linea: #333;              /* bordes y líneas divisorias */
 
     /* --- Colores de texto --- */
-    --crema: #f5f0ff;           /* texto principal, y fondo de la sección clara */
-    --crema-suave: #bfb2d8;     /* texto secundario (descripciones) */
+    --crema: #f1e9dc;           /* texto principal, y fondo de la sección clara */
+    --crema-suave: #b9b1a5;     /* texto secundario (descripciones) */
 
     /* --- Colores que resaltan --- */
-    --rosado: #ff8ad0;          /* etiquetas y "Desing" del logo */
-    --limon: #c8ff3e;           /* verde limón de aerosol: cinta, contador, precio, sombras */
-    --morado: #7a2fd0;          /* números 01, 02 y 03, sobre fondo claro */
+    --dorado: #c9a45c;          /* el dorado de los estampados: etiquetas y "Desing" del logo */
+    --naranja: #ff5a1f;         /* acento de señal de tránsito: cinta, contador, sombras */
     --verde-wa: #25d366;        /* botones de WhatsApp */
 
     /* --- Letras ---

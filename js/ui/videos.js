@@ -42,7 +42,7 @@ export async function iniciarVideos({ alElegirProducto }) {
     const vistas = leerVistas();
     const circulos = new Map(); // historia → su botón
 
-    // Muestra el mensaje "muy pronto" si no quedó ninguna historia.
+    // Muestra el mensaje del gato si no quedó ninguna historia.
     const revisarVacio = () => {
         lista.hidden = historias.length === 0;
         vacio.hidden = historias.length > 0;

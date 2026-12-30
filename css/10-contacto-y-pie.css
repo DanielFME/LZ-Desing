@@ -5,18 +5,21 @@
    ============================================================= */
 
 /* ---------- Contacto ---------- */
-/* Detrás del recuadro va el mismo muro de la portada */
+/* Detrás del recuadro va el mismo muro de ladrillo de la portada */
 .contacto {
-    background: url("../img/grafiti/muro.webp") center / cover;
+    background:
+        linear-gradient(rgb(13 13 13 / 0.35), rgb(13 13 13 / 0.35)),
+        url('../img/grafiti/muro-logo.webp') left bottom / 190% auto
+        var(--negro);
 }
 
-/* El recuadro con sombra rosada. Tiene fondo sólido para que los textos se lean */
+/* El recuadro con sombra dorada */
 .contacto__caja {
+    background: var(--negro);
     padding: clamp(2rem, 6vw, 4rem);
     border: 3px solid var(--crema);
-    background: var(--negro);
     text-align: center;
-    box-shadow: 12px 12px 0 var(--rosado);
+    box-shadow: 12px 12px 0 var(--dorado);
 }
 
 .contacto__caja p {
@@ -53,9 +56,12 @@
     gap: 0.5rem;
 }
 
-/* ---------- En celular y tablet (pantallas de hasta 820px) ---------- */
-@media (max-width: 820px) {
+/* ---------- En celular y tablet (pantallas de hasta 900px) ---------- */
+@media (max-width: 900px) {
     .contacto {
-        background-image: url("../img/grafiti/muro-celular.webp");
+        background:
+            linear-gradient(rgb(13 13 13 / 0.35), rgb(13 13 13 / 0.35)),
+            url('../img/grafiti/muro-logo-celular.webp') center bottom / 130% auto
+            var(--negro);
     }
 }

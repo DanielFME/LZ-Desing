@@ -124,7 +124,7 @@
 }
 
 .item__quitar:hover {
-    color: var(--limon);
+    color: var(--naranja);
 }
 
 /* ---------- Total y formulario del pedido ---------- */
@@ -202,7 +202,7 @@
 .carrito__error {
     margin: 0;
     padding: 0.6rem 0.8rem;
-    border: 2px solid var(--limon);
+    border: 2px solid var(--naranja);
     border-radius: var(--radio);
     font-size: 0.9rem;
     font-weight: 600;
