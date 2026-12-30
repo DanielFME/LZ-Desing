@@ -12,7 +12,7 @@
     position: sticky;
     top: 0;
     z-index: 20;
-    background: rgb(13 13 13 / 0.85);
+    background: color-mix(in srgb, var(--negro) 88%, transparent); /* el fondo de la página, un poco transparente */
     backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--linea);
 }
@@ -48,9 +48,9 @@
     line-height: 1;
 }
 
-/* "Desing" en dorado */
+/* "Desing" en rosado */
 .marca__texto span {
-    color: var(--dorado);
+    color: var(--rosado);
 }
 
 /* ---------- Menú ---------- */
@@ -76,7 +76,7 @@
     bottom: -4px;
     width: 100%;
     height: 2px;
-    background: var(--naranja);
+    background: var(--limon);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform var(--transicion);
@@ -104,7 +104,7 @@
     height: 22px;
 }
 
-/* El circulito naranja con el número de prendas */
+/* El circulito verde limón con el número de prendas */
 .boton-carrito__contador {
     position: absolute;
     top: -9px;
@@ -113,7 +113,7 @@
     height: 22px;
     padding: 0 6px;
     border-radius: 11px;
-    background: var(--naranja);
+    background: var(--limon);
     color: var(--negro);
     font-size: 0.75rem;
     font-weight: 800;

@@ -19,7 +19,7 @@
 }
 
 .historias[hidden],
-.gato-dice[hidden] {
+.lz-dice[hidden] {
     display: none;
 }
 
@@ -34,7 +34,7 @@
     color: var(--crema);
 }
 
-/* El aro naranja y dorado: historia sin ver */
+/* El aro verde limón y rosado: historia sin ver */
 .circulo__aro {
     display: block;
     flex-shrink: 0;
@@ -42,7 +42,7 @@
     height: 96px;
     padding: 4px;
     border-radius: 50%;
-    background: linear-gradient(45deg, var(--dorado), var(--naranja));
+    background: linear-gradient(45deg, var(--rosado), var(--limon));
     transition: transform var(--transicion);
 }
 

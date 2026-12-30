@@ -16,7 +16,7 @@
     font-size: 1.05rem;
 }
 
-/* Los recuadros con línea dorada: Identidad, Comodidad, Confianza */
+/* Los recuadros con línea rosada: Identidad, Comodidad, Confianza */
 .historia__pilares {
     display: grid;
     gap: 0.75rem;
@@ -25,7 +25,7 @@
 
 .historia__pilares li {
     padding: 1rem 1.25rem;
-    border-left: 4px solid var(--dorado);
+    border-left: 4px solid var(--rosado);
     background: var(--asfalto);
 }
 
@@ -35,7 +35,7 @@
     font-weight: 400;
     font-size: 1.3rem;
     text-transform: uppercase;
-    color: var(--dorado);
+    color: var(--rosado);
 }
 
 /* ---------- En celular y tablet (pantallas de hasta 820px) ---------- */

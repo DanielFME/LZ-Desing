@@ -12,8 +12,8 @@
         MAPA (busca el nombre en mayúsculas con Ctrl+F para llegar rápido):
 
             ENCABEZADO ............. logo, menú y botón del carrito
-            INICIO ................. portada con el título grande y el gato
-            CINTA .................. franja naranja que se mueve
+            INICIO ................. portada con el título grande y el grafiti
+            CINTA .................. franja verde limón que se mueve
             CATÁLOGO ............... filtros y productos (los productos vienen de Supabase)
             VIDEOS ................. sección "Día a día": historias con los videos de Supabase
             VALORES ................ los puntos 01, 02 y 03
@@ -54,7 +54,7 @@
     <!-- Nombre en la pestaña del navegador, texto que muestra Google y color de la barra en celular -->
     <title>LzDesing · Ropa urbana hecha en Bogotá</title>
     <meta name="description" content="LzDesing: buzos y camisetas con diseño propio, hechos en familia en Bogotá. Elige talla y color y pide por WhatsApp.">
-    <meta name="theme-color" content="#0d0d0d">
+    <meta name="theme-color" content="#160c28">
 
     <!--
         Dirección oficial de la tienda. Le dice a Google cuál es la página "de verdad".
@@ -73,20 +73,20 @@
     <meta property="og:url" content="https://danielfme.github.io/LZ-Desing/">
     <meta property="og:title" content="LzDesing · Ropa urbana hecha en Bogotá">
     <meta property="og:description" content="Buzos y camisetas con diseño propio, hechos en familia. Pide por WhatsApp.">
-    <meta property="og:image" content="https://danielfme.github.io/LZ-Desing/img/Gato.jpeg">
-    <meta property="og:image:width" content="1361">
-    <meta property="og:image:height" content="1600">
-    <meta property="og:image:alt" content="Ilustración del gato de LzDesing">
+    <meta property="og:image" content="https://danielfme.github.io/LZ-Desing/img/grafiti/compartir.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="LzDesing pintado en grafiti con aerosol">
 
     <!-- Lo mismo para X (Twitter) -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="LzDesing · Ropa urbana hecha en Bogotá">
     <meta name="twitter:description" content="Buzos y camisetas con diseño propio, hechos en familia. Pide por WhatsApp.">
-    <meta name="twitter:image" content="https://danielfme.github.io/LZ-Desing/img/Gato.jpeg">
+    <meta name="twitter:image" content="https://danielfme.github.io/LZ-Desing/img/grafiti/compartir.jpg">
 
     <!-- El iconito de la pestaña -->
-    <link rel="icon" type="image/jpeg" href="img/Lz%20Desing.jpeg">
-    <link rel="apple-touch-icon" href="img/Lz%20Desing.jpeg">
+    <link rel="icon" type="image/png" href="img/grafiti/icono.png">
+    <link rel="apple-touch-icon" href="img/grafiti/icono.png">
 
     <!-- Letras de Google Fonts: Anton (títulos), Inter (textos) y Permanent Marker (marcador) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -124,7 +124,7 @@
         <div class="contenedor encabezado__fila">
             <!-- Logo y nombre -->
             <a class="marca" href="#inicio" aria-label="LzDesing, ir al inicio">
-                <img src="img/Gato.jpeg" alt="" class="marca__logo" width="44" height="44">
+                <img src="img/grafiti/sello.webp" alt="" class="marca__logo" width="44" height="44">
                 <span class="marca__texto">Lz<span>Desing</span></span>
             </a>
 
@@ -158,7 +158,7 @@
             <div class="contenedor hero__grid">
                 <div class="hero__texto">
                     <p class="etiqueta">Estilo que nace en Bogotá</p>
-                    <!-- Título gigante. Lo que va en "resaltado" sale con fondo naranja -->
+                    <!-- Título gigante. Lo que va en "resaltado" sale con fondo verde limón -->
                     <h1 class="hero__titulo">
                         Vestimos <span class="resaltado">la calle</span> y el hogar.
                     </h1>
@@ -171,16 +171,13 @@
                     </div>
                 </div>
 
-                <!-- Foto de la portada. Para cambiarla: guarda la nueva en img/ y pon su nombre en src -->
-                <figure class="hero__imagen">
-                    <img src="img/Gato.jpeg" alt="Ilustración del gato de LzDesing" width="520" height="520">
-                    <figcaption class="sticker">Don't worry</figcaption>
-                </figure>
+                <!-- El nombre pintado en grafiti. El muro del fondo está en css/05-inicio.css -->
+                <img class="hero__grafiti" src="img/grafiti/nombre.webp" alt="LzDesing pintado en grafiti" width="840" height="630" fetchpriority="high">
             </div>
         </section>
 
         <!-- ==================== CINTA ====================
-             La franja naranja que se mueve.
+             La franja verde limón que se mueve.
              Las seis líneas de <span> son iguales a propósito: así la vuelta no se corta.
              Si cambias una, cambia las otras igual. Deja siempre un número par de líneas.
              Estilos y velocidad: css/05-inicio.css -->
@@ -219,9 +216,9 @@
                      El enlace del botón (un mensaje de WhatsApp) lo pone js/ui/catalogo.js -->
                 <div role="status">
                     <div class="catalogo-vacio" data-catalogo-vacio hidden>
-                        <div class="gato-dice">
-                            <img class="gato-dice__foto" src="img/Gato.jpeg" alt="" width="64" height="64">
-                            <p class="gato-dice__texto">Todavía no llegan. Déjame tu mensaje y te aviso.</p>
+                        <div class="lz-dice">
+                            <img class="lz-dice__foto" src="img/grafiti/sello.webp" alt="" width="64" height="64">
+                            <p class="lz-dice__texto">Todavía no llegan. Déjame tu mensaje y te aviso.</p>
                         </div>
                         <p>Estamos preparando los conjuntos de gym para mujer.</p>
                         <a class="boton boton--whatsapp" data-avisame href="#contacto" target="_blank" rel="noopener noreferrer">Avísame cuando llegue</a>
@@ -248,9 +245,9 @@
                 <ul class="historias" data-historias hidden></ul>
 
                 <!-- Se muestra mientras no haya ningún video subido -->
-                <div class="gato-dice" data-historias-vacio hidden>
-                    <span class="circulo__aro"><img class="circulo__portada" src="img/Gato.jpeg" alt="" width="84" height="84"></span>
-                    <p class="gato-dice__texto">Aquí van nuestras historias con la ropa puesta. La primera sale muy pronto.</p>
+                <div class="lz-dice" data-historias-vacio hidden>
+                    <span class="circulo__aro"><img class="circulo__portada" src="img/grafiti/sello.webp" alt="" width="84" height="84"></span>
+                    <p class="lz-dice__texto">Aquí van nuestras historias con la ropa puesta. La primera sale muy pronto.</p>
                 </div>
             </div>
         </section>
@@ -372,10 +369,10 @@
                      lo que esté sin llenar no se muestra. -->
                 <div class="informacion" data-detalle-informacion></div>
 
-                <!-- El gato ayuda con la talla: abre WhatsApp con el nombre de la prenda -->
-                <div class="gato-dice gato-dice--chico">
-                    <img class="gato-dice__foto" src="img/Gato.jpeg" alt="" width="48" height="48">
-                    <p class="gato-dice__texto">¿No sabes qué talla llevar?
+                <!-- Ayuda con la talla: abre WhatsApp con el nombre de la prenda -->
+                <div class="lz-dice lz-dice--chico">
+                    <img class="lz-dice__foto" src="img/grafiti/sello.webp" alt="" width="48" height="48">
+                    <p class="lz-dice__texto">¿No sabes qué talla llevar?
                         <a data-ayuda-talla href="#contacto" target="_blank" rel="noopener noreferrer">Pregúntame por WhatsApp</a>
                     </p>
                 </div>
@@ -402,9 +399,9 @@
          La ventanita que sale después de agregar una prenda, con los dos caminos posibles.
          Estilos: css/11-detalle.css · JavaScript: js/ui/agregado.js -->
     <dialog class="dialogo agregado" data-agregado aria-labelledby="agregado-titulo">
-        <div class="gato-dice">
-            <img class="gato-dice__foto" src="img/Gato.jpeg" alt="" width="64" height="64">
-            <h2 id="agregado-titulo" class="gato-dice__texto">¡Buena elección! Ya está en tu carrito.</h2>
+        <div class="lz-dice">
+            <img class="lz-dice__foto" src="img/grafiti/sello.webp" alt="" width="64" height="64">
+            <h2 id="agregado-titulo" class="lz-dice__texto">¡Buena elección! Ya está en tu carrito.</h2>
         </div>
         <div class="agregado__prenda">
             <img class="item__imagen" data-agregado-imagen src="img/Lz%20Desing.jpeg" alt="" width="72" height="72">
@@ -430,7 +427,7 @@
             <!-- Una rayita por cada historia; JavaScript las crea y las va llenando -->
             <div class="visor__barras" data-visor-barras aria-hidden="true"></div>
             <div class="visor__fila">
-                <img class="visor__logo" src="img/Gato.jpeg" alt="" width="36" height="36">
+                <img class="visor__logo" src="img/grafiti/sello.webp" alt="" width="36" height="36">
                 <strong>LzDesing</strong>
                 <span class="visor__cuando" data-visor-cuando></span>
                 <button type="button" class="visor__boton" data-visor-pausa>Pausar</button>
@@ -457,9 +454,9 @@
 
         <!-- Se ve cuando no hay nada en el carrito -->
         <div class="carrito__vacio" data-carrito-vacio>
-            <div class="gato-dice">
-                <img class="gato-dice__foto" src="img/Gato.jpeg" alt="" width="64" height="64">
-                <p class="gato-dice__texto">Aquí no hay nada todavía. Don't worry, la colección está a un toque.</p>
+            <div class="lz-dice">
+                <img class="lz-dice__foto" src="img/grafiti/sello.webp" alt="" width="64" height="64">
+                <p class="lz-dice__texto">Aquí no hay nada todavía. Don't worry, la colección está a un toque.</p>
             </div>
             <button type="button" class="boton boton--borde" data-ir-coleccion>Ver colección</button>
         </div>
@@ -492,9 +489,9 @@
         <!-- Sale después de "Pedir por WhatsApp". Las prendas siguen guardadas
              hasta que el cliente diga que ya envió el mensaje. -->
         <div class="carrito__pedido" data-pedido-listo hidden>
-            <div class="gato-dice">
-                <img class="gato-dice__foto" src="img/Gato.jpeg" alt="" width="64" height="64">
-                <p class="gato-dice__texto" data-pedido-texto></p>
+            <div class="lz-dice">
+                <img class="lz-dice__foto" src="img/grafiti/sello.webp" alt="" width="64" height="64">
+                <p class="lz-dice__texto" data-pedido-texto></p>
             </div>
             <a class="boton boton--whatsapp boton--ancho" data-pedido-enlace href="#contacto" target="_blank" rel="noopener noreferrer">Abrir WhatsApp otra vez</a>
             <button type="button" class="boton boton--borde boton--ancho" data-pedido-enviado>Ya lo envié</button>

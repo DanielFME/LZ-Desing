@@ -46,7 +46,7 @@
 .detalle__precio {
     font-size: 1.4rem;
     font-weight: 800;
-    color: var(--naranja);
+    color: var(--limon);
 }
 
 .detalle__descripcion {
@@ -111,9 +111,9 @@
     color: var(--crema-suave);
 }
 
-/* "¡Últimas 2!" en dorado y "ya tienes todas" en naranja */
-.detalle__stock--pocas { color: var(--dorado); }
-.detalle__stock--agotado { color: var(--naranja); }
+/* "¡Últimas 2!" en rosado y "ya tienes todas" en verde limón */
+.detalle__stock--pocas { color: var(--rosado); }
+.detalle__stock--agotado { color: var(--limon); }
 
 .detalle__comprar {
     display: flex;

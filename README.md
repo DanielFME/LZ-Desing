@@ -126,7 +126,7 @@ Cada video es un círculo, como las historias de Instagram: al tocarlo se abre a
 y va pasando solo al siguiente. El aro se pone gris cuando el cliente ya lo vio.
 Mientras no haya ninguno salen tres historias de ejemplo hechas con las fotos de las prendas
 (carpeta `img/historias/`). Desaparecen solas con tu primer video. Para quitarlas antes, en `js/videos.js`
-cambia `MOSTRAR_EJEMPLOS = true` por `false`: el gato avisará que la primera historia viene en camino.
+cambia `MOSTRAR_EJEMPLOS = true` por `false`: el sello LZ avisará que la primera historia viene en camino.
 **No hay que tocar código ni volver a publicar la página.**
 
 ### Preparar Supabase (una sola vez)

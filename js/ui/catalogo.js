@@ -46,7 +46,7 @@ export function iniciarCatalogo({ alElegirProducto }) {
         contenedorFiltros.replaceChildren(...botones);
     }
 
-    // Muestra solo los productos de la categoría elegida, o el aviso del gato si no hay ninguno.
+    // Muestra solo los productos de la categoría elegida, o el aviso si no hay ninguno.
     function pintarProductos() {
         const visibles = obtenerProductos().filter(
             // En "Todos" no salen las muestras (js/muestras.js), solo lo que se puede pedir.
