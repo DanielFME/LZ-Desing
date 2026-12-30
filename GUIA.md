@@ -40,7 +40,7 @@ En `index.html`, busca con **Ctrl+F** el nombre de la sección en mayúsculas:
 | Qué | Busca |
 |---|---|
 | El menú | `ENCABEZADO` |
-| El título grande y la foto del gato | `INICIO` |
+| El título grande de la portada (el grafiti está en `css/05-inicio.css`) | `INICIO` |
 | Las palabras de la cinta | `CINTA` (hay seis líneas iguales, cámbialas todas) |
 | Los títulos del catálogo | `CATÁLOGO` |
 | Los puntos 01, 02 y 03 | `VALORES` |

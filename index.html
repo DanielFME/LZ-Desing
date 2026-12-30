@@ -12,7 +12,7 @@
         MAPA (busca el nombre en mayúsculas con Ctrl+F para llegar rápido):
 
             ENCABEZADO ............. logo, menú y botón del carrito
-            INICIO ................. portada con el título grande y el gato
+            INICIO ................. portada con el título grande y el grafiti del logo
             CINTA .................. franja naranja que se mueve
             CATÁLOGO ............... filtros y productos (los productos vienen de Supabase)
             VIDEOS ................. sección "Día a día": historias con los videos de Supabase
@@ -93,6 +93,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&family=Permanent+Marker&display=swap">
 
+    <!-- La foto del muro se pide de primeras, para que la portada salga rápido (una para celular y otra para computador) -->
+    <link rel="preload" as="image" href="img/grafiti/muro-logo-celular.webp" media="(max-width: 900px)">
+    <link rel="preload" as="image" href="img/grafiti/muro-logo.webp" media="(min-width: 900.1px)">
+
     <!--
         Estilos: un archivo por cada parte de la página, en el mismo orden.
         El orden importa: si dos reglas chocan, normalmente gana la del archivo que va más abajo.
@@ -171,11 +175,9 @@
                     </div>
                 </div>
 
-                <!-- Foto de la portada. Para cambiarla: guarda la nueva en img/ y pon su nombre en src -->
-                <figure class="hero__imagen">
-                    <img src="img/Gato.jpeg" alt="Ilustración del gato de LzDesing" width="520" height="520">
-                    <figcaption class="sticker">Don't worry</figcaption>
-                </figure>
+                <!-- El grafiti no va aquí: está pintado en la foto del muro, que es el fondo de la portada (css/05-inicio.css).
+                     Este espacio lo describe para quien usa lector de pantalla. -->
+                <span class="hero__pintado" role="img" aria-label="Logo Lz Design pintado en grafiti sobre ladrillo"></span>
             </div>
         </section>
 
